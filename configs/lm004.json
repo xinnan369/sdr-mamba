@@ -1,0 +1,26 @@
+{
+  "issue": 19,
+  "authorization": "https://github.com/xinnan369/sdr-mamba/issues/19#issuecomment-7555062547",
+  "parent": "6283780aceb13589274adb24c7b3758f6ff21c25",
+  "lc_archive": "0aeaea0562f075fd28ecaa48c6400193a7cf22f4",
+  "sources": {"A2": "6471f222dbe1480ff7fca1ef0291215f2498d32f", "A5": "4a0f7b023e314af8ac6fe3c8ea0390d3428dee63"},
+  "train_sha": {"A2": "6471f222dbe1480ff7fca1ef0291215f2498d32f", "A5": "1b0be7dad1e12e470b97281842c95be5a7560e45"},
+  "manifest_sha256": "de60892266c08bce96a3ea07e884c86eec8d05e0a9d31c0949bcff9e925fe482",
+  "checkpoints": [
+    {"arm": "A2", "seed": 42, "bytes": 25978837, "sha256": "4ec82fd8ac32afdc471c9ce0b3a0766fe76024b13c1889c7c7caa8997676088e"},
+    {"arm": "A2", "seed": 123, "bytes": 25978773, "sha256": "3883c9ecec336a09b7c01a016cb50f452e07d98e67ff66bff7058d59fc1c1292"},
+    {"arm": "A5", "seed": 42, "bytes": 25926922, "sha256": "f18bf74e0259960a323dfa7419c8c849c602d60dacf152afe5051cf81605eff5"},
+    {"arm": "A5", "seed": 123, "bytes": 25926922, "sha256": "e8ed8db2ccef983c8b8d643bb36daccbe6c527ba6730368ea76c31fe4efe7a8e"}
+  ],
+  "precision": "bf16",
+  "tile_size": 512,
+  "tile_overlap": 128,
+  "count_threshold": 0.30,
+  "localization_min_score": 0.05,
+  "historical_atol": 1e-8,
+  "depths": [1, 2, 4, 8],
+  "bootstrap_seed": 17004,
+  "bootstrap_repeats": 10000,
+  "science_gate": {"delta_mae_max": -0.5, "delta_nap_min": -0.001},
+  "limits": {"seconds": 1800, "minimum_free_gib": 8, "reserved_gib": 6, "image_units": 1440}
+}
