@@ -1,0 +1,21 @@
+LM-003 CPU-only evidence (Python 3.11.11 / Torch 2.2.2+cu121)
+CUDA_VISIBLE_DEVICES="" PYTHONPATH=src PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
+
+$ python -m pytest -q tests/test_lm003.py tests/test_lm002.py
+.......................                                                  [100%]
+23 passed in 5.18s
+
+$ python -m scripts.audit_lm003_checkpoints --lc007b "$LM003_LC007B_RUN" --lm001 "$LM003_LM001_RUN"
+{"arm": "shared_2_aux_025", "seed": 42, "bytes": 25978837, "sha256": "4ec82fd8ac32afdc471c9ce0b3a0766fe76024b13c1889c7c7caa8997676088e", "epoch": 40, "ema_step": 7200, "ema_parameter_tensors": 51, "reference_train_commit": "6471f222dbe1480ff7fca1ef0291215f2498d32f", "published_ledger_verified": false}
+{"arm": "shared_2_mamba", "seed": 42, "bytes": 25926922, "sha256": "f18bf74e0259960a323dfa7419c8c849c602d60dacf152afe5051cf81605eff5", "epoch": 40, "ema_step": 7200, "ema_parameter_tensors": 54, "reference_train_commit": "1b0be7dad1e12e470b97281842c95be5a7560e45", "published_ledger_verified": true}
+{"arm": "shared_2_aux_025", "seed": 123, "bytes": 25978773, "sha256": "3883c9ecec336a09b7c01a016cb50f452e07d98e67ff66bff7058d59fc1c1292", "epoch": 40, "ema_step": 7200, "ema_parameter_tensors": 51, "reference_train_commit": "6471f222dbe1480ff7fca1ef0291215f2498d32f", "published_ledger_verified": false}
+{"arm": "shared_2_mamba", "seed": 123, "bytes": 25926922, "sha256": "e8ed8db2ccef983c8b8d643bb36daccbe6c527ba6730368ea76c31fe4efe7a8e", "epoch": 40, "ema_step": 7200, "ema_parameter_tensors": 54, "reference_train_commit": "1b0be7dad1e12e470b97281842c95be5a7560e45", "published_ledger_verified": true}
+
+$ python -m scripts.run_lm003_parity --output runs/lm003-not-authorized.jsonl
+usage: run_lm003_parity.py [-h] [--gpu-approved] --output OUTPUT
+run_lm003_parity.py: error: Separate GPU authorization is required
+Expected exit code 2; no output file created.
+
+Official backend: BLOCKED_NO_LOCAL_OFFICIAL_DEPENDENCY
+Official forward/gradient parity: NOT_RUN
+Frozen-depth inference or image access: NOT_RUN
