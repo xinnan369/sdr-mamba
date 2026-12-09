@@ -1,6 +1,6 @@
-# LM-001 | 已授权 GPU 验证
+# LM-001 | GPU 运行记录
 
-本轮根据项目负责人明确批准执行 PR #15 提交的冻结方案。上限为单 RTX 3090、十次运行、72,000 次成功更新、每组最多 3,600 秒、累计最多 21,600 秒、GPU 预检最多 600 秒、零新增下载。正式训练显存启动条件为至少 8 GiB 可用，PyTorch allocator reserved 上限 6 GiB。任务仅训练和评估 SHB 360/40；官方测试为 NOT_RUN。[冻结设计](PROTOCOL.md) · [预注册矩阵](experiment_matrix.json)
+PR #15 记录的 GPU 队列采用冻结方案的资源上限。上限为单 RTX 3090、十次运行、72,000 次成功更新、每组最多 3,600 秒、累计最多 21,600 秒、GPU 预检最多 600 秒、零新增下载。正式训练显存启动条件为至少 8 GiB 可用，PyTorch allocator reserved 上限 6 GiB。训练和评估使用 SHB 360/40。官方测试和外部验证均为 NOT_RUN。[当前状态](STATUS.md) · [回顾性 A0–A6](RETROSPECTIVE.md) · [冻结设计](PROTOCOL.md) · [预注册矩阵](experiment_matrix.json)
 
 ## 上机预检
 
@@ -11,8 +11,8 @@ RTX 3090 的 WSL 环境继续使用现有 Torch 2.2.2 / CUDA 12.1。五组各测
 | CNN-only | 1,241.6 | .905 |
 | Shared-2 Transformer | 2,046.2 | 1.280 |
 | Unshared-2 Transformer | 2,327.4 | 1.201 |
-| Shared-2 Mamba | 2,493.4 | 1.405 |
-| Unshared-2 Mamba | 2,612.0 | 1.417 |
+| Shared Mamba-style axial SSD reference K=2 | 2,493.4 | 1.405 |
+| Unshared Mamba-style axial SSD reference K=2 | 2,612.0 | 1.417 |
 
 预检计费 19.51 秒。预计 21,460.58 秒同时低于总上限和所有单组上限，峰值加余量低于显存上限。公式包含 1.5 倍合成时间、历史阶段下界、AdamW 状态估计和额外 512 MiB 显存余量。预检只用来决定能否启动，正式结束以资源账本和实测队列为准。[预检原始数据](gpu/gpu_preflight.json)
 
@@ -34,12 +34,12 @@ RTX 3090 的 WSL 环境继续使用现有 Torch 2.2.2 / CUDA 12.1。五组各测
 
 | 组 | 种子 | MAE ↓ | RMSE ↓ | Local nAP ↑ | 计数偏差 |
 |---|---:|---:|---:|---:|---:|
-| A4 Mamba K=1 | 42 | 20.070 | 27.339 | 0.291599 | −9.710 |
-| A4 Mamba K=1 | 123 | 21.315 | 28.797 | 0.291150 | −9.865 |
-| A5 Shared Mamba K=2 | 42 | 19.995 | 27.126 | 0.294286 | −8.775 |
-| A5 Shared Mamba K=2 | 123 | 20.605 | 27.820 | 0.297394 | −6.885 |
-| A6 Unshared Mamba K=2 | 42 | 21.205 | 29.102 | 0.293784 | −9.965 |
-| A6 Unshared Mamba K=2 | 123 | 19.785 | 27.027 | 0.302436 | −10.315 |
+| A4 Mamba-style axial SSD reference K=1 | 42 | 20.070 | 27.339 | 0.291599 | −9.710 |
+| A4 Mamba-style axial SSD reference K=1 | 123 | 21.315 | 28.797 | 0.291150 | −9.865 |
+| A5 Shared Mamba-style axial SSD reference K=2 | 42 | 19.995 | 27.126 | 0.294286 | −8.775 |
+| A5 Shared Mamba-style axial SSD reference K=2 | 123 | 20.605 | 27.820 | 0.297394 | −6.885 |
+| A6 Unshared Mamba-style axial SSD reference K=2 | 42 | 21.205 | 29.102 | 0.293784 | −9.965 |
+| A6 Unshared Mamba-style axial SSD reference K=2 | 123 | 19.785 | 27.027 | 0.302436 | −10.315 |
 
 | 配对差 | 种子 42 ΔMAE | 种子 123 ΔMAE | 等权 ΔMAE | 种子 42 ΔnAP | 种子 123 ΔnAP | 等权 ΔnAP |
 |---|---:|---:|---:|---:|---:|---:|

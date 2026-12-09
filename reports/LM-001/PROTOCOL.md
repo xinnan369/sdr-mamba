@@ -1,6 +1,6 @@
 # LM-001 冻结协议与待授权预算
 
-**CPU_ONLY_GPU_NOT_AUTHORIZED。** 本轮完成 CPU 模型、输入和评估接线。各行尚无 GPU 训练、精度或吞吐测量。[配置](../../configs/lm001.json) · [展开矩阵](experiment_matrix.json)
+2026-11-27 CPU 阶段冻结快照。当时的状态为 **CPU_ONLY_GPU_NOT_AUTHORIZED**，各行尚无 GPU 训练、精度或吞吐测量。[当前状态](STATUS.md) · [配置](../../configs/lm001.json) · [展开矩阵](experiment_matrix.json)
 
 ## 同协议对照
 

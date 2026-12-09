@@ -1,5 +1,7 @@
 # LM-001 | 共同点预测平台 CPU 工程报告
 
+本文件记录 2026-11-27 的 CPU 工程阶段。下文的 NOT_RUN 以该阶段为准。[当前状态](STATUS.md) · [GPU 运行记录](GPU.md)
+
 LM-001 在 SDR-Mamba 仓库单独交付。参考 LC-007B 的公平双调用与 EMA 协议、LC-007G 的初始化与空间可达核验。MAR-001B 和 SDR 的已验收结果保留。五组均复用预训练 ResNet-18、P2/P3、192 维投影、融合及原 stride-4 双槽人头点预测头。在固定窗口块中，仅 Mamba 组以自定义 SSD 参考算子替换 attention，LayerNorm、FFN 和残差保持一致。具体训练、评估与预算见冻结协议。[冻结协议](PROTOCOL.md) · [矩阵](experiment_matrix.json) · [LC-007B 验收 PR](https://github.com/xinnan369/looped-transform/pull/20) · [LC-007G 验收 PR](https://github.com/xinnan369/looped-transform/pull/30)
 
 ## 本地输入和初始化

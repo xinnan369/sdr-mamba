@@ -95,4 +95,4 @@ The frozen-weight diagnostic tests whether channel-mean drift explains overcount
 
 ## LM-001 CPU comparison platform
 
-The point-counting platform reuses pinned LoopCrowd components and the verified ShanghaiTech Part B development split. See the [CPU audit report](reports/LM-001/REPORT.md), [frozen protocol and GPU budget](reports/LM-001/PROTOCOL.md), and [GPU results for A4–A6](reports/LM-001/GPU.md).
+The point-counting platform reuses pinned LoopCrowd components and the ShanghaiTech Part B development split. See [current LM-001 status](reports/LM-001/STATUS.md), [A0–A6 retrospective](reports/LM-001/RETROSPECTIVE.md), and [LM-002 CPU fidelity and geometry audit](reports/LM-002/STATUS.md).

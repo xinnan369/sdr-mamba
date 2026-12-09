@@ -1,0 +1,42 @@
+{
+  "issue": 16,
+  "date": "2026-12-09",
+  "status": "CPU_REFERENCE_PASS",
+  "official_backend": "BLOCKED_NO_LOCAL_OFFICIAL_DEPENDENCY",
+  "official_numerical_and_gradient_parity": "NOT_RUN",
+  "gpu_testing": "NOT_RUN",
+  "training": "NOT_RUN",
+  "official_test": "NOT_RUN",
+  "external_validation": "NOT_RUN",
+  "external_download_bytes": 0,
+  "dataset_access": false,
+  "local_source": {
+    "release": "mamba_ssm 2.2.4",
+    "release_tar_gz_bytes": 91800,
+    "release_tar_gz_sha256": "e4114c69302796c91b71e90032c2d974f611608fab331582a80de6eaf075efb9",
+    "release_tar_gz_crc_and_isize": "PASS",
+    "requested_git_commit": "95d8aba8a8c75aedcaa6143713b11e745e7cd0d9",
+    "requested_git_commit_found_locally": false,
+    "wheel_sha256": "cd73ad0d56ff6101887fe5e82204a88a56826f0fdf7c98ab55de0678051b6eb6",
+    "wheel_crc": "PASS",
+    "wheel_native_extensions": 0,
+    "wheel_source_members_match_release": {
+      "mamba_ssm/modules/mamba2.py": "605e4439ff0baec8d8acaf4a191d9f0570eea9900065a065909124c472b08707",
+      "mamba_ssm/ops/triton/ssd_combined.py": "3717ba118605d9a5c9271d9195e2168c55b82242adcd46b143d3d9918f7c72ba",
+      "mamba_ssm/ops/triton/layernorm_gated.py": "eb6252e247b90f1c8a75946efbc1a221e0c4da701b6757ddae49f3495cf7a42f"
+    },
+    "other_installed_wsl_mamba_version": "2.2.2"
+  },
+  "cpu_tests": {
+    "torch": "2.2.2+cu121",
+    "cuda_visible": false,
+    "lm002_passed": 14,
+    "combined_passed": 19,
+    "combined_skipped": 4,
+    "failed": 0,
+    "window_side": 8,
+    "axial_reachable_tokens_after_one_call": 15,
+    "axial_reachable_tokens_after_two_calls": 64,
+    "full_attention_reachable_tokens_after_one_call": 64
+  }
+}

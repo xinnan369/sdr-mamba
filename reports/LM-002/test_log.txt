@@ -1,0 +1,31 @@
+LM-002 | CPU-only, no dependency installation, no dataset access
+
+Local source discovery
+Windows pip cache contained a 2.2.4 source distribution and a cached
+py3-none-any wheel from a retired local mamba-main checkout. The requested
+Git object was not found in the local repositories searched with lazy
+fetch disabled. A separate 2.3.1 cached sdist was not used. Windows Python
+had no installed mamba-ssm distribution. WSL's existing mamba-ssm Conda
+environment reported 2.2.2 in METADATA. No Mamba package was imported.
+
+Source distribution size: 91800 bytes
+Source distribution SHA-256: e4114c69302796c91b71e90032c2d974f611608fab331582a80de6eaf075efb9
+Source distribution gzip CRC and ISIZE: PASS (624640 uncompressed bytes)
+Wheel ZIP CRC: PASS
+Wheel SHA-256: cd73ad0d56ff6101887fe5e82204a88a56826f0fdf7c98ab55de0678051b6eb6
+Wheel native extension count: 0
+mamba_ssm/modules/mamba2.py 17479 605e4439ff0baec8d8acaf4a191d9f0570eea9900065a065909124c472b08707 wheel_match=True
+mamba_ssm/ops/triton/ssd_combined.py 53538 3717ba118605d9a5c9271d9195e2168c55b82242adcd46b143d3d9918f7c72ba wheel_match=True
+mamba_ssm/ops/triton/layernorm_gated.py 17763 eb6252e247b90f1c8a75946efbc1a221e0c4da701b6757ddae49f3495cf7a42f wheel_match=True
+
+Torch 2.2.2+cu121 CUDA visible: False
+Command: python -m pytest -q -rs tests/test_lm002.py tests/test_lm001.py
+...................ssss                                                  [100%]
+=========================== short test summary info ============================
+SKIPPED [2] tests/test_lm001.py:91: Set LM001_REFERENCE and LM001_ASSETS to exercise the offline platform
+SKIPPED [1] tests/test_lm001.py:121: Set LM001_REFERENCE and LM001_ASSETS to exercise the offline platform
+SKIPPED [1] tests/test_lm001.py:144: Set LM001_REFERENCE and LM001_ASSETS to exercise the offline platform
+19 passed, 4 skipped in 4.24s
+
+Official backend: BLOCKED_NO_LOCAL_OFFICIAL_DEPENDENCY
+Official output and gradient parity: NOT_RUN
