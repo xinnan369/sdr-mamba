@@ -1,0 +1,31 @@
+{
+  "issue": 17,
+  "parent_commit": "aab458d94ac7177f0ea3ad587a56e7073deaaee1",
+  "cpu_status": "CPU_HARNESS_PASS",
+  "official_backend": "BLOCKED_NO_LOCAL_OFFICIAL_DEPENDENCY",
+  "official_parity": "NOT_RUN",
+  "depth_diagnostic": "NOT_RUN",
+  "depth_k2_reproduction": "NOT_RUN",
+  "official_test": "NOT_RUN",
+  "checks": {
+    "lm003_cpu_tests_passed": 9,
+    "lm002_cpu_regression_passed": 14,
+    "cpu_tests_failed": 0,
+    "frozen_checkpoint_metadata_passed": 4,
+    "published_a5_hashes_verified": 2,
+    "local_e40_index_hashes_verified": 4,
+    "planned_full_line_parity_cases": 256,
+    "executed_official_parity_cases": 0
+  },
+  "scope": {
+    "image_reads": 0,
+    "gpu_tests": 0,
+    "optimizer_updates": 0,
+    "external_download_bytes": 0,
+    "installations": 0
+  },
+  "future_approval_proposals": {
+    "gpu_parity": {"devices": 1, "seconds": 1800, "reserved_limit_gib": 6, "minimum_free_gib": 8},
+    "frozen_depth": {"devices": 1, "seconds": 1800, "reserved_limit_gib": 6, "minimum_free_gib": 8}
+  }
+}
