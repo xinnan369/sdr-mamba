@@ -92,3 +92,7 @@ The five-arm ShanghaiTech Part B audit uses a common multiscale recipe and a pre
 ## MAR-001B readout diagnostics
 
 The frozen-weight diagnostic tests whether channel-mean drift explains overcounting beyond the training depth. The [MAR-001B report](reports/MAR-001B/REPORT.md) contains the preregistered decision, matched-image results, and CUDA reproduction commands. It uses the same development data and checkpoints as [MAR-001](reports/MAR-001/REPORT.md).
+
+## LM-001 CPU comparison platform
+
+The point-counting platform reuses pinned LoopCrowd components and the ShanghaiTech Part B development split. See [current LM-001 status](reports/LM-001/STATUS.md), [A0–A6 retrospective](reports/LM-001/RETROSPECTIVE.md), and [LM-002 CPU fidelity and geometry audit](reports/LM-002/STATUS.md).
