@@ -1,0 +1,17 @@
+{
+  "parent": "7824e013dd7b64a6901f1953fe8fbf3597000112",
+  "input_seed": 17005,
+  "direction_seed": 17006,
+  "rounds": 8,
+  "jvp_rounds": [1, 2, 4, 8],
+  "dtype": ["float32", "float64"],
+  "fixtures": ["zero", "unit", "scale_down", "scale_up", "mask_boundary"],
+  "conditions": ["original", "fixed025", "fixed050", "fixed075", "layerscale", "scbrd"],
+  "gate": {
+    "dtype": "float64",
+    "stress_cases": ["scale_down", "scale_up", "mask_boundary"],
+    "relative_drift_max_vs_nominal_controls": 0.95,
+    "jvp_max_vs_nominal_controls": 1.05,
+    "unit_first_update_min_vs_original": 0.45
+  }
+}

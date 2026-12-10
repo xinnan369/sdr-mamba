@@ -1,0 +1,9 @@
+A2/42 float32: synthetic matrix complete
+A2/42 float64: synthetic matrix complete
+A2/123 float32: synthetic matrix complete
+A2/123 float64: synthetic matrix complete
+A5/42 float32: synthetic matrix complete
+A5/42 float64: synthetic matrix complete
+A5/123 float32: synthetic matrix complete
+A5/123 float64: synthetic matrix complete
+STOP_NO_ADVANTAGE_OVER_SIMPLE_SCALING
