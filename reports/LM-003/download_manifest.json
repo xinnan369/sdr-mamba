@@ -1,0 +1,57 @@
+{
+  "issue": 17,
+  "authorization": "https://github.com/xinnan369/sdr-mamba/issues/17#issuecomment-7555071254",
+  "status": "BLOCKED_DIRECT_ROUTE_NOT_VERIFIED",
+  "destination": "~/lm003-wheelhouse/",
+  "external_download_bytes": 0,
+  "http_requests_to_wheel_or_mirror": 0,
+  "downloads_started": 0,
+  "installation": "NOT_RUN",
+  "official_gpu_parity": "NOT_RUN",
+  "route": {
+    "dns_check_only": "pypi.tuna.tsinghua.edu.cn",
+    "candidate_system_interface": "Intel(R) Wi-Fi 6 AX101",
+    "hardware_interface": true,
+    "process_http_and_https_proxy_loopback": true,
+    "windows_wininet_proxy_enabled": true,
+    "actual_transfer_route": "UNVERIFIED",
+    "network_settings_changed": false
+  },
+  "files": [
+    {
+      "filename": "mamba_ssm-2.2.4+cu11torch2.3cxx11abiFALSE-cp310-cp310-linux_x86_64.whl",
+      "version": "2.2.4",
+      "reference_url": "https://github.com/state-spaces/mamba/releases/download/v2.2.4/mamba_ssm-2.2.4%2Bcu11torch2.3cxx11abiFALSE-cp310-cp310-linux_x86_64.whl",
+      "domestic_mirror": null,
+      "final_redirect": null,
+      "publisher_bytes": 342774562,
+      "publisher_sha256": null,
+      "observed_bytes": null,
+      "observed_sha256": null,
+      "zip_crc": "NOT_RUN",
+      "metadata": "NOT_RUN",
+      "static_abi_check": "NOT_RUN",
+      "cache_reused": false,
+      "download_timestamp": null,
+      "blockers": ["DIRECT_ROUTE_NOT_VERIFIED", "NO_CONFIRMED_DOMESTIC_MIRROR_OR_SEPARATE_FOREIGN_SOURCE_EXCEPTION"]
+    },
+    {
+      "filename": "triton-2.3.1-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "version": "2.3.1",
+      "reference_url": "https://pypi.org/project/triton/2.3.1/#files",
+      "candidate_mirror_url": "https://pypi.tuna.tsinghua.edu.cn/simple/triton/",
+      "final_redirect": null,
+      "publisher_bytes": null,
+      "publisher_size_record": "approximately 168.1 MB",
+      "publisher_sha256": "3c84595cbe5e546b1b290d2a58b1494df5a2ef066dd890655e5b8a8a92205c33",
+      "observed_bytes": null,
+      "observed_sha256": null,
+      "zip_crc": "NOT_RUN",
+      "metadata": "NOT_RUN",
+      "static_abi_check": "NOT_RUN",
+      "cache_reused": false,
+      "download_timestamp": null,
+      "blockers": ["DIRECT_ROUTE_NOT_VERIFIED"]
+    }
+  ]
+}
