@@ -1,0 +1,20 @@
+LM-004 execution record
+Frozen commit: b9821bd6c0fd9aeef73c68eaa2547a44ae3dadad
+Config SHA-256: 45967fec597efc44f1b06e93a636ce8869240dd4e6ebe05f6f79fded59e54a81
+Authorization: https://github.com/xinnan369/sdr-mamba/issues/19#issuecomment-7555062547
+
+First submission used a WSL shell detached from the launching host command.
+The local Git bundle and frozen clone existed, but no runner log, output directory,
+exit file or surviving worker existed. No registered GPU case was started.
+
+Second submission anchored the frozen runner in an independent hidden WSL host process.
+The outer timeout was 1800 seconds. The runner wrote a terminal status atomically.
+Exit status: 0
+Runner stdout/stderr: empty
+Formal run results: engineering PASS, science STOP
+Completed resource rows: 1440
+Synchronized GPU seconds: 132.23863839899764
+Peak allocator reserved bytes: 253755392
+Optimizer updates: 0
+External download bytes: 0
+Official test: NOT_RUN

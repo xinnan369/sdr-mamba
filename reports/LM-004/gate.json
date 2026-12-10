@@ -1,0 +1,186 @@
+{
+  "code_commit": "b9821bd6c0fd9aeef73c68eaa2547a44ae3dadad",
+  "config_sha256": "45967fec597efc44f1b06e93a636ce8869240dd4e6ebe05f6f79fded59e54a81",
+  "authorization": "https://github.com/xinnan369/sdr-mamba/issues/19#issuecomment-7555062547",
+  "optimizer_updates": 0,
+  "downloads": 0,
+  "official_test": "NOT_RUN",
+  "device": {
+    "name": "NVIDIA GeForce RTX 3090",
+    "initial_free_bytes": 24436015104,
+    "total_bytes": 25769279488,
+    "torch": "2.2.2+cu121",
+    "cuda_runtime": "12.1"
+  },
+  "status": "PASS",
+  "scientific_status": "STOP",
+  "science_seed_pass": {
+    "42": false,
+    "123": false
+  },
+  "contrasts": [
+    {
+      "arm": "A2",
+      "seed": 42,
+      "before": 1,
+      "after": 2,
+      "mae": -2.7749999999999986,
+      "nap": 0.012916601334010847,
+      "fp": -25,
+      "fn": -110,
+      "recovered": 221,
+      "lost": 111
+    },
+    {
+      "arm": "A2",
+      "seed": 42,
+      "before": 2,
+      "after": 4,
+      "mae": 10.450000000000003,
+      "nap": -0.03686839245138268,
+      "fp": 78,
+      "fn": 314,
+      "recovered": 354,
+      "lost": 668
+    },
+    {
+      "arm": "A2",
+      "seed": 42,
+      "before": 4,
+      "after": 8,
+      "mae": 42.675,
+      "nap": -0.08754413685294726,
+      "fp": -986,
+      "fn": 1375,
+      "recovered": 4,
+      "lost": 1379
+    },
+    {
+      "arm": "A2",
+      "seed": 123,
+      "before": 1,
+      "after": 2,
+      "mae": -2.1499999999999986,
+      "nap": 0.007127040911267646,
+      "fp": 47,
+      "fn": -107,
+      "recovered": 216,
+      "lost": 109
+    },
+    {
+      "arm": "A2",
+      "seed": 123,
+      "before": 2,
+      "after": 4,
+      "mae": 23.525000000000002,
+      "nap": -0.02735243642715629,
+      "fp": -685,
+      "fn": 670,
+      "recovered": 195,
+      "lost": 865
+    },
+    {
+      "arm": "A2",
+      "seed": 123,
+      "before": 4,
+      "after": 8,
+      "mae": 42.349999999999994,
+      "nap": -0.05756251198069082,
+      "fp": -571,
+      "fn": 1189,
+      "recovered": 7,
+      "lost": 1196
+    },
+    {
+      "arm": "A5",
+      "seed": 42,
+      "before": 1,
+      "after": 2,
+      "mae": -3.25,
+      "nap": 0.008411327982259242,
+      "fp": 98,
+      "fn": -120,
+      "recovered": 201,
+      "lost": 81
+    },
+    {
+      "arm": "A5",
+      "seed": 42,
+      "before": 2,
+      "after": 4,
+      "mae": 17.675,
+      "nap": 0.0033847972169699925,
+      "fp": -667,
+      "fn": 434,
+      "recovered": 43,
+      "lost": 477
+    },
+    {
+      "arm": "A5",
+      "seed": 42,
+      "before": 4,
+      "after": 8,
+      "mae": 29.074999999999996,
+      "nap": -0.021954688584296833,
+      "fp": -454,
+      "fn": 727,
+      "recovered": 30,
+      "lost": 757
+    },
+    {
+      "arm": "A5",
+      "seed": 123,
+      "before": 1,
+      "after": 2,
+      "mae": -3.0500000000000007,
+      "nap": 0.00625962640996236,
+      "fp": 69,
+      "fn": -99,
+      "recovered": 217,
+      "lost": 118
+    },
+    {
+      "arm": "A5",
+      "seed": 123,
+      "before": 2,
+      "after": 4,
+      "mae": 13.425,
+      "nap": 0.0017125014421432994,
+      "fp": -605,
+      "fn": 398,
+      "recovered": 64,
+      "lost": 462
+    },
+    {
+      "arm": "A5",
+      "seed": 123,
+      "before": 4,
+      "after": 8,
+      "mae": 20.799999999999997,
+      "nap": -0.01683368998344148,
+      "fp": -353,
+      "fn": 513,
+      "recovered": 99,
+      "lost": 612
+    }
+  ],
+  "difference_in_differences": [
+    {
+      "seed": 42,
+      "mae": 7.224999999999998,
+      "nap": 0.040253189668352674,
+      "fp": -745,
+      "fn": 120
+    },
+    {
+      "seed": 123,
+      "mae": -10.100000000000001,
+      "nap": 0.02906493786929959,
+      "fp": 80,
+      "fn": -272
+    }
+  ],
+  "image_units": 1440,
+  "synchronized_seconds": 132.23863839899764,
+  "peak_reserved_bytes": 253755392
+}

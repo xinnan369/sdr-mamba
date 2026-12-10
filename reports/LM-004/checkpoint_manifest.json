@@ -1,0 +1,54 @@
+[
+  {
+    "arm": "A2",
+    "seed": 42,
+    "bytes": 25978837,
+    "sha256": "4ec82fd8ac32afdc471c9ce0b3a0766fe76024b13c1889c7c7caa8997676088e",
+    "epoch": 40,
+    "ema_step": 7200,
+    "ema_parameter_tensors": 51,
+    "reference_train_commit": "6471f222dbe1480ff7fca1ef0291215f2498d32f",
+    "published_ledger_verified": true,
+    "source_commit": "6471f222dbe1480ff7fca1ef0291215f2498d32f",
+    "path": "train/42/shared_2_aux_025/last.pt"
+  },
+  {
+    "arm": "A2",
+    "seed": 123,
+    "bytes": 25978773,
+    "sha256": "3883c9ecec336a09b7c01a016cb50f452e07d98e67ff66bff7058d59fc1c1292",
+    "epoch": 40,
+    "ema_step": 7200,
+    "ema_parameter_tensors": 51,
+    "reference_train_commit": "6471f222dbe1480ff7fca1ef0291215f2498d32f",
+    "published_ledger_verified": true,
+    "source_commit": "6471f222dbe1480ff7fca1ef0291215f2498d32f",
+    "path": "train/123/shared_2_aux_025/last.pt"
+  },
+  {
+    "arm": "A5",
+    "seed": 42,
+    "bytes": 25926922,
+    "sha256": "f18bf74e0259960a323dfa7419c8c849c602d60dacf152afe5051cf81605eff5",
+    "epoch": 40,
+    "ema_step": 7200,
+    "ema_parameter_tensors": 54,
+    "reference_train_commit": "1b0be7dad1e12e470b97281842c95be5a7560e45",
+    "published_ledger_verified": true,
+    "source_commit": "4a0f7b023e314af8ac6fe3c8ea0390d3428dee63",
+    "path": "runs/42/shared_2_mamba/last.pt"
+  },
+  {
+    "arm": "A5",
+    "seed": 123,
+    "bytes": 25926922,
+    "sha256": "e8ed8db2ccef983c8b8d643bb36daccbe6c527ba6730368ea76c31fe4efe7a8e",
+    "epoch": 40,
+    "ema_step": 7200,
+    "ema_parameter_tensors": 54,
+    "reference_train_commit": "1b0be7dad1e12e470b97281842c95be5a7560e45",
+    "published_ledger_verified": true,
+    "source_commit": "4a0f7b023e314af8ac6fe3c8ea0390d3428dee63",
+    "path": "runs/123/shared_2_mamba/last.pt"
+  }
+]

@@ -1,0 +1,65 @@
+{
+  "status": "PASS",
+  "completed": [
+    {
+      "arm": "A2",
+      "seed": 42,
+      "historical_summary": {
+        "images": 40,
+        "mae": 22.875,
+        "rmse": 31.26379695430483,
+        "bias": -10.625,
+        "nap": 0.29825599397957436,
+        "tp": 2515,
+        "fp": 1355,
+        "fn": 1780
+      },
+      "same_run_dual_path": "EXACT"
+    },
+    {
+      "arm": "A2",
+      "seed": 123,
+      "historical_summary": {
+        "images": 40,
+        "mae": 19.05,
+        "rmse": 25.3298243183801,
+        "bias": -7.05,
+        "nap": 0.29720813919314953,
+        "tp": 2554,
+        "fp": 1459,
+        "fn": 1741
+      },
+      "same_run_dual_path": "EXACT"
+    },
+    {
+      "arm": "A5",
+      "seed": 42,
+      "historical_summary": {
+        "images": 40,
+        "mae": 20.05,
+        "rmse": 27.145902084845144,
+        "bias": -9.75,
+        "nap": 0.2944383306262993,
+        "tp": 2508,
+        "fp": 1397,
+        "fn": 1787
+      },
+      "same_run_dual_path": "EXACT"
+    },
+    {
+      "arm": "A5",
+      "seed": 123,
+      "historical_summary": {
+        "images": 40,
+        "mae": 19.95,
+        "rmse": 27.0675081970986,
+        "bias": -7.45,
+        "nap": 0.29756261873839385,
+        "tp": 2573,
+        "fp": 1424,
+        "fn": 1722
+      },
+      "same_run_dual_path": "EXACT"
+    }
+  ]
+}
