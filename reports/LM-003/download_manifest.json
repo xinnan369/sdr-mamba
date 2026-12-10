@@ -1,57 +1,171 @@
 {
   "issue": 17,
   "authorization": "https://github.com/xinnan369/sdr-mamba/issues/17#issuecomment-7555071254",
-  "status": "BLOCKED_DIRECT_ROUTE_NOT_VERIFIED",
+  "direct_download_confirmation": "2026-12-10, project chat: 授权此次下载，直接下就可以",
   "destination": "~/lm003-wheelhouse/",
-  "external_download_bytes": 0,
-  "http_requests_to_wheel_or_mirror": 0,
-  "downloads_started": 0,
+  "approved_asset_bytes": 510829811,
   "installation": "NOT_RUN",
   "official_gpu_parity": "NOT_RUN",
   "route": {
-    "dns_check_only": "pypi.tuna.tsinghua.edu.cn",
-    "candidate_system_interface": "Intel(R) Wi-Fi 6 AX101",
-    "hardware_interface": true,
-    "process_http_and_https_proxy_loopback": true,
-    "windows_wininet_proxy_enabled": true,
-    "actual_transfer_route": "UNVERIFIED",
-    "network_settings_changed": false
+    "interface_name": "WLAN",
+    "interface_index": 5,
+    "hardware_interface": "Intel(R) Wi-Fi 6 AX101",
+    "per_request_direct": true,
+    "network_settings_changed": false,
+    "mamba": "physical direct prefix, then existing loopback HTTPS proxy",
+    "triton": "verified hardware WLAN direct"
   },
   "files": [
     {
       "filename": "mamba_ssm-2.2.4+cu11torch2.3cxx11abiFALSE-cp310-cp310-linux_x86_64.whl",
       "version": "2.2.4",
       "reference_url": "https://github.com/state-spaces/mamba/releases/download/v2.2.4/mamba_ssm-2.2.4%2Bcu11torch2.3cxx11abiFALSE-cp310-cp310-linux_x86_64.whl",
-      "domestic_mirror": null,
-      "final_redirect": null,
+      "asset_api": "https://api.github.com/repos/state-spaces/mamba/releases/assets/211646765",
+      "final_redirect_origin": "https://release-assets.githubusercontent.com",
       "publisher_bytes": 342774562,
       "publisher_sha256": null,
-      "observed_bytes": null,
-      "observed_sha256": null,
-      "zip_crc": "NOT_RUN",
-      "metadata": "NOT_RUN",
-      "static_abi_check": "NOT_RUN",
       "cache_reused": false,
-      "download_timestamp": null,
-      "blockers": ["DIRECT_ROUTE_NOT_VERIFIED", "NO_CONFIRMED_DOMESTIC_MIRROR_OR_SEPARATE_FOREIGN_SOURCE_EXCEPTION"]
+      "first_transfer_start": "2026-12-10T09:34:20.2229513+08:00",
+      "resume_start": "2026-12-10T09:40:33.0993426+08:00",
+      "resume_offset": 11636736,
+      "resume_prefix_sha256": "d3451a374856beae2cbaa864783f54eaaffaee116064834959d8cd933e7c9872",
+      "static_verification": {
+        "filename": "mamba_ssm-2.2.4+cu11torch2.3cxx11abiFALSE-cp310-cp310-linux_x86_64.whl",
+        "observed_bytes": 342774562,
+        "observed_sha256": "59259026687cef242c381d8eea7441e10a470cd6812501ad11bf345a7826b9ac",
+        "publisher_sha256": null,
+        "publisher_hash_check": "NOT_PUBLISHED",
+        "zip_crc": "PASS",
+        "name": "mamba-ssm",
+        "version": "2.2.4",
+        "requires_python": ">=3.9",
+        "requires_dist": [
+          "torch",
+          "ninja",
+          "einops",
+          "transformers",
+          "packaging",
+          "setuptools>=61.0.0",
+          "causal-conv1d>=1.2.0; extra == \"causal-conv1d\"",
+          "pytest; extra == \"dev\""
+        ],
+        "tags": [
+          "cp310-cp310-linux_x86_64"
+        ],
+        "elf64_x86_64": [
+          "selective_scan_cuda.cpython-310-x86_64-linux-gnu.so"
+        ],
+        "pinned_source_hashes": {
+          "mamba_ssm/modules/mamba2.py": "605e4439ff0baec8d8acaf4a191d9f0570eea9900065a065909124c472b08707",
+          "mamba_ssm/ops/triton/ssd_combined.py": "3717ba118605d9a5c9271d9195e2168c55b82242adcd46b143d3d9918f7c72ba",
+          "mamba_ssm/ops/triton/layernorm_gated.py": "eb6252e247b90f1c8a75946efbc1a221e0c4da701b6757ddae49f3495cf7a42f"
+        }
+      },
+      "observed_bytes": 342774562,
+      "observed_sha256": "59259026687cef242c381d8eea7441e10a470cd6812501ad11bf345a7826b9ac",
+      "zip_crc": "PASS",
+      "previous_direct_exit": {
+        "curl_code": 18,
+        "retained_bytes": 83886080,
+        "ended": "2026-12-10T10:48:28.9282872+08:00"
+      },
+      "proxy_resume": {
+        "offset": 83886080,
+        "prefix_sha256": "d86cf22dd56a024ff1dfee92db7165ba2156b1c218d87bc9a156ca25d85896e0",
+        "start": "2026-12-10T12:25:54.0429465+08:00",
+        "end": "2026-12-10T12:27:32.6089212+08:00",
+        "connection_peer": "127.0.0.1",
+        "http_status": 206,
+        "received_bytes": 258888482,
+        "seconds": 98.475823,
+        "curl_exit": 0
+      }
     },
     {
       "filename": "triton-2.3.1-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
       "version": "2.3.1",
-      "reference_url": "https://pypi.org/project/triton/2.3.1/#files",
-      "candidate_mirror_url": "https://pypi.tuna.tsinghua.edu.cn/simple/triton/",
-      "final_redirect": null,
-      "publisher_bytes": null,
-      "publisher_size_record": "approximately 168.1 MB",
+      "publisher_metadata_url": "https://pypi.org/pypi/triton/2.3.1/json",
+      "source_url": "https://pypi.tuna.tsinghua.edu.cn/packages/d7/69/8a9fde07d2d27a90e16488cdfe9878e985a247b2496a4b5b1a2126042528/triton-2.3.1-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "redirected": false,
+      "remote_ipv4": "101.6.15.130",
+      "http_status": 200,
+      "publisher_bytes": 168055249,
       "publisher_sha256": "3c84595cbe5e546b1b290d2a58b1494df5a2ef066dd890655e5b8a8a92205c33",
-      "observed_bytes": null,
-      "observed_sha256": null,
-      "zip_crc": "NOT_RUN",
-      "metadata": "NOT_RUN",
-      "static_abi_check": "NOT_RUN",
+      "observed_bytes": 168055249,
+      "observed_sha256": "3c84595cbe5e546b1b290d2a58b1494df5a2ef066dd890655e5b8a8a92205c33",
+      "publisher_hash_check": "PASS",
+      "zip_crc": "PASS",
+      "metadata": {
+        "name": "triton",
+        "version": "2.3.1",
+        "requires_python": null,
+        "runtime_requires_dist": [
+          "filelock"
+        ]
+      },
+      "static_abi": {
+        "tags": [
+          "cp310-cp310-manylinux_2_17_x86_64",
+          "cp310-cp310-manylinux2014_x86_64"
+        ],
+        "elf64_x86_64": [
+          "triton/_C/libtriton.so"
+        ]
+      },
       "cache_reused": false,
-      "download_timestamp": null,
-      "blockers": ["DIRECT_ROUTE_NOT_VERIFIED"]
+      "download_started": "2026-12-10T09:37:37.6431028+08:00",
+      "download_completed": "2026-12-10T09:38:02.3258301+08:00",
+      "transfer_seconds": 16.970712,
+      "static_verification": {
+        "filename": "triton-2.3.1-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "observed_bytes": 168055249,
+        "observed_sha256": "3c84595cbe5e546b1b290d2a58b1494df5a2ef066dd890655e5b8a8a92205c33",
+        "publisher_sha256": "3c84595cbe5e546b1b290d2a58b1494df5a2ef066dd890655e5b8a8a92205c33",
+        "publisher_hash_check": "PASS",
+        "zip_crc": "PASS",
+        "name": "triton",
+        "version": "2.3.1",
+        "requires_python": null,
+        "requires_dist": [
+          "filelock",
+          "cmake >=3.20 ; extra == 'build'",
+          "lit ; extra == 'build'",
+          "autopep8 ; extra == 'tests'",
+          "flake8 ; extra == 'tests'",
+          "isort ; extra == 'tests'",
+          "numpy ; extra == 'tests'",
+          "pytest ; extra == 'tests'",
+          "scipy >=1.7.1 ; extra == 'tests'",
+          "torch ; extra == 'tests'",
+          "matplotlib ; extra == 'tutorials'",
+          "pandas ; extra == 'tutorials'",
+          "tabulate ; extra == 'tutorials'",
+          "torch ; extra == 'tutorials'"
+        ],
+        "tags": [
+          "cp310-cp310-manylinux_2_17_x86_64",
+          "cp310-cp310-manylinux2014_x86_64"
+        ],
+        "elf64_x86_64": [
+          "triton/_C/libtriton.so"
+        ],
+        "pinned_source_hashes": {}
+      }
     }
-  ]
+  ],
+  "status": "DOWNLOAD_VERIFIED",
+  "route_authorization": "https://github.com/xinnan369/sdr-mamba/issues/17#issuecomment-7574850686",
+  "observed_total_wheel_bytes": 510829811,
+  "installation_budget": {
+    "isolated_environment_gib": 8,
+    "estimated_cpu_minutes": 20,
+    "executed": false
+  },
+  "gpu_parity_budget": {
+    "rtx3090_devices": 1,
+    "max_seconds": 1800,
+    "minimum_free_gib": 8,
+    "max_reserved_gib": 6,
+    "executed": false
+  }
 }

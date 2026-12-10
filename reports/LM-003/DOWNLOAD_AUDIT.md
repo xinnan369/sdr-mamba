@@ -1,16 +1,23 @@
 # LM-003 | 两个指定 wheel 的下载审计
 
-**BLOCKED_DIRECT_ROUTE_NOT_VERIFIED。** 两个精确的原生 wheel 均未在已查本地缓存或断点中找到。已获两个指定文件的下载批准，批准同时保留独立境外来源和直连规则。[下载范围](https://github.com/xinnan369/sdr-mamba/issues/17#issuecomment-7555071254) · [跟进](https://github.com/xinnan369/sdr-mamba/issues/17#issuecomment-7571477416)
+**DOWNLOAD_VERIFIED / READY_FOR_REVIEW。** 两个 wheel 已保存到 WSL `~/lm003-wheelhouse/`，合计 510,829,811 字节，均通过大小、ZIP CRC 和静态包检查。未安装或执行 wheel。
 
-已查配置的 WSL 用户目录、`/opt`、下载目录、wheelhouse，以及 Windows 下载、项目与 pip 缓存的命名文件。已有 mamba-ssm 2.2.4 纯 Python wheel 和源码缓存不能提供目标原生扩展。此前已记录的 WSL 2.2.2 原生轮子版本不同。本轮未复用这些文件。[已有环境](ENVIRONMENT.md)
+2026-12-10，负责人先批准下载两个指定 wheel，随后专项允许用现有代理以及 Mamba 官方 GitHub Release 和资产 CDN 境外重定向。其他依赖、安装和官方 GPU parity 均为 NOT_RUN。[下载范围](https://github.com/xinnan369/sdr-mamba/issues/17#issuecomment-7555071254) · [专项授权](https://github.com/xinnan369/sdr-mamba/issues/17#issuecomment-7574850686)
 
-在允许的小范围核验中，只解析了拟用于 Triton 的清华 TUNA 国内 PyPI 镜像域名。目标解析地址的系统路由指向物理 Intel WLAN，WinHTTP 配置为直连。同时 Windows WinINet 代理启用，当前进程 HTTP_PROXY、HTTPS_PROXY 均指向 loopback。默认路由不能证明经现有代理配置的实际下载连接物理直连。按项目网络规则在 HTTP 请求前停止。未更改代理、VPN 或路由。未请求两个官方境外端点、未追踪重定向、未启动下载。
+本地起初无目标原生 wheel。Triton 经物理 Intel Wi-Fi 6 AX101（WLAN / 接口 5）直连完成。Mamba 直连中断后，按专项授权使用现有系统环境的 loopback HTTPS 代理续传。TLS 校验始终开启，未改动系统代理、路由或 VPN。[首次审计快照](https://github.com/xinnan369/sdr-mamba/blob/d9510e162ec6d96aa81400fac3c53f5eadc16829/reports/LM-003/DOWNLOAD_AUDIT.md)
 
-| 文件 | 负责人核对的官方元数据 | 本轮状态 |
+| 文件 | 来源与最终域名 | 核验基准 |
 |---|---|---|
-| `mamba_ssm-2.2.4+cu11torch2.3cxx11abiFALSE-cp310-cp310-linux_x86_64.whl` | 发布字节 342,774,562，发布方 digest 为 null。[候选官方发布](https://github.com/state-spaces/mamba/releases/download/v2.2.4/mamba_ssm-2.2.4%2Bcu11torch2.3cxx11abiFALSE-cp310-cp310-linux_x86_64.whl) | 尚无已确认的国内发布镜像。若使用官方 GitHub 发布及其境外重定向，须单独确认例外。 |
-| `triton-2.3.1-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl` | 约 168.1 MB，发布方 SHA-256 为 `3c84595cbe5e546b1b290d2a58b1494df5a2ef066dd890655e5b8a8a92205c33`。[官方文件索引](https://pypi.org/project/triton/2.3.1/#files) | TUNA 镜像文件、精确字节和重定向未核验，实际下载路由未证实。 |
+| `mamba_ssm-2.2.4+cu11torch2.3cxx11abiFALSE-cp310-cp310-linux_x86_64.whl` | [GitHub 官方发布](https://github.com/state-spaces/mamba/releases/download/v2.2.4/mamba_ssm-2.2.4%2Bcu11torch2.3cxx11abiFALSE-cp310-cp310-linux_x86_64.whl)，最终 `release-assets.githubusercontent.com`。官方资产 ID 211646765。 | 342,774,562 字节。官方摘要为 null。 |
+| `triton-2.3.1-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl` | [清华 TUNA 直接文件](https://pypi.tuna.tsinghua.edu.cn/packages/d7/69/8a9fde07d2d27a90e16488cdfe9878e985a247b2496a4b5b1a2126042528/triton-2.3.1-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl)，HTTP 200，无重定向。 | 168,055,249 字节。PyPI SHA-256 `3c84595cbe5e546b1b290d2a58b1494df5a2ef066dd890655e5b8a8a92205c33`。[发布文件元数据](https://pypi.org/pypi/triton/2.3.1/json) |
 
-拟保存目录为 WSL `~/lm003-wheelhouse/`。当前实测字节、SHA-256、ZIP CRC、METADATA、原生 ELF/ABI 和下载时间均未取得。取得文件后再核对名称、版本、CPython 3.10、Linux x86-64，以及 Mamba 的 CUDA 11/Torch 2.3/C++11 ABI FALSE 标签，与冻结目标环境交叉检查。Mamba 的实测 SHA-256 只用于本地完整性台账。Triton 必须与发布方 SHA-256 比对。只静态查看文件，避免解出或运行 wheel 代码。
+Triton 从 TUNA 直接地址 `101.6.15.130` 完成，实测 168,055,249 字节，SHA-256 匹配 PyPI 发布值，ZIP CRC 通过。静态读取 METADATA 为 `triton 2.3.1`，WHEEL 标记为 CPython 3.10 / manylinux_2_17 / manylinux2014 Linux x86-64，`libtriton.so` 为 ELF64 x86-64。与 Torch 2.3.1 的发行依赖版本一致，运行时兼容性留待后续授权验证。文件位于 WSL `~/lm003-wheelhouse/`。
 
-下一步需提供已核验的本地 wheel，或在项目允许的实际物理直连网络上继续。若无法用可靠国内镜像取得 Mamba，需负责人明确批准官方 GitHub 及最终境外重定向的专项例外。取得两个完整 wheel 后，沿用既有 8 GiB 隔离环境预留与单 RTX 3090、30 分钟的官方 parity 草案。安装与正式 parity 均依赖另外的明确授权。[预算与一致性协议](PARITY_PROTOCOL.md) · [机器可读账本](download_manifest.json)
+Mamba 早期直连先后因持续低吞吐和发布页 HEAD 超时留下断点。按要求正常续传后，远端提前结束响应，curl 退出码 18，实际保留 83,886,080 字节。该前缀 SHA-256 为 `d86cf22dd56a024ff1dfee92db7165ba2156b1c218d87bc9a156ca25d85896e0`，随后从此偏移使用获准代理续传同一官方资产。未公开签名 URL 参数。[静态审计器](../../scripts/audit_lm003_wheels.py)
+
+代理续传于 2026-12-10 12:25:54（北京时间）开始，12:27:32 结束。连接对端为现有 loopback 代理，资产 CDN 返回 HTTP 206，新增 258,888,482 字节。完整文件实测 SHA-256 为 `59259026687cef242c381d8eea7441e10a470cd6812501ad11bf345a7826b9ac`，官方未提供可比对的发布方摘要。METADATA 为 `mamba-ssm 2.2.4`；wheel 标签为 `cp310-cp310-linux_x86_64`，`selective_scan_cuda.cpython-310-x86_64-linux-gnu.so` 的 ELF 头为 x86-64。三个固定 Mamba-2 源码成员的 SHA-256 均匹配 LM-002 记录。CUDA 11、Torch 2.3、C++11 ABI FALSE 依据官方文件名，运行时 ABI 尚未测试。[机器可读账本](download_manifest.json)
+
+## 后续独立预算
+
+- **离线安装提案**。预留 8 GiB，预计 20 分钟 CPU 时间。将现有 Python 3.10 / Torch 2.3.1+cu118 / causal-conv1d 1.4.0 克隆到隔离目录，复核依赖和哈希，再用离线、禁索引模式安装固定 wheel。Mamba 元数据要求 setuptools ≥61，现有 Python 3.10 环境记录为 58.0.0，需先核实可用的合规本地包，缺件则停止。验收包含 `pip check`、版本和导入，原环境保留。
+- **官方 GPU parity 提案**。安装验收后单独申请单张 RTX 3090、至多 30 分钟、启动至少 8 GiB 可用、reserved 显存上限 6 GiB。仅用冻结的合成用例，零训练、零真实数据、零下载。执行前按验收意见补齐单卡核验、所有 case 的结束限额检查及退出账本。两项提案均等待另行授权。[环境](ENVIRONMENT.md) · [一致性协议](PARITY_PROTOCOL.md) · [验收意见](https://github.com/xinnan369/sdr-mamba/issues/17#issuecomment-7554991504)
