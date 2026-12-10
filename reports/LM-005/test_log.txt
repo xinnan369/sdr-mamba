@@ -1,0 +1,12 @@
+.................                                                        [100%]
+17 passed in 6.64s
+
+Initial CPU test run before freeze: 2 failed, 3 passed, 3 skipped.
+Failure in both unity tests: torch.full inferred integer dtype from a fixed
+gain of 1, preventing nn.Parameter from requiring gradients.
+The LayerScale initializer now converts the scalar to float. Final run
+enabled both pinned local model fixtures and exercised the whole suite.
+
+Archive verification: 1,920 matching dynamics and channel-stat keys,
+192 finite channel means and variances per row, 960 finite JVPs,
+and all reported bounded gains in [0, 1].
