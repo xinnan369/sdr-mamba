@@ -1,0 +1,1434 @@
+{
+ "start": "2026-12-24T02:41:09.533142+00:00",
+ "end": "2026-12-24T02:41:45.590917+00:00",
+ "counts": {
+  "HTTP2": 872,
+  "HTTP1": 101,
+  "WHEELCACHE": 15,
+  "HOMEWHEEL": 12,
+  "PROJECT": 2,
+  "BUNDLED": 2
+ },
+ "rust": [
+  {
+   "n": "safetensors",
+   "v": "0.8.0",
+   "src": "HTTP2:75c76ba3da983fc745a6549a0de110dcd624d42b682204260c21f535",
+   "tags": [
+    "cp310-abi3-manylinux_2_17_x86_64",
+    "cp310-abi3-manylinux2014_x86_64"
+   ],
+   "accepted_target_version_and_tag": false,
+   "compatible_expanded": [
+    "cp310-abi3-manylinux2014_x86_64",
+    "cp310-abi3-manylinux_2_17_x86_64"
+   ],
+   "reason": "version"
+  },
+  {
+   "n": "safetensors",
+   "v": "0.4.3",
+   "src": "HTTP2:fdfafeee430ec4604a7e51986a2cd86e1a628b4deabb443cdbc997c9",
+   "tags": [
+    "cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64"
+   ],
+   "accepted_target_version_and_tag": false,
+   "compatible_expanded": [],
+   "reason": "version"
+  },
+  {
+   "n": "safetensors",
+   "v": "0.5.3",
+   "src": "HTTP2:55682b9487827a7a4db720e58eb5ad473bf7a2ad674fa6761a606eda",
+   "tags": [
+    "cp38-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64"
+   ],
+   "accepted_target_version_and_tag": true,
+   "compatible_expanded": [
+    "cp38-abi3-manylinux2014_x86_64",
+    "cp38-abi3-manylinux_2_17_x86_64"
+   ],
+   "reason": "compatible"
+  },
+  {
+   "n": "safetensors",
+   "v": "0.5.3",
+   "src": "HTTP2:ed16797021c157af539a681bb13ee856a939baae59a2da1a21e25385",
+   "tags": [
+    "cp38-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64"
+   ],
+   "accepted_target_version_and_tag": true,
+   "compatible_expanded": [
+    "cp38-abi3-manylinux2014_x86_64",
+    "cp38-abi3-manylinux_2_17_x86_64"
+   ],
+   "reason": "compatible"
+  },
+  {
+   "n": "tokenizers",
+   "v": "0.21.1",
+   "src": "HTTP2:0402a1c19dd37c9cf77c857767cf0aeb37fa266f8a59b2c6dda1ee30",
+   "tags": [
+    "cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64"
+   ],
+   "accepted_target_version_and_tag": false,
+   "compatible_expanded": [
+    "cp39-abi3-manylinux2014_x86_64",
+    "cp39-abi3-manylinux_2_17_x86_64"
+   ],
+   "reason": "version"
+  },
+  {
+   "n": "tokenizers",
+   "v": "0.19.1",
+   "src": "HTTP2:070ee07135b7eceae4ca5e6c7eac780cd5d9074c21eaad3c5cc6e842",
+   "tags": [
+    "cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64"
+   ],
+   "accepted_target_version_and_tag": true,
+   "compatible_expanded": [
+    "cp310-cp310-manylinux2014_x86_64",
+    "cp310-cp310-manylinux_2_17_x86_64"
+   ],
+   "reason": "compatible"
+  },
+  {
+   "n": "tokenizers",
+   "v": "0.21.1",
+   "src": "HTTP2:10d3e7fef43c91dbb5eb823c8f8c5b6d37d809eb2c20cb3ef86cbd40",
+   "tags": [
+    "cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64"
+   ],
+   "accepted_target_version_and_tag": false,
+   "compatible_expanded": [
+    "cp39-abi3-manylinux2014_x86_64",
+    "cp39-abi3-manylinux_2_17_x86_64"
+   ],
+   "reason": "version"
+  },
+  {
+   "n": "safetensors",
+   "v": "0.5.3",
+   "src": "HTTP1:ed16797021c157af539a681bb13ee856a939baae59a2da1a21e25385",
+   "tags": [
+    "cp38-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64"
+   ],
+   "accepted_target_version_and_tag": true,
+   "compatible_expanded": [
+    "cp38-abi3-manylinux2014_x86_64",
+    "cp38-abi3-manylinux_2_17_x86_64"
+   ],
+   "reason": "compatible"
+  }
+ ],
+ "candidate_errors": [
+  [
+   "[non-target cp311 wheel]",
+   "BadZipFile"
+  ],
+  [
+   "[non-target cp311 wheel]",
+   "BadZipFile"
+  ]
+ ],
+ "local_index_hashes": 541,
+ "missing": [],
+ "records": {
+  "causal-conv1d": {
+   "v": "1.4.0",
+   "src": "HOMEWHEEL:causal_conv1d-1.4.0+cu118torch2.3cxx11abiFALSE-cp310-cp310-linux_x86_64.whl",
+   "off": 0,
+   "end": 103832060,
+   "n": 103832060,
+   "sha": null,
+   "min_header": 0,
+   "cd": 103831200,
+   "eocd": 103832038,
+   "end_incl_comment": 103832060,
+   "entries": 10,
+   "cd_reported": 103831200,
+   "cd_end": 103832038,
+   "crc_record_verified": null,
+   "record_errors": [],
+   "alloc": 178860032,
+   "outer_metadata_sha": "4de9bc10e2ce3fe5499e3571a8a485444f69efe01b7e1eecfc72ad5660bc99e4",
+   "wheel_metadata_sha": "cfb8f12a461128a27b49f3df30ac0faa94f3031188a88b79fd5ef86144a18211",
+   "tags": [
+    "cp310-cp310-linux_x86_64"
+   ],
+   "expanded_compatible": [
+    "cp310-cp310-linux_x86_64"
+   ],
+   "requires_python": ">=3.8",
+   "headers": {},
+   "duplicate_candidates": 1
+  },
+  "certifi": {
+   "v": "2025.1.31",
+   "src": "HTTP2:cc16826ce8bf6947c7150c9203fa3b2207844603fcdb81ce4309e103",
+   "off": 0,
+   "end": 166393,
+   "n": 166393,
+   "sha": "ca78db4565a652026a4db2bcdf68f2fb589ea80d0be70e03929ed730746b84fe",
+   "min_header": 0,
+   "cd": 165645,
+   "eocd": 166371,
+   "end_incl_comment": 166393,
+   "entries": 10,
+   "cd_reported": 165645,
+   "cd_end": 166371,
+   "crc_record_verified": null,
+   "record_errors": [],
+   "alloc": 335872,
+   "outer_metadata_sha": "b7991c4f9686bb4750ebfa6c50d6584ea9c2d2e0919e9a277b09b7b988de1db8",
+   "wheel_metadata_sha": "227f454cdc5e3fad0a9d3906c3bc24ea624f61dfdd4128c46665dd05d30223ef",
+   "tags": [
+    "py3-none-any"
+   ],
+   "expanded_compatible": [
+    "py3-none-any"
+   ],
+   "requires_python": ">=3.6",
+   "headers": {
+    "content-type": "application/zip",
+    "content-length": "166393"
+   },
+   "duplicate_candidates": 2
+  },
+  "charset-normalizer": {
+   "v": "3.4.1",
+   "src": "HTTP2:eab778509f538bf964ba3a35725492ecc7f904a019117f4a63d22cb0",
+   "off": 0,
+   "end": 146123,
+   "n": 146123,
+   "sha": "b010a7a4fd316c3c484d482922d13044979e78d1861f0e0650423144c616a46a",
+   "min_header": 0,
+   "cd": 144172,
+   "eocd": 146101,
+   "end_incl_comment": 146123,
+   "entries": 24,
+   "cd_reported": 144172,
+   "cd_end": 146101,
+   "crc_record_verified": 20,
+   "record_errors": [],
+   "alloc": 516096,
+   "outer_metadata_sha": "25bc87ce19aa661fee8049f563b4d8ec20d8640f45a14e813f6e61ac23437f9d",
+   "wheel_metadata_sha": "9b6fe024fafbc679c67e2134d77b55ce00be49cd6c15762c9307fb932a851d79",
+   "tags": [
+    "cp310-cp310-manylinux_2_17_x86_64",
+    "cp310-cp310-manylinux2014_x86_64"
+   ],
+   "expanded_compatible": [
+    "cp310-cp310-manylinux2014_x86_64",
+    "cp310-cp310-manylinux_2_17_x86_64"
+   ],
+   "requires_python": ">=3.7",
+   "headers": {
+    "content-type": "application/zip",
+    "content-length": "146123"
+   },
+   "duplicate_candidates": 1
+  },
+  "einops": {
+   "v": "0.8.1",
+   "src": "HTTP2:9d86ed28bad4a7476ca458da518c4618091127a9734d4a2ccf06f056",
+   "off": 0,
+   "end": 64359,
+   "n": 64359,
+   "sha": "919387eb55330f5757c6bea9165c5ff5cfe63a642682ea788a6d472576d81737",
+   "min_header": 0,
+   "cd": 62150,
+   "eocd": 64337,
+   "end_incl_comment": 64359,
+   "entries": 31,
+   "cd_reported": 62150,
+   "cd_end": 64337,
+   "crc_record_verified": null,
+   "record_errors": [],
+   "alloc": 290816,
+   "outer_metadata_sha": "79529559045603ccd27713c844f2b57247c48e93135077bdb904bc53ed189403",
+   "wheel_metadata_sha": "aad0b0a12256807936d52d4a6f88a1773236ae527564a688bab4e3fe780e8724",
+   "tags": [
+    "py3-none-any"
+   ],
+   "expanded_compatible": [
+    "py3-none-any"
+   ],
+   "requires_python": ">=3.8",
+   "headers": {
+    "content-type": "application/zip",
+    "content-length": "64359"
+   },
+   "duplicate_candidates": 3
+  },
+  "filelock": {
+   "v": "3.18.0",
+   "src": "HTTP2:c7f91b5d9d1a8f0e50a4b7f2c079b2d2e03a0e43bf83ed3875aa1878",
+   "off": 0,
+   "end": 16215,
+   "n": 16215,
+   "sha": "c401f4f8377c4464e6db25fff06205fd89bdd83b65eb0488ed1b160f780e21de",
+   "min_header": 0,
+   "cd": 15230,
+   "eocd": 16193,
+   "end_incl_comment": 16215,
+   "entries": 14,
+   "cd_reported": 15230,
+   "cd_end": 16193,
+   "crc_record_verified": null,
+   "record_errors": [],
+   "alloc": 77824,
+   "outer_metadata_sha": "6ccceb64c205cad21b820fd668ba261fbf62ffb284c7c6a15f42090716f1d7f2",
+   "wheel_metadata_sha": "aad0b0a12256807936d52d4a6f88a1773236ae527564a688bab4e3fe780e8724",
+   "tags": [
+    "py3-none-any"
+   ],
+   "expanded_compatible": [
+    "py3-none-any"
+   ],
+   "requires_python": ">=3.9",
+   "headers": {
+    "content-type": "application/zip",
+    "content-length": "16215"
+   },
+   "duplicate_candidates": 2
+  },
+  "fsspec": {
+   "v": "2025.3.0",
+   "src": "HTTP2:2f138a33bb52afe3a408fee2603362f1a291f33d00102d372b647823",
+   "off": 0,
+   "end": 193615,
+   "n": 193615,
+   "sha": "efb87af3efa9103f94ca91a7f8cb7a4df91af9f74fc106c9c7ea0efd7277c1b3",
+   "min_header": 0,
+   "cd": 189330,
+   "eocd": 193593,
+   "end_incl_comment": 193615,
+   "entries": 59,
+   "cd_reported": 189330,
+   "cd_end": 193593,
+   "crc_record_verified": null,
+   "record_errors": [],
+   "alloc": 835584,
+   "outer_metadata_sha": "2f63a38e2923356a63be9f22e7f79ce75e42774f5e522f2a67fde97909961bc3",
+   "wheel_metadata_sha": "aad0b0a12256807936d52d4a6f88a1773236ae527564a688bab4e3fe780e8724",
+   "tags": [
+    "py3-none-any"
+   ],
+   "expanded_compatible": [
+    "py3-none-any"
+   ],
+   "requires_python": ">=3.8",
+   "headers": {
+    "content-type": "application/zip",
+    "content-length": "193615"
+   },
+   "duplicate_candidates": 2
+  },
+  "huggingface-hub": {
+   "v": "0.29.3",
+   "src": "HTTP2:28f234a64350516f66f30eaedf5f2712c58dac22d5c33a4c87b8fd3d",
+   "off": 0,
+   "end": 468997,
+   "n": 468997,
+   "sha": "0b25710932ac649c08cdbefa6c6ccb8e88eef82927cacdb048efb726429453aa",
+   "min_header": 0,
+   "cd": 457049,
+   "eocd": 468975,
+   "end_incl_comment": 468997,
+   "entries": 133,
+   "cd_reported": 457049,
+   "cd_end": 468975,
+   "crc_record_verified": null,
+   "record_errors": [],
+   "alloc": 2187264,
+   "outer_metadata_sha": "d9834583b8f00f297d9502059783d9b412ecc4fca2f555c4c64f7c78a5748caa",
+   "wheel_metadata_sha": "b59a1e1a3b56c5645f769944ec4ddde3954f94b3509ef6ca8989f1ee0c00cbc0",
+   "tags": [
+    "py3-none-any"
+   ],
+   "expanded_compatible": [
+    "py3-none-any"
+   ],
+   "requires_python": ">=3.8.0",
+   "headers": {
+    "content-length": "468997",
+    "content-type": "binary/octet-stream",
+    "x-pypi-file-python-version": "py3",
+    "x-pypi-file-version": "0.29.3",
+    "x-pypi-file-project": "huggingface-hub"
+   },
+   "duplicate_candidates": 3
+  },
+  "idna": {
+   "v": "3.10",
+   "src": "HTTP2:da4cccbaf0f0ed4333af9896d59f53b02f672b5b31fb1865d0e3df74",
+   "off": 0,
+   "end": 70442,
+   "n": 70442,
+   "sha": "946d195a0d259cbba61165e88e65941f16e9b36ea6ddb97f00452bae8b1287d3",
+   "min_header": 0,
+   "cd": 69575,
+   "eocd": 70420,
+   "end_incl_comment": 70442,
+   "entries": 13,
+   "cd_reported": 69575,
+   "cd_end": 70420,
+   "crc_record_verified": null,
+   "record_errors": [],
+   "alloc": 385024,
+   "outer_metadata_sha": "5114796720df4353c2106864628a23a9f8b645ad2d6aedbefa58701b85d27e32",
+   "wheel_metadata_sha": "1196c6921ec87b83e865f450f08d19b8ff5592537f4ef719e83484e546abe33e",
+   "tags": [
+    "py3-none-any"
+   ],
+   "expanded_compatible": [
+    "py3-none-any"
+   ],
+   "requires_python": ">=3.6",
+   "headers": {
+    "content-type": "application/zip",
+    "content-length": "70442"
+   },
+   "duplicate_candidates": 2
+  },
+  "jinja2": {
+   "v": "3.1.6",
+   "src": "HTTP2:067de891d4624fc09de1c690b01d8bf477f69f0ce81f8101b21b3549",
+   "off": 0,
+   "end": 134899,
+   "n": 134899,
+   "sha": "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67",
+   "min_header": 0,
+   "cd": 132830,
+   "eocd": 134877,
+   "end_incl_comment": 134899,
+   "entries": 31,
+   "cd_reported": 132830,
+   "cd_end": 134877,
+   "crc_record_verified": null,
+   "record_errors": [],
+   "alloc": 565248,
+   "outer_metadata_sha": "68c5548fb67c4132a13898d9b31ec50c6bea2abdd915d921f214355c3a6499c8",
+   "wheel_metadata_sha": "ff6a3334508b59cf776cae1628708ef9e0d410d0e5a3e76073d714deaa2460ee",
+   "tags": [
+    "py3-none-any"
+   ],
+   "expanded_compatible": [
+    "py3-none-any"
+   ],
+   "requires_python": ">=3.7",
+   "headers": {
+    "content-length": "134899",
+    "content-type": "binary/octet-stream",
+    "x-pypi-file-python-version": "py3",
+    "x-pypi-file-version": "3.1.6",
+    "x-pypi-file-project": "jinja2"
+   },
+   "duplicate_candidates": 3
+  },
+  "mamba-ssm": {
+   "v": "2.2.4",
+   "src": "PROJECT:mamba_ssm-2.2.4+cu11torch2.3cxx11abiFALSE-cp310-cp310-linux_x86_64.whl",
+   "off": 0,
+   "end": 342774562,
+   "n": 342774562,
+   "sha": null,
+   "min_header": 0,
+   "cd": 342771460,
+   "eocd": 342774540,
+   "end_incl_comment": 342774562,
+   "entries": 39,
+   "cd_reported": 342771460,
+   "cd_end": 342774540,
+   "crc_record_verified": null,
+   "record_errors": [],
+   "alloc": 470216704,
+   "outer_metadata_sha": "6a8f31a3148238e253260accbd8d3bd7d0d3bf608790c1b0628035f0d512251e",
+   "wheel_metadata_sha": "6a3159a571168e8177084fa9276079d9c013641955737b092ef0c82f923a4da9",
+   "tags": [
+    "cp310-cp310-linux_x86_64"
+   ],
+   "expanded_compatible": [
+    "cp310-cp310-linux_x86_64"
+   ],
+   "requires_python": ">=3.9",
+   "headers": {},
+   "duplicate_candidates": 1
+  },
+  "markupsafe": {
+   "v": "3.0.2",
+   "src": "HTTP2:8aac60661b0b7151d37622724440971e1dc767fd2f9ab007f9043a99",
+   "off": 0,
+   "end": 20866,
+   "n": 20866,
+   "sha": "bbcb445fa71794da8f178f0f6d66789a28d7319071af7a496d4d507ed566270d",
+   "min_header": 0,
+   "cd": 19870,
+   "eocd": 20844,
+   "end_incl_comment": 20866,
+   "entries": 13,
+   "cd_reported": 19870,
+   "cd_end": 20844,
+   "crc_record_verified": 10,
+   "record_errors": [],
+   "alloc": 90112,
+   "outer_metadata_sha": "680c1b6614a65dd7c5b8c33eac41e97a21d1901386112c952c922ec331cffa7c",
+   "wheel_metadata_sha": "fe45657b06afbce4a7c1913fc21064de3944fce6fe9cbe46be555c2e4a57483f",
+   "tags": [
+    "cp310-cp310-manylinux_2_17_x86_64",
+    "cp310-cp310-manylinux2014_x86_64"
+   ],
+   "expanded_compatible": [
+    "cp310-cp310-manylinux2014_x86_64",
+    "cp310-cp310-manylinux_2_17_x86_64"
+   ],
+   "requires_python": ">=3.9",
+   "headers": {
+    "content-type": "application/zip",
+    "content-length": "20866"
+   },
+   "duplicate_candidates": 1
+  },
+  "mpmath": {
+   "v": "1.3.0",
+   "src": "HTTP2:13b875c64f5b03fc64a851a6f06de79ba3601560827724fa44099816",
+   "off": 0,
+   "end": 536198,
+   "n": 536198,
+   "sha": "a0b2b9fe80bbcd81a6647ff13108738cfb482d481d826cc0e02f5b35e5c88d2c",
+   "min_header": 0,
+   "cd": 529483,
+   "eocd": 536176,
+   "end_incl_comment": 536198,
+   "entries": 92,
+   "cd_reported": 529483,
+   "cd_end": 536176,
+   "crc_record_verified": null,
+   "record_errors": [],
+   "alloc": 2142208,
+   "outer_metadata_sha": "44b66ea444b9c0d19ae94815d356bf047ae6b680c19268b5c265687cd6a81406",
+   "wheel_metadata_sha": "db07a93359e4e034b8785a58ad6d534ea3dca0635f1e184efe2e66e1c3a299ba",
+   "tags": [
+    "py3-none-any"
+   ],
+   "expanded_compatible": [
+    "py3-none-any"
+   ],
+   "requires_python": null,
+   "headers": {
+    "content-type": "application/zip",
+    "content-length": "536198"
+   },
+   "duplicate_candidates": 3
+  },
+  "networkx": {
+   "v": "3.4.2",
+   "src": "HTTP2:55e10c1c399411d7e8d1134a06bfe44b2ace49344118e4691a725745",
+   "off": 0,
+   "end": 1723263,
+   "n": 1723263,
+   "sha": "df5d4365b724cf81b8c6a7312509d0c22386097011ad1abe274afd5e9d3bbc5f",
+   "min_header": 0,
+   "cd": 1671629,
+   "eocd": 1723241,
+   "end_incl_comment": 1723263,
+   "entries": 582,
+   "cd_reported": 1671629,
+   "cd_end": 1723241,
+   "crc_record_verified": null,
+   "record_errors": [],
+   "alloc": 7655424,
+   "outer_metadata_sha": "2e5265dda876ef3c44fefa9e9553499bc564c89a16c95e38bdaf9babc556d1d7",
+   "wheel_metadata_sha": "39531ce547ee010892a6580ed3f59d5bbbd754602df4775deaab4de07a2d7720",
+   "tags": [
+    "py3-none-any"
+   ],
+   "expanded_compatible": [
+    "py3-none-any"
+   ],
+   "requires_python": ">=3.10",
+   "headers": {
+    "content-type": "application/zip",
+    "content-length": "1723263"
+   },
+   "duplicate_candidates": 2
+  },
+  "ninja": {
+   "v": "1.11.1.3",
+   "src": "HTTP2:4a66d354b083147bf671ee20f19c09307785c7415a85b52ba96687b2",
+   "off": 0,
+   "end": 422884,
+   "n": 422884,
+   "sha": "a27e78ca71316c8654965ee94b286a98c83877bfebe2607db96897bbfe458af0",
+   "min_header": 0,
+   "cd": 421515,
+   "eocd": 422862,
+   "end_incl_comment": 422884,
+   "entries": 19,
+   "cd_reported": 421515,
+   "cd_end": 422862,
+   "crc_record_verified": 12,
+   "record_errors": [],
+   "alloc": 1150976,
+   "outer_metadata_sha": "23a2315de295eb1f3e636e9cbbc4b2f1c827bc5f02295a9dcf3495946af0a096",
+   "wheel_metadata_sha": "511837bf2da037e716344c5c4361dcc13aa5ec10da2f220e411f0aaa137ff667",
+   "tags": [
+    "py3-none-manylinux_2_12_x86_64",
+    "py3-none-manylinux2010_x86_64"
+   ],
+   "expanded_compatible": [
+    "py3-none-manylinux2010_x86_64",
+    "py3-none-manylinux_2_12_x86_64"
+   ],
+   "requires_python": ">=3.7",
+   "headers": {
+    "content-type": "application/zip",
+    "content-length": "422884"
+   },
+   "duplicate_candidates": 3
+  },
+  "numpy": {
+   "v": "2.2.4",
+   "src": "HTTP2:8461c11508d33aa673e0abc08d8c9c4a1a80eba3d70cda593ac743a1",
+   "off": 0,
+   "end": 16417040,
+   "n": 16417040,
+   "sha": "adf8c1d66f432ce577d0197dceaac2ac00c0759f573f28516246351c58a85020",
+   "min_header": 0,
+   "cd": 16328548,
+   "eocd": 16417018,
+   "end_incl_comment": 16417040,
+   "entries": 1101,
+   "cd_reported": 16328548,
+   "cd_end": 16417018,
+   "crc_record_verified": 1002,
+   "record_errors": [],
+   "alloc": 58744832,
+   "outer_metadata_sha": "6ef289f92387ff32028bff6ba1197e28893b7a1a4ff51fdd535e22a8218417c9",
+   "wheel_metadata_sha": "b1933f35e50ccf61b87c37a731fd757a291c0b170b6905a26119a3c1005abd0b",
+   "tags": [
+    "cp310-cp310-manylinux_2_17_x86_64",
+    "cp310-cp310-manylinux2014_x86_64"
+   ],
+   "expanded_compatible": [
+    "cp310-cp310-manylinux2014_x86_64",
+    "cp310-cp310-manylinux_2_17_x86_64"
+   ],
+   "requires_python": ">=3.10",
+   "headers": {
+    "content-type": "application/zip",
+    "content-length": "16417040"
+   },
+   "duplicate_candidates": 1
+  },
+  "nvidia-cublas-cu11": {
+   "v": "11.11.3.6",
+   "src": "HTTP2:9c31c3b291eb9b6a82d182e86efe851a8ea17f9ce58850eff6954cd1",
+   "off": 0,
+   "end": 417870460,
+   "n": 417870460,
+   "sha": "60252822adea5d0b10cd990a7dc7bedf7435f30ae40083c7a624a85a43225abc",
+   "min_header": 0,
+   "cd": 417868975,
+   "eocd": 417870438,
+   "end_incl_comment": 417870460,
+   "entries": 18,
+   "cd_reported": 417868975,
+   "cd_end": 417870438,
+   "crc_record_verified": 17,
+   "record_errors": [],
+   "alloc": 670547968,
+   "outer_metadata_sha": "0a3c9c93332786a7ffb50964efb18459ef9b13b378cb9793661d4da00354c858",
+   "wheel_metadata_sha": "e8d4cecf28da47ef5a27126abaa7745f4991b6ae0c518b0fd30fe9a4b7045644",
+   "tags": [
+    "py3-none-manylinux2014_x86_64"
+   ],
+   "expanded_compatible": [
+    "py3-none-manylinux2014_x86_64"
+   ],
+   "requires_python": ">=3",
+   "headers": {
+    "content-type": "application/zip",
+    "content-length": "417870460"
+   },
+   "duplicate_candidates": 1
+  },
+  "nvidia-cuda-cupti-cu11": {
+   "v": "11.8.87",
+   "src": "HTTP2:be7563e3ce8ccbc754d10bdcf3899dfde928ca5f5dbbbe088d43a669",
+   "off": 0,
+   "end": 13093662,
+   "n": 13093662,
+   "sha": "4191a17913a706b5098681280cd089cd7d8d3df209a6f5cb79384974a96d24f2",
+   "min_header": 0,
+   "cd": 13089593,
+   "eocd": 13093640,
+   "end_incl_comment": 13093662,
+   "entries": 45,
+   "cd_reported": 13089593,
+   "cd_end": 13093640,
+   "crc_record_verified": 44,
+   "record_errors": [],
+   "alloc": 41750528,
+   "outer_metadata_sha": "5f2d5957246cfee3c54f4743388b4a55f884b1c8ee94214bfe09d9f4153a9fe5",
+   "wheel_metadata_sha": "e8d4cecf28da47ef5a27126abaa7745f4991b6ae0c518b0fd30fe9a4b7045644",
+   "tags": [
+    "py3-none-manylinux2014_x86_64"
+   ],
+   "expanded_compatible": [
+    "py3-none-manylinux2014_x86_64"
+   ],
+   "requires_python": ">=3",
+   "headers": {
+    "content-type": "application/zip",
+    "content-length": "13093662"
+   },
+   "duplicate_candidates": 1
+  },
+  "nvidia-cuda-nvrtc-cu11": {
+   "v": "11.8.89",
+   "src": "HTTP2:cdf40987edfc858bcdb739259fd1d43291b4d043ca39188f98cbefee",
+   "off": 0,
+   "end": 23173745,
+   "n": 23173745,
+   "sha": "a8d02f3cba345be56b1ffc3e74d8f61f02bb758dd31b0f20e12277a5a244f756",
+   "min_header": 0,
+   "cd": 23172688,
+   "eocd": 23173723,
+   "end_incl_comment": 23173745,
+   "entries": 12,
+   "cd_reported": 23172688,
+   "cd_end": 23173723,
+   "crc_record_verified": 11,
+   "record_errors": [],
+   "alloc": 62365696,
+   "outer_metadata_sha": "20ab10ceac6958bf935434731853fe2af4f1affe0f652608bfd979b31b6f1f18",
+   "wheel_metadata_sha": "e8d4cecf28da47ef5a27126abaa7745f4991b6ae0c518b0fd30fe9a4b7045644",
+   "tags": [
+    "py3-none-manylinux2014_x86_64"
+   ],
+   "expanded_compatible": [
+    "py3-none-manylinux2014_x86_64"
+   ],
+   "requires_python": ">=3",
+   "headers": {
+    "content-type": "application/zip",
+    "content-length": "23173745"
+   },
+   "duplicate_candidates": 1
+  },
+  "nvidia-cuda-runtime-cu11": {
+   "v": "11.8.89",
+   "src": "HTTP2:60ec851dcb01f263177b6c5c2fe251a2ae9b72877e378b9edef368f5",
+   "off": 0,
+   "end": 875592,
+   "n": 875592,
+   "sha": "92d04069a987e1fbc9213f8376d265df0f7bb42617d44f5eda1f496acea7f2d1",
+   "min_header": 0,
+   "cd": 865477,
+   "eocd": 875570,
+   "end_incl_comment": 875592,
+   "entries": 108,
+   "cd_reported": 865477,
+   "cd_end": 875570,
+   "crc_record_verified": 107,
+   "record_errors": [],
+   "alloc": 4767744,
+   "outer_metadata_sha": "d5a79397c1342ec813b750a479e5bf5df558173b67ea9fb732d519a78159ec83",
+   "wheel_metadata_sha": "e8d4cecf28da47ef5a27126abaa7745f4991b6ae0c518b0fd30fe9a4b7045644",
+   "tags": [
+    "py3-none-manylinux2014_x86_64"
+   ],
+   "expanded_compatible": [
+    "py3-none-manylinux2014_x86_64"
+   ],
+   "requires_python": ">=3",
+   "headers": {
+    "content-type": "application/zip",
+    "content-length": "875592"
+   },
+   "duplicate_candidates": 1
+  },
+  "nvidia-cudnn-cu11": {
+   "v": "8.7.0.84",
+   "src": "HTTP2:8ba0140eb6a17eee98eccbf854bfae6d73ae89da108d1400cf91cabc",
+   "off": 0,
+   "end": 728455279,
+   "n": 728455279,
+   "sha": "b3e062498fbbb1c1930435a6a454c1b41c903e1e65b7063bd2b4021e8285408e",
+   "min_header": 0,
+   "cd": 728452410,
+   "eocd": 728455257,
+   "end_incl_comment": 728455279,
+   "entries": 34,
+   "cd_reported": 728452410,
+   "cd_end": 728455257,
+   "crc_record_verified": 33,
+   "record_errors": [],
+   "alloc": 1189425152,
+   "outer_metadata_sha": "3b6cc4686d6a6ce5d08b6065fa7d99409c69a9c0633011b1943a882a2b280ba6",
+   "wheel_metadata_sha": "fa4422fd531fbd1428cd9253ec750f31f63ee6f2e8d0b553980ca5349dc5b7df",
+   "tags": [
+    "py3-none-manylinux1_x86_64"
+   ],
+   "expanded_compatible": [
+    "py3-none-manylinux1_x86_64"
+   ],
+   "requires_python": ">=3",
+   "headers": {
+    "content-type": "application/zip",
+    "content-length": "728455279"
+   },
+   "duplicate_candidates": 1
+  },
+  "nvidia-cufft-cu11": {
+   "v": "10.9.0.58",
+   "src": "HTTP2:8a16bb46021529402da43c9874cf863b2dc98365a37cefeb9a88fe2a",
+   "off": 0,
+   "end": 168405419,
+   "n": 168405419,
+   "sha": "e21037259995243cc370dd63c430d77ae9280bedb68d5b5a18226bfc92e5d748",
+   "min_header": 0,
+   "cd": 168404190,
+   "eocd": 168405397,
+   "end_incl_comment": 168405419,
+   "entries": 15,
+   "cd_reported": 168404190,
+   "cd_end": 168405397,
+   "crc_record_verified": 14,
+   "record_errors": [],
+   "alloc": 280920064,
+   "outer_metadata_sha": "f194dcd09d08f0842f93775a1f493658aeb6258a66d9af570da2f7814cd95c0f",
+   "wheel_metadata_sha": "e8d4cecf28da47ef5a27126abaa7745f4991b6ae0c518b0fd30fe9a4b7045644",
+   "tags": [
+    "py3-none-manylinux2014_x86_64"
+   ],
+   "expanded_compatible": [
+    "py3-none-manylinux2014_x86_64"
+   ],
+   "requires_python": ">=3",
+   "headers": {
+    "content-type": "application/zip",
+    "content-length": "168405419"
+   },
+   "duplicate_candidates": 1
+  },
+  "nvidia-curand-cu11": {
+   "v": "10.3.0.86",
+   "src": "HTTP2:363b09b55bbb2bccba375331d48d5f04e74733835dd183185dabfbba",
+   "off": 0,
+   "end": 58124497,
+   "n": 58124497,
+   "sha": "cd4cffbf78bb06580206b4814d5dc696d1161c902aae37b2bba00056832379e6",
+   "min_header": 0,
+   "cd": 58122186,
+   "eocd": 58124475,
+   "end_incl_comment": 58124497,
+   "entries": 27,
+   "cd_reported": 58122186,
+   "cd_end": 58124475,
+   "crc_record_verified": 26,
+   "record_errors": [],
+   "alloc": 103542784,
+   "outer_metadata_sha": "899cd3d86e8313750a9c23665dc09b82b7ac363fe26cd73dbb81c0dcf8e05e8f",
+   "wheel_metadata_sha": "e8d4cecf28da47ef5a27126abaa7745f4991b6ae0c518b0fd30fe9a4b7045644",
+   "tags": [
+    "py3-none-manylinux2014_x86_64"
+   ],
+   "expanded_compatible": [
+    "py3-none-manylinux2014_x86_64"
+   ],
+   "requires_python": ">=3",
+   "headers": {
+    "content-type": "application/zip",
+    "content-length": "58124497"
+   },
+   "duplicate_candidates": 1
+  },
+  "nvidia-cusolver-cu11": {
+   "v": "11.4.1.48",
+   "src": "HTTP2:4007aaf7c55043c7a5bfd5381e9c560046eb609ded49a4481ef6ba62",
+   "off": 0,
+   "end": 128246438,
+   "n": 128246438,
+   "sha": "ea9fb1ad8c644ca9ed55af13cc39af3b7ba4c3eb5aef18471fe1fe77d94383cb",
+   "min_header": 0,
+   "cd": 128244961,
+   "eocd": 128246416,
+   "end_incl_comment": 128246438,
+   "entries": 17,
+   "cd_reported": 128244961,
+   "cd_end": 128246416,
+   "crc_record_verified": 16,
+   "record_errors": [],
+   "alloc": 491126784,
+   "outer_metadata_sha": "d8accfc9a9b10df0d629b47f32b89565c33f229664e536a446fde694007402ff",
+   "wheel_metadata_sha": "e8d4cecf28da47ef5a27126abaa7745f4991b6ae0c518b0fd30fe9a4b7045644",
+   "tags": [
+    "py3-none-manylinux2014_x86_64"
+   ],
+   "expanded_compatible": [
+    "py3-none-manylinux2014_x86_64"
+   ],
+   "requires_python": ">=3",
+   "headers": {
+    "content-type": "application/zip",
+    "content-length": "128246438"
+   },
+   "duplicate_candidates": 1
+  },
+  "nvidia-cusparse-cu11": {
+   "v": "11.7.5.86",
+   "src": "HTTP2:2a244a86219b68870ca01bf0e73c76cad13329fdd0b532d8d932a528",
+   "off": 0,
+   "end": 204126227,
+   "n": 204126227,
+   "sha": "8d7cf1628fd8d462b5d2ba6678fae34733a48ecb80495b9c68672ec6a6dde5ef",
+   "min_header": 0,
+   "cd": 204125186,
+   "eocd": 204126205,
+   "end_incl_comment": 204126227,
+   "entries": 12,
+   "cd_reported": 204125186,
+   "cd_end": 204126205,
+   "crc_record_verified": 11,
+   "record_errors": [],
+   "alloc": 280317952,
+   "outer_metadata_sha": "e53414b5c68444c28a895ea93e410a9c599518bde7006383674938bb051c038e",
+   "wheel_metadata_sha": "e8d4cecf28da47ef5a27126abaa7745f4991b6ae0c518b0fd30fe9a4b7045644",
+   "tags": [
+    "py3-none-manylinux2014_x86_64"
+   ],
+   "expanded_compatible": [
+    "py3-none-manylinux2014_x86_64"
+   ],
+   "requires_python": ">=3",
+   "headers": {
+    "content-type": "application/zip",
+    "content-length": "204126227"
+   },
+   "duplicate_candidates": 1
+  },
+  "nvidia-nccl-cu11": {
+   "v": "2.20.5",
+   "src": "HTTP2:36c279f69e7afdc9adea02b7dbb0b8b45f42f287432d959cc6fad884",
+   "off": 0,
+   "end": 142898041,
+   "n": 142898041,
+   "sha": "3619e25dfb0c8f4c554561c3459ee7dfe1250eed05e9aa4d147a75c45cc6ae0d",
+   "min_header": 0,
+   "cd": 142897071,
+   "eocd": 142898019,
+   "end_incl_comment": 142898041,
+   "entries": 12,
+   "cd_reported": 142897071,
+   "cd_end": 142898019,
+   "crc_record_verified": 11,
+   "record_errors": [],
+   "alloc": 186142720,
+   "outer_metadata_sha": "d82c5e3bc65826d754e2dc30b2dfc044fc9018124a06f62e63dd463fd034d15a",
+   "wheel_metadata_sha": "5c34ecdf021b704f817113b4f1526566903acfd39a0b598e28f086186c2e3368",
+   "tags": [
+    "py3-none-manylinux2014_x86_64"
+   ],
+   "expanded_compatible": [
+    "py3-none-manylinux2014_x86_64"
+   ],
+   "requires_python": ">=3",
+   "headers": {
+    "content-type": "application/zip",
+    "content-length": "142898041"
+   },
+   "duplicate_candidates": 1
+  },
+  "nvidia-nvtx-cu11": {
+   "v": "11.8.86",
+   "src": "HTTP2:16fe519f746973de7958198fff105707fa5a6e2e973acbe0efcdae66",
+   "off": 0,
+   "end": 99130,
+   "n": 99130,
+   "sha": "979f5b2aef5da164c5c53c64c85c3dfa61b8b4704f4f963bb568bf98fa8472e8",
+   "min_header": 0,
+   "cd": 96374,
+   "eocd": 99108,
+   "end_incl_comment": 99130,
+   "entries": 31,
+   "cd_reported": 96374,
+   "cd_end": 99108,
+   "crc_record_verified": 30,
+   "record_errors": [],
+   "alloc": 483328,
+   "outer_metadata_sha": "4a140547f52163d7ec0a9dd12538a935ca1bd68a6b1ec5e95b1d1665e98dec58",
+   "wheel_metadata_sha": "e8d4cecf28da47ef5a27126abaa7745f4991b6ae0c518b0fd30fe9a4b7045644",
+   "tags": [
+    "py3-none-manylinux2014_x86_64"
+   ],
+   "expanded_compatible": [
+    "py3-none-manylinux2014_x86_64"
+   ],
+   "requires_python": ">=3",
+   "headers": {
+    "content-type": "application/zip",
+    "content-length": "99130"
+   },
+   "duplicate_candidates": 1
+  },
+  "packaging": {
+   "v": "24.2",
+   "src": "HTTP2:0dd417afabe65439e9f5216c50fea1e0b704fd723c27b0c9229d2bd1",
+   "off": 0,
+   "end": 65451,
+   "n": 65451,
+   "sha": "09abb1bccd265c01f4a3aa3f7a7db064b36514d2cba19a2f694fe6150451a759",
+   "min_header": 0,
+   "cd": 63796,
+   "eocd": 65429,
+   "end_incl_comment": 65451,
+   "entries": 23,
+   "cd_reported": 63796,
+   "cd_end": 65429,
+   "crc_record_verified": null,
+   "record_errors": [],
+   "alloc": 286720,
+   "outer_metadata_sha": "a211fceacea4e6621f4316364d2d0b7127c00de3856b8062082f9bc5957ea4db",
+   "wheel_metadata_sha": "0a950253178741b44de54191407611268acee407fe432fdf1cc72d710f034862",
+   "tags": [
+    "py3-none-any"
+   ],
+   "expanded_compatible": [
+    "py3-none-any"
+   ],
+   "requires_python": ">=3.8",
+   "headers": {
+    "content-type": "application/zip",
+    "content-length": "65451"
+   },
+   "duplicate_candidates": 2
+  },
+  "pip": {
+   "v": "25.0.1",
+   "src": "HTTP2:ec8ed0790f1bc7a7c629a62761e1555afe000e72528f4da1ecfd2a17",
+   "off": 0,
+   "end": 1841526,
+   "n": 1841526,
+   "sha": "c46efd13b6aa8279f33f2864459c8ce587ea6a1a59ee20de055868d8f7688f7f",
+   "min_header": 0,
+   "cd": 1806944,
+   "eocd": 1841504,
+   "end_incl_comment": 1841526,
+   "entries": 438,
+   "cd_reported": 1806944,
+   "cd_end": 1841504,
+   "crc_record_verified": null,
+   "record_errors": [],
+   "alloc": 6725632,
+   "outer_metadata_sha": "4fa7318cf30f979db7cec45c12cbbc2b4f88a15f12eefbf59a6291d0a03af926",
+   "wheel_metadata_sha": "227f454cdc5e3fad0a9d3906c3bc24ea624f61dfdd4128c46665dd05d30223ef",
+   "tags": [
+    "py3-none-any"
+   ],
+   "expanded_compatible": [
+    "py3-none-any"
+   ],
+   "requires_python": ">=3.8",
+   "headers": {
+    "content-type": "application/zip",
+    "content-length": "1841526"
+   },
+   "duplicate_candidates": 2
+  },
+  "pyyaml": {
+   "v": "6.0.2",
+   "src": "HTTP2:2777c38a2e7f59fd213c4b6cd02aa007842acdeb3f820249d3824a2d",
+   "off": 0,
+   "end": 751239,
+   "n": 751239,
+   "sha": "ec031d5d2feb36d1d1a24380e4db6d43695f3748343d99434e6f5f9156aaa2ed",
+   "min_header": 0,
+   "cd": 749413,
+   "eocd": 751217,
+   "end_incl_comment": 751239,
+   "entries": 28,
+   "cd_reported": 749413,
+   "cd_end": 751217,
+   "crc_record_verified": 23,
+   "record_errors": [],
+   "alloc": 2662400,
+   "outer_metadata_sha": "f7ea1d141e6c7aee2918f704bfb13c8b2c4d179d7fb8a9da3468cb021cf696da",
+   "wheel_metadata_sha": "6da30ca54bf20f482745d09ee9fbea0a0f2b7ede0535374ba99434d567ca2667",
+   "tags": [
+    "cp310-cp310-manylinux_2_17_x86_64",
+    "cp310-cp310-manylinux2014_x86_64"
+   ],
+   "expanded_compatible": [
+    "cp310-cp310-manylinux2014_x86_64",
+    "cp310-cp310-manylinux_2_17_x86_64"
+   ],
+   "requires_python": ">=3.8",
+   "headers": {
+    "content-type": "application/zip",
+    "content-length": "751239"
+   },
+   "duplicate_candidates": 2
+  },
+  "regex": {
+   "v": "2024.11.6",
+   "src": "HTTP2:0bd65fa85fa479790a200848557a262799ae135edbeb448388781c5d",
+   "off": 0,
+   "end": 781702,
+   "n": 781702,
+   "sha": "997d6a487ff00807ba810e0f8332c18b4eb8d29463cfb7c820dc4b6e7562d0cf",
+   "min_header": 0,
+   "cd": 780809,
+   "eocd": 781680,
+   "end_incl_comment": 781702,
+   "entries": 12,
+   "cd_reported": 780809,
+   "cd_end": 781680,
+   "crc_record_verified": 9,
+   "record_errors": [],
+   "alloc": 3022848,
+   "outer_metadata_sha": "834d4e6889c9292660684fac77a4b805ac1cfb14b67e0d321d16eb535397ce98",
+   "wheel_metadata_sha": "f9f7f0e04aceae57771f917219bd3ec9f29df750384b56da947cf92b24f3fb87",
+   "tags": [
+    "cp310-cp310-manylinux_2_17_x86_64",
+    "cp310-cp310-manylinux2014_x86_64"
+   ],
+   "expanded_compatible": [
+    "cp310-cp310-manylinux2014_x86_64",
+    "cp310-cp310-manylinux_2_17_x86_64"
+   ],
+   "requires_python": ">=3.8",
+   "headers": {
+    "content-type": "application/zip",
+    "content-length": "781702"
+   },
+   "duplicate_candidates": 2
+  },
+  "requests": {
+   "v": "2.32.3",
+   "src": "HTTP2:0589682f53f4c502330bc0fa01138806ce0467c549c2af469b6afb31",
+   "off": 0,
+   "end": 64928,
+   "n": 64928,
+   "sha": "70761cfe03c773ceb22aa2f671b4757976145175cdfca038c02654d061d6dcc6",
+   "min_header": 0,
+   "cd": 63328,
+   "eocd": 64906,
+   "end_incl_comment": 64928,
+   "entries": 23,
+   "cd_reported": 63328,
+   "cd_end": 64906,
+   "crc_record_verified": null,
+   "record_errors": [],
+   "alloc": 266240,
+   "outer_metadata_sha": "658ee8454c1e2e76fb8c2127116f61156b3b22941b3559c00389dca70038581a",
+   "wheel_metadata_sha": "189eedfe4581172c1b6a02b97a8f48a14c0b5baa3239e4ca990fbd8871553714",
+   "tags": [
+    "py3-none-any"
+   ],
+   "expanded_compatible": [
+    "py3-none-any"
+   ],
+   "requires_python": ">=3.8",
+   "headers": {
+    "content-length": "64928",
+    "content-type": "binary/octet-stream",
+    "x-pypi-file-python-version": "py3",
+    "x-pypi-file-version": "2.32.3",
+    "x-pypi-file-project": "requests"
+   },
+   "duplicate_candidates": 3
+  },
+  "safetensors": {
+   "v": "0.5.3",
+   "src": "HTTP1:ed16797021c157af539a681bb13ee856a939baae59a2da1a21e25385",
+   "off": 26,
+   "end": 471668,
+   "n": 471642,
+   "sha": "cead1fa41fc54b1e61089fa57452e8834f798cb1dc7a09ba3524f1eb08e0317a",
+   "min_header": 0,
+   "cd": 470692,
+   "eocd": 471620,
+   "end_incl_comment": 471642,
+   "entries": 13,
+   "cd_reported": 470692,
+   "cd_end": 471620,
+   "crc_record_verified": 12,
+   "record_errors": [],
+   "alloc": 1196032,
+   "outer_metadata_sha": "fe7d581363ed20b204701623da8f90dd8a3b9995e9a9290b616788d80356adbf",
+   "wheel_metadata_sha": "c668077eb6677a44e736c540549386ba2ec7f075df2eef39cb928175c7e694bf",
+   "tags": [
+    "cp38-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64"
+   ],
+   "expanded_compatible": [
+    "cp38-abi3-manylinux2014_x86_64",
+    "cp38-abi3-manylinux_2_17_x86_64"
+   ],
+   "requires_python": ">=3.7",
+   "headers": {
+    "content-type": "application/zip",
+    "content-length": "471642"
+   },
+   "duplicate_candidates": 3
+  },
+  "sympy": {
+   "v": "1.13.3",
+   "src": "HTTP2:551cf3839707593aeb964957a58d6f01701aab058ba88f5179f7a00a",
+   "off": 0,
+   "end": 6189483,
+   "n": 6189483,
+   "sha": "54612cf55a62755ee71824ce692986f23c88ffa77207b30c1368eda4a7060f73",
+   "min_header": 0,
+   "cd": 6062799,
+   "eocd": 6189461,
+   "end_incl_comment": 6189483,
+   "entries": 1555,
+   "cd_reported": 6062799,
+   "cd_end": 6189461,
+   "crc_record_verified": null,
+   "record_errors": [],
+   "alloc": 29609984,
+   "outer_metadata_sha": "7df0c628c27a076aeab952d7e5fa60e795d3e1d093eb12301d5661dd6fd6b954",
+   "wheel_metadata_sha": "195f5a3138703ffe28342b6f102d9e737a9462eb6059e033925ae8ff49b85894",
+   "tags": [
+    "py3-none-any"
+   ],
+   "expanded_compatible": [
+    "py3-none-any"
+   ],
+   "requires_python": ">=3.8",
+   "headers": {
+    "content-type": "application/zip",
+    "content-length": "6189483"
+   },
+   "duplicate_candidates": 2
+  },
+  "tokenizers": {
+   "v": "0.19.1",
+   "src": "HTTP2:070ee07135b7eceae4ca5e6c7eac780cd5d9074c21eaad3c5cc6e842",
+   "off": 0,
+   "end": 3607049,
+   "n": 3607049,
+   "sha": "8b01afb7193d47439f091cd8f070a1ced347ad0f9144952a30a41836902fe09e",
+   "min_header": 0,
+   "cd": 3604734,
+   "eocd": 3607027,
+   "end_incl_comment": 3607049,
+   "entries": 28,
+   "cd_reported": 3604734,
+   "cd_end": 3607027,
+   "crc_record_verified": 27,
+   "record_errors": [],
+   "alloc": 12083200,
+   "outer_metadata_sha": "ac202083d0c0fd9b044f11f387f773d213de44a4efa23f66f6450d65ed78bf17",
+   "wheel_metadata_sha": "24bf2c7750b4450d9fedc9b06c09f5269db9eeffef492dabd15bd306925e6700",
+   "tags": [
+    "cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64"
+   ],
+   "expanded_compatible": [
+    "cp310-cp310-manylinux2014_x86_64",
+    "cp310-cp310-manylinux_2_17_x86_64"
+   ],
+   "requires_python": ">=3.7",
+   "headers": {
+    "content-type": "application/zip",
+    "content-length": "3607049"
+   },
+   "duplicate_candidates": 1
+  },
+  "torch": {
+   "v": "2.3.1+cu118",
+   "src": "HOMEWHEEL:torch-2.3.1+cu118-cp310-cp310-linux_x86_64.whl",
+   "off": 0,
+   "end": 839653043,
+   "n": 839653043,
+   "sha": null,
+   "min_header": 0,
+   "cd": 838356877,
+   "eocd": 839653021,
+   "end_incl_comment": 839653043,
+   "entries": 10996,
+   "cd_reported": 838356877,
+   "cd_end": 839653021,
+   "crc_record_verified": null,
+   "record_errors": [],
+   "alloc": 1706954752,
+   "outer_metadata_sha": "bf61b5182d289632b261c8ce8a9e5ee88ac54e48c2be191a0bfe3f39e6149b86",
+   "wheel_metadata_sha": "a0f4e89715f7f43f525fcd438468cff67719f4f1dc9a13b58c89cdc50c7af3d2",
+   "tags": [
+    "cp310-cp310-linux_x86_64"
+   ],
+   "expanded_compatible": [
+    "cp310-cp310-linux_x86_64"
+   ],
+   "requires_python": ">=3.8.0",
+   "headers": {},
+   "duplicate_candidates": 1
+  },
+  "tqdm": {
+   "v": "4.67.1",
+   "src": "HTTP2:08d0feb0a1c34d9758fddaebe2e05756117faa3534945921423995e2",
+   "off": 0,
+   "end": 78540,
+   "n": 78540,
+   "sha": "26445eca388f82e72884e0d580d5464cd801a3ea01e63e5601bdff9ba6a48de2",
+   "min_header": 0,
+   "cd": 75912,
+   "eocd": 78518,
+   "end_incl_comment": 78540,
+   "entries": 40,
+   "cd_reported": 75912,
+   "cd_end": 78518,
+   "crc_record_verified": null,
+   "record_errors": [],
+   "alloc": 331776,
+   "outer_metadata_sha": "688a1632df525a198fec52dcfefb1246d31eacee9c035aacac2d7eaf8d8ff669",
+   "wheel_metadata_sha": "3d9504c5d7fbd548bfb28ebb417a724ae1ed0a2dfe277c2f1783912ba93f4bc5",
+   "tags": [
+    "py3-none-any"
+   ],
+   "expanded_compatible": [
+    "py3-none-any"
+   ],
+   "requires_python": ">=3.7",
+   "headers": {
+    "content-length": "78540",
+    "content-type": "binary/octet-stream",
+    "x-pypi-file-python-version": "py3",
+    "x-pypi-file-version": "4.67.1",
+    "x-pypi-file-project": "tqdm"
+   },
+   "duplicate_candidates": 3
+  },
+  "transformers": {
+   "v": "4.43.3",
+   "src": "HTTP2:132fcec5bc77f2e0e850ea419dc84d75c86234879e962537439781fe",
+   "off": 0,
+   "end": 9412385,
+   "n": 9412385,
+   "sha": "6552beada5d826c25ff9b79139d237ab9050c6ea96b73d7fd2f8a8ba23ee76a4",
+   "min_header": 0,
+   "cd": 9242164,
+   "eocd": 9412363,
+   "end_incl_comment": 9412385,
+   "entries": 1748,
+   "cd_reported": 9242164,
+   "cd_end": 9412363,
+   "crc_record_verified": null,
+   "record_errors": [],
+   "alloc": 45703168,
+   "outer_metadata_sha": "df397e44d22b998b9660d4f2b9a3fa0918f75e296e0bc1467205ec3a9e26acc7",
+   "wheel_metadata_sha": "189eedfe4581172c1b6a02b97a8f48a14c0b5baa3239e4ca990fbd8871553714",
+   "tags": [
+    "py3-none-any"
+   ],
+   "expanded_compatible": [
+    "py3-none-any"
+   ],
+   "requires_python": ">=3.8.0",
+   "headers": {
+    "content-type": "application/zip",
+    "content-length": "9412385"
+   },
+   "duplicate_candidates": 1
+  },
+  "triton": {
+   "v": "2.3.1",
+   "src": "PROJECT:triton-2.3.1-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+   "off": 0,
+   "end": 168055249,
+   "n": 168055249,
+   "sha": null,
+   "min_header": 0,
+   "cd": 168049950,
+   "eocd": 168055227,
+   "end_incl_comment": 168055249,
+   "entries": 74,
+   "cd_reported": 168049950,
+   "cd_end": 168055227,
+   "crc_record_verified": null,
+   "record_errors": [],
+   "alloc": 439156736,
+   "outer_metadata_sha": "99446bbaa68494567ef1424121ca12aff15949ad7a854b3c12bc5a7e931d6cbb",
+   "wheel_metadata_sha": "0b3410595fa537233dda0af789a064f1dbcedf96031d1c60ce467e771ba65083",
+   "tags": [
+    "cp310-cp310-manylinux_2_17_x86_64",
+    "cp310-cp310-manylinux2014_x86_64"
+   ],
+   "expanded_compatible": [
+    "cp310-cp310-manylinux2014_x86_64",
+    "cp310-cp310-manylinux_2_17_x86_64"
+   ],
+   "requires_python": null,
+   "headers": {},
+   "duplicate_candidates": 2
+  },
+  "typing-extensions": {
+   "v": "4.12.2",
+   "src": "HTTP2:9ceeebf7311daa119afbd83f177336908954c36718ab8c2f9c59acca",
+   "off": 0,
+   "end": 37438,
+   "n": 37438,
+   "sha": "04e5ca0351e0f3f85c6853954072df659d0d13fac324d0072316b67d7794700d",
+   "min_header": 0,
+   "cd": 37000,
+   "eocd": 37416,
+   "end_incl_comment": 37438,
+   "entries": 5,
+   "cd_reported": 37000,
+   "cd_end": 37416,
+   "crc_record_verified": null,
+   "record_errors": [],
+   "alloc": 163840,
+   "outer_metadata_sha": "05e51021af1c9d86eb8d6c7e37c4cece733d5065b91a6d8389c5690ed440f16d",
+   "wheel_metadata_sha": "1196c6921ec87b83e865f450f08d19b8ff5592537f4ef719e83484e546abe33e",
+   "tags": [
+    "py3-none-any"
+   ],
+   "expanded_compatible": [
+    "py3-none-any"
+   ],
+   "requires_python": ">=3.8",
+   "headers": {
+    "content-type": "binary/octet-stream",
+    "content-length": "37438"
+   },
+   "duplicate_candidates": 3
+  },
+  "urllib3": {
+   "v": "2.3.0",
+   "src": "HTTP2:479ff870c07fb2b91bd83c6817cad437128f18e888ce046fe86284d8",
+   "off": 0,
+   "end": 128369,
+   "n": 128369,
+   "sha": "1cee9ad369867bfdbbb48b7dd50374c0967a0bb7710050facf0dd6911440e3df",
+   "min_header": 0,
+   "cd": 125308,
+   "eocd": 128347,
+   "end_incl_comment": 128369,
+   "entries": 42,
+   "cd_reported": 125308,
+   "cd_end": 128347,
+   "crc_record_verified": null,
+   "record_errors": [],
+   "alloc": 516096,
+   "outer_metadata_sha": "aae49d343a16a1a1bb89d2a9aabd7fd8de767d405fc53b627e93f7b287cdc006",
+   "wheel_metadata_sha": "aad0b0a12256807936d52d4a6f88a1773236ae527564a688bab4e3fe780e8724",
+   "tags": [
+    "py3-none-any"
+   ],
+   "expanded_compatible": [
+    "py3-none-any"
+   ],
+   "requires_python": ">=3.9",
+   "headers": {
+    "content-type": "application/zip",
+    "content-length": "128369"
+   },
+   "duplicate_candidates": 1
+  }
+ }
+}

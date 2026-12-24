@@ -1,0 +1,113 @@
+{
+ "start": "2026-12-24T02:43:41.863630+00:00",
+ "end": "2026-12-24T02:44:16.487462+00:00",
+ "fs_start": 15668711424,
+ "fs_end": 15668711424,
+ "objects_count": {
+  "system-python": 48,
+  "syslib": 36,
+  "triton": 4,
+  "torch": 18,
+  "nvidia-cudnn-cu11": 7,
+  "nvidia-cuda-runtime-cu11": 2,
+  "nvidia-cuda-cupti-cu11": 5,
+  "nvidia-nccl-cu11": 1,
+  "nvidia-cublas-cu11": 3,
+  "nvidia-curand-cu11": 1,
+  "nvidia-nvtx-cu11": 1,
+  "nvidia-cufft-cu11": 2,
+  "nvidia-cusparse-cu11": 1,
+  "nvidia-cusolver-cu11": 2,
+  "nvidia-cuda-nvrtc-cu11": 2,
+  "tokenizers": 1,
+  "safetensors": 1,
+  "regex": 1,
+  "pyyaml": 1,
+  "numpy": 22,
+  "ninja": 1,
+  "markupsafe": 1,
+  "mamba-ssm": 1,
+  "charset-normalizer": 2,
+  "causal-conv1d": 1
+ },
+ "needed_edges": 598,
+ "no_search_env_missing": [
+  [
+   "/B/lib/python3.10/site-packages/selective_scan_cuda.cpython-310-x86_64-linux-gnu.so",
+   "libc10.so"
+  ],
+  [
+   "/B/lib/python3.10/site-packages/selective_scan_cuda.cpython-310-x86_64-linux-gnu.so",
+   "libtorch_cpu.so"
+  ],
+  [
+   "/B/lib/python3.10/site-packages/selective_scan_cuda.cpython-310-x86_64-linux-gnu.so",
+   "libtorch_python.so"
+  ],
+  [
+   "/B/lib/python3.10/site-packages/selective_scan_cuda.cpython-310-x86_64-linux-gnu.so",
+   "libc10_cuda.so"
+  ],
+  [
+   "/B/lib/python3.10/site-packages/causal_conv1d_cuda.cpython-310-x86_64-linux-gnu.so",
+   "libc10.so"
+  ],
+  [
+   "/B/lib/python3.10/site-packages/causal_conv1d_cuda.cpython-310-x86_64-linux-gnu.so",
+   "libtorch_cpu.so"
+  ],
+  [
+   "/B/lib/python3.10/site-packages/causal_conv1d_cuda.cpython-310-x86_64-linux-gnu.so",
+   "libtorch_python.so"
+  ],
+  [
+   "/B/lib/python3.10/site-packages/causal_conv1d_cuda.cpython-310-x86_64-linux-gnu.so",
+   "libc10_cuda.so"
+  ]
+ ],
+ "model_missing": [],
+ "unprovided_version_nodes": [],
+ "foreign_rpaths": [
+  [
+   "/B/lib/python3.10/site-packages/functorch/_C.cpython-310-x86_64-linux-gnu.so",
+   "/lib/intel64"
+  ],
+  [
+   "/B/lib/python3.10/site-packages/functorch/_C.cpython-310-x86_64-linux-gnu.so",
+   "/lib/intel64_win"
+  ],
+  [
+   "/B/lib/python3.10/site-packages/functorch/_C.cpython-310-x86_64-linux-gnu.so",
+   "/lib/win-x64"
+  ],
+  [
+   "/B/lib/python3.10/site-packages/functorch/_C.cpython-310-x86_64-linux-gnu.so",
+   "$BUILD_OR_OTHER#771f9b6ea871"
+  ],
+  [
+   "/B/lib/python3.10/site-packages/selective_scan_cuda.cpython-310-x86_64-linux-gnu.so",
+   "$BUILD_OR_OTHER#35550a21970d"
+  ],
+  [
+   "/B/lib/python3.10/site-packages/causal_conv1d_cuda.cpython-310-x86_64-linux-gnu.so",
+   "$BUILD_OR_OTHER#7330888e1b78"
+  ]
+ ],
+ "errors": [],
+ "other_arch_ignored": {},
+ "explicit_private_library_dirs": [
+  "/B/lib/python3.10/site-packages/torch/lib",
+  "/B/lib/python3.10/site-packages/nvidia/cublas/lib",
+  "/B/lib/python3.10/site-packages/nvidia/cuda_cupti/lib",
+  "/B/lib/python3.10/site-packages/nvidia/cuda_nvrtc/lib",
+  "/B/lib/python3.10/site-packages/nvidia/cuda_runtime/lib",
+  "/B/lib/python3.10/site-packages/nvidia/cudnn/lib",
+  "/B/lib/python3.10/site-packages/nvidia/cufft/lib",
+  "/B/lib/python3.10/site-packages/nvidia/curand/lib",
+  "/B/lib/python3.10/site-packages/nvidia/cusolver/lib",
+  "/B/lib/python3.10/site-packages/nvidia/cusparse/lib",
+  "/B/lib/python3.10/site-packages/nvidia/nccl/lib",
+  "/B/lib/python3.10/site-packages/nvidia/nvtx/lib"
+ ],
+ "ldcache_sha256": "5e32d0d79dc5abe17ee9fa243250c8fb5c5a8c42a325379654a7d1bf621a1476"
+}

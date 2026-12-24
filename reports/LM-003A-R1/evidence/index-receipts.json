@@ -1,0 +1,823 @@
+{
+ "certifi": [
+  {
+   "index_key": "4be07d3ac353e38d2c9e3a257cad36ee2a758fc88b4cd5f0d479a5a9",
+   "index_origin": "pypi.org",
+   "index_document_sha256": "55938697e655745383dc87e26c87676071e0de5c59ba713e908408481841de3d",
+   "linked_artifact_host": "files.pythonhosted.org",
+   "filename": "certifi-2025.1.31-py3-none-any.whl",
+   "artifact_url_cachekey_matches": false,
+   "href_type": "absolute"
+  },
+  {
+   "index_key": "316324f9b514b4b661207c109a81a505df62ed31e877bd84dd45d98b",
+   "index_origin": "mirrors.aliyun.com",
+   "index_document_sha256": "a0503cfd0c1e79f25cbda9a2b8808aa5ec9b6e52ab1886212e9684b0c9ec4839",
+   "linked_artifact_host": "mirrors.aliyun.com",
+   "filename": "certifi-2025.1.31-py3-none-any.whl",
+   "artifact_url_cachekey_matches": true,
+   "href_type": "relative"
+  },
+  {
+   "index_key": "316324f9b514b4b661207c109a81a505df62ed31e877bd84dd45d98b",
+   "index_origin": "mirrors.aliyun.com",
+   "index_document_sha256": "a135349e2c960c2fbabace3cbdc8604f0a1a406c465bfdd743e9eef32663af83",
+   "linked_artifact_host": "mirrors.aliyun.com",
+   "filename": "certifi-2025.1.31-py3-none-any.whl",
+   "artifact_url_cachekey_matches": true,
+   "href_type": "relative"
+  }
+ ],
+ "charset-normalizer": [
+  {
+   "index_key": "de0c2b2d916a20e4303285ab98e401767c7a572faabe1b28732308f5",
+   "index_origin": "mirrors.aliyun.com",
+   "index_document_sha256": "25bfdc8b8f38de9da4dfdc4814af6993f1271090e9349e9d3e8aee6ef77d45c2",
+   "linked_artifact_host": "mirrors.aliyun.com",
+   "filename": "charset_normalizer-3.4.1-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+   "artifact_url_cachekey_matches": true,
+   "href_type": "relative"
+  },
+  {
+   "index_key": "de0c2b2d916a20e4303285ab98e401767c7a572faabe1b28732308f5",
+   "index_origin": "mirrors.aliyun.com",
+   "index_document_sha256": "40a150d6e832498e7c8fd5cb0c1393f16d6bd15391753331db1fe252173873a6",
+   "linked_artifact_host": "mirrors.aliyun.com",
+   "filename": "charset_normalizer-3.4.1-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+   "artifact_url_cachekey_matches": true,
+   "href_type": "relative"
+  },
+  {
+   "index_key": "5bd894eeb3dfe1c8aaee1daecdfb74bbb314293813a730238621f077",
+   "index_origin": "pypi.org",
+   "index_document_sha256": "7cb55e6915e25bebc4f5c057127a53c72a39008bea2f50960dbcfe5f5c0549cc",
+   "linked_artifact_host": "files.pythonhosted.org",
+   "filename": "charset_normalizer-3.4.1-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+   "artifact_url_cachekey_matches": false,
+   "href_type": "absolute"
+  }
+ ],
+ "einops": [
+  {
+   "index_key": "3c4adf0a1afcbe38151a9ed24b0b7c0e448db4e4ff5992ff194b9aad",
+   "index_origin": "mirrors.aliyun.com",
+   "index_document_sha256": "15ab904cb57f761cfccd38404e52651a955b6dafd58090e74b299fbd8f7ea030",
+   "linked_artifact_host": "mirrors.aliyun.com",
+   "filename": "einops-0.8.1-py3-none-any.whl",
+   "artifact_url_cachekey_matches": true,
+   "href_type": "relative"
+  },
+  {
+   "index_key": "3c4adf0a1afcbe38151a9ed24b0b7c0e448db4e4ff5992ff194b9aad",
+   "index_origin": "mirrors.aliyun.com",
+   "index_document_sha256": "96039a803972344dcf47407e555246e29f36d5fd3017b9fa208f6844f0d8bcbc",
+   "linked_artifact_host": "mirrors.aliyun.com",
+   "filename": "einops-0.8.1-py3-none-any.whl",
+   "artifact_url_cachekey_matches": true,
+   "href_type": "relative"
+  },
+  {
+   "index_key": "7ccb994e5cb08d1aee93acb83ae5881083c4a349402f61c9f7d304f8",
+   "index_origin": "pypi.org",
+   "index_document_sha256": "f90a19aab11fd77690e45a7e349b6c81453c5898b5d1e255c0b32e9e82640744",
+   "linked_artifact_host": "files.pythonhosted.org",
+   "filename": "einops-0.8.1-py3-none-any.whl",
+   "artifact_url_cachekey_matches": false,
+   "href_type": "absolute"
+  }
+ ],
+ "filelock": [
+  {
+   "index_key": "c0e854830132b4466a4ad702e2f7168f1253a791e391b297676ef2cd",
+   "index_origin": "pypi.org",
+   "index_document_sha256": "78323c6bd7534cfe4c5d40a03aae834bcbdea9288a513a01d60673b0ebde8089",
+   "linked_artifact_host": "files.pythonhosted.org",
+   "filename": "filelock-3.18.0-py3-none-any.whl",
+   "artifact_url_cachekey_matches": false,
+   "href_type": "absolute"
+  },
+  {
+   "index_key": "b368cdec930188ce9b07a90325a2141c896b04d3b8be3ae7cc770fc7",
+   "index_origin": "mirrors.aliyun.com",
+   "index_document_sha256": "2a00a87ab11c44ff2fb9e984bef2f301e8b52fe94f328abf9b6693eb27a0f634",
+   "linked_artifact_host": "mirrors.aliyun.com",
+   "filename": "filelock-3.18.0-py3-none-any.whl",
+   "artifact_url_cachekey_matches": true,
+   "href_type": "relative"
+  },
+  {
+   "index_key": "b368cdec930188ce9b07a90325a2141c896b04d3b8be3ae7cc770fc7",
+   "index_origin": "mirrors.aliyun.com",
+   "index_document_sha256": "edaace4f9326f85cab08477164d5aa53983ae0436ed7ccd9f2e11cc189c18ac3",
+   "linked_artifact_host": "mirrors.aliyun.com",
+   "filename": "filelock-3.18.0-py3-none-any.whl",
+   "artifact_url_cachekey_matches": true,
+   "href_type": "relative"
+  }
+ ],
+ "fsspec": [
+  {
+   "index_key": "e50a013a2c37fbb96c6c1d034c0760c8d5df87550ba634f3bd26ca8d",
+   "index_origin": "mirrors.aliyun.com",
+   "index_document_sha256": "be6dc2a9156e5bc1115d63a33cfbd1f91c35284a65d490d8460340da3c266428",
+   "linked_artifact_host": "mirrors.aliyun.com",
+   "filename": "fsspec-2025.3.0-py3-none-any.whl",
+   "artifact_url_cachekey_matches": true,
+   "href_type": "relative"
+  },
+  {
+   "index_key": "e50a013a2c37fbb96c6c1d034c0760c8d5df87550ba634f3bd26ca8d",
+   "index_origin": "mirrors.aliyun.com",
+   "index_document_sha256": "e4a7b4ae930916e2a5e5032fbca7bb22569cdb54a8af291690bc6b676659d873",
+   "linked_artifact_host": "mirrors.aliyun.com",
+   "filename": "fsspec-2025.3.0-py3-none-any.whl",
+   "artifact_url_cachekey_matches": true,
+   "href_type": "relative"
+  },
+  {
+   "index_key": "f52efb990e0b7b34fd423bcdc114bf2075643b0be8a8e0360ad899d4",
+   "index_origin": "pypi.org",
+   "index_document_sha256": "779a6bb77f8d168127ee7830296e8119ffeedcf81020136690c1a93bef1c9b32",
+   "linked_artifact_host": "files.pythonhosted.org",
+   "filename": "fsspec-2025.3.0-py3-none-any.whl",
+   "artifact_url_cachekey_matches": false,
+   "href_type": "absolute"
+  }
+ ],
+ "huggingface-hub": [
+  {
+   "index_key": "f9d064aa66e14f1b40a4ca85fa52305945b5d4cf3aa2213966f79a85",
+   "index_origin": "mirrors.aliyun.com",
+   "index_document_sha256": "2e754eec91515abc6b8706a47d6b53d17c487ff867088efcba2175abfa727b1e",
+   "linked_artifact_host": "mirrors.aliyun.com",
+   "filename": "huggingface_hub-0.29.3-py3-none-any.whl",
+   "artifact_url_cachekey_matches": false,
+   "href_type": "relative"
+  },
+  {
+   "index_key": "f9d064aa66e14f1b40a4ca85fa52305945b5d4cf3aa2213966f79a85",
+   "index_origin": "mirrors.aliyun.com",
+   "index_document_sha256": "d5e884fd0793424019b085d35cc28e7413f1308d866b28f6c9aa743cf443b80a",
+   "linked_artifact_host": "mirrors.aliyun.com",
+   "filename": "huggingface_hub-0.29.3-py3-none-any.whl",
+   "artifact_url_cachekey_matches": false,
+   "href_type": "relative"
+  },
+  {
+   "index_key": "906797ab7b3f56fdd856b186be66ce1ad5fb99862a404c1091a707b6",
+   "index_origin": "pypi.org",
+   "index_document_sha256": "ea0c6151e780c81b476b4ccf38dbd453b4b62f03aa60253439b195014975b862",
+   "linked_artifact_host": "files.pythonhosted.org",
+   "filename": "huggingface_hub-0.29.3-py3-none-any.whl",
+   "artifact_url_cachekey_matches": true,
+   "href_type": "absolute"
+  }
+ ],
+ "idna": [
+  {
+   "index_key": "8b24226e2da88df4abeee0d8ca6bce79b19ca2bcd5f94b543939c66c",
+   "index_origin": "pypi.org",
+   "index_document_sha256": "0bb074e13eeab85764ae0b58f43a40fe70d7155ac7485d849e435f5b8df12811",
+   "linked_artifact_host": "files.pythonhosted.org",
+   "filename": "idna-3.10-py3-none-any.whl",
+   "artifact_url_cachekey_matches": false,
+   "href_type": "absolute"
+  },
+  {
+   "index_key": "956c22315df4e8346a19d10ff17404d0f81d5619b3c1528d2bd531a2",
+   "index_origin": "mirrors.aliyun.com",
+   "index_document_sha256": "9ca9da9bb4ed3f6391e45710fddc152e33a99194bd3a75cfafb18cda2d98c21e",
+   "linked_artifact_host": "mirrors.aliyun.com",
+   "filename": "idna-3.10-py3-none-any.whl",
+   "artifact_url_cachekey_matches": true,
+   "href_type": "relative"
+  },
+  {
+   "index_key": "956c22315df4e8346a19d10ff17404d0f81d5619b3c1528d2bd531a2",
+   "index_origin": "mirrors.aliyun.com",
+   "index_document_sha256": "c0f6331629e9241512503efc829e822113190293bd0da68917f691f0d23a2865",
+   "linked_artifact_host": "mirrors.aliyun.com",
+   "filename": "idna-3.10-py3-none-any.whl",
+   "artifact_url_cachekey_matches": true,
+   "href_type": "relative"
+  }
+ ],
+ "jinja2": [
+  {
+   "index_key": "45976c194ebb9180bf7410d422bcad653ce13bcb64dda0d07d72b09d",
+   "index_origin": "pypi.org",
+   "index_document_sha256": "3d92dcb74489c63cf1f869d43866c3b7e7d998e7ff7f26dd206faf00911f4755",
+   "linked_artifact_host": "files.pythonhosted.org",
+   "filename": "jinja2-3.1.6-py3-none-any.whl",
+   "artifact_url_cachekey_matches": true,
+   "href_type": "absolute"
+  },
+  {
+   "index_key": "9ec32e9b9e9eef5af10dbb875bcf67c3bf13c06e058a6f0d0d856011",
+   "index_origin": "mirrors.aliyun.com",
+   "index_document_sha256": "2035690063f41297c5ed167c690bbf763a4f0f976b99d732f3efd5839d8e05b3",
+   "linked_artifact_host": "mirrors.aliyun.com",
+   "filename": "jinja2-3.1.6-py3-none-any.whl",
+   "artifact_url_cachekey_matches": false,
+   "href_type": "relative"
+  },
+  {
+   "index_key": "9ec32e9b9e9eef5af10dbb875bcf67c3bf13c06e058a6f0d0d856011",
+   "index_origin": "mirrors.aliyun.com",
+   "index_document_sha256": "4980468648e203cbe027d7f5e1661ecf9cb3d3d6d33574eaf42987212d008c50",
+   "linked_artifact_host": "mirrors.aliyun.com",
+   "filename": "jinja2-3.1.6-py3-none-any.whl",
+   "artifact_url_cachekey_matches": false,
+   "href_type": "relative"
+  }
+ ],
+ "markupsafe": [
+  {
+   "index_key": "9452417670b2e75527d793717779fce5d54e5f21adb3344c273876fa",
+   "index_origin": "pypi.org",
+   "index_document_sha256": "b2eb3b443e5a36c38a0fd842f51d1c3f4a826b64337be6f96f83bde0f9720522",
+   "linked_artifact_host": "files.pythonhosted.org",
+   "filename": "MarkupSafe-3.0.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+   "artifact_url_cachekey_matches": false,
+   "href_type": "absolute"
+  },
+  {
+   "index_key": "f3f34269d36f0eb34ee08a0a7a8fb3dcfb40b3c2822f47e32b5d4269",
+   "index_origin": "mirrors.aliyun.com",
+   "index_document_sha256": "62e29ee8246f1669f8f2aff0f8555c63f6a12b1ab95897ef9e0c579cedea7a87",
+   "linked_artifact_host": "mirrors.aliyun.com",
+   "filename": "MarkupSafe-3.0.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+   "artifact_url_cachekey_matches": true,
+   "href_type": "relative"
+  }
+ ],
+ "mpmath": [
+  {
+   "index_key": "d8cebb27aa20de601cde79b97b51e5ad0b2f9786e40f982abc0acc1d",
+   "index_origin": "mirrors.aliyun.com",
+   "index_document_sha256": "26f2e6044a1b922a58dc0ecc5387e0f11a9cf984fa3ba4ead5ecc3daebd0e7ec",
+   "linked_artifact_host": "mirrors.aliyun.com",
+   "filename": "mpmath-1.3.0-py3-none-any.whl",
+   "artifact_url_cachekey_matches": true,
+   "href_type": "relative"
+  },
+  {
+   "index_key": "44a08affceccf45cc0123cfc1997487a75f3d1f8dfe80723c2ee8398",
+   "index_origin": "pypi.org",
+   "index_document_sha256": "11b8cc6e5db378058b2e1db412ef5779dc7452aa479adbaac50dcbacdd678cae",
+   "linked_artifact_host": "files.pythonhosted.org",
+   "filename": "mpmath-1.3.0-py3-none-any.whl",
+   "artifact_url_cachekey_matches": false,
+   "href_type": "absolute"
+  }
+ ],
+ "networkx": [
+  {
+   "index_key": "6d4d760282beba3738ea67aa27fbdd867d4a99095c93eeb120ec3ca5",
+   "index_origin": "mirrors.aliyun.com",
+   "index_document_sha256": "89c291d0d6ff7a5355e764eb8225c26bb970c6a630af6684600bdcbbbc473d8a",
+   "linked_artifact_host": "mirrors.aliyun.com",
+   "filename": "networkx-3.4.2-py3-none-any.whl",
+   "artifact_url_cachekey_matches": true,
+   "href_type": "relative"
+  },
+  {
+   "index_key": "e0276893d7489dad47ee19221f613ef206616211ff534c1fdcf70652",
+   "index_origin": "pypi.org",
+   "index_document_sha256": "e761cdbec951ec6a7123ed96c2bb564ab8b061ab306b3501c9cbd37d0c52457e",
+   "linked_artifact_host": "files.pythonhosted.org",
+   "filename": "networkx-3.4.2-py3-none-any.whl",
+   "artifact_url_cachekey_matches": false,
+   "href_type": "absolute"
+  },
+  {
+   "index_key": "6d4d760282beba3738ea67aa27fbdd867d4a99095c93eeb120ec3ca5",
+   "index_origin": "mirrors.aliyun.com",
+   "index_document_sha256": "f24bc1b9396db53d85e0bc363ae64e27215e7463238735338b14a32d7eb5c69a",
+   "linked_artifact_host": "mirrors.aliyun.com",
+   "filename": "networkx-3.4.2-py3-none-any.whl",
+   "artifact_url_cachekey_matches": true,
+   "href_type": "relative"
+  }
+ ],
+ "ninja": [
+  {
+   "index_key": "02f8e820ca8231526982c4a2b93baef519d0948ff85c925acd226f06",
+   "index_origin": "pypi.org",
+   "index_document_sha256": "008b271e6d4d4b998563fc1018d5d29ef70eb5efdcf30748b77a1c3e604c5f8f",
+   "linked_artifact_host": "files.pythonhosted.org",
+   "filename": "ninja-1.11.1.3-py3-none-manylinux_2_12_x86_64.manylinux2010_x86_64.whl",
+   "artifact_url_cachekey_matches": false,
+   "href_type": "absolute"
+  },
+  {
+   "index_key": "a3830c7679bd4484b2388577805b5c45654fd94f7fc8219a073e5403",
+   "index_origin": "mirrors.aliyun.com",
+   "index_document_sha256": "39a584202a411442e65390fe04a6712a251c4accc1cbce02fcac86be5ffcd758",
+   "linked_artifact_host": "mirrors.aliyun.com",
+   "filename": "ninja-1.11.1.3-py3-none-manylinux_2_12_x86_64.manylinux2010_x86_64.whl",
+   "artifact_url_cachekey_matches": true,
+   "href_type": "relative"
+  },
+  {
+   "index_key": "a3830c7679bd4484b2388577805b5c45654fd94f7fc8219a073e5403",
+   "index_origin": "mirrors.aliyun.com",
+   "index_document_sha256": "a7276e7437601893d33e47c4e19191f551a3fa7b1685ba16625d4ba04369cbf0",
+   "linked_artifact_host": "mirrors.aliyun.com",
+   "filename": "ninja-1.11.1.3-py3-none-manylinux_2_12_x86_64.manylinux2010_x86_64.whl",
+   "artifact_url_cachekey_matches": true,
+   "href_type": "relative"
+  }
+ ],
+ "numpy": [
+  {
+   "index_key": "cc133da5701a066bc3777b2575e0daa601596f19871db4608ca98b97",
+   "index_origin": "pypi.org",
+   "index_document_sha256": "2d710ebd0af55bdb78f11e290c536ac0edc491fb21d7a3340c7449be1adce9d9",
+   "linked_artifact_host": "files.pythonhosted.org",
+   "filename": "numpy-2.2.4-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+   "artifact_url_cachekey_matches": false,
+   "href_type": "absolute"
+  },
+  {
+   "index_key": "1677ce80feaf27280e69827b54e5df745f8fa688771c27f218ef3333",
+   "index_origin": "mirrors.aliyun.com",
+   "index_document_sha256": "af15b134c5059a39d9128d3a7d8fcadbc83b12699092da514feb54a50f4dd275",
+   "linked_artifact_host": "mirrors.aliyun.com",
+   "filename": "numpy-2.2.4-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+   "artifact_url_cachekey_matches": true,
+   "href_type": "relative"
+  },
+  {
+   "index_key": "1677ce80feaf27280e69827b54e5df745f8fa688771c27f218ef3333",
+   "index_origin": "mirrors.aliyun.com",
+   "index_document_sha256": "e650b8d92537139f1832d6d5f324594faf1eb9ecca090a0b1c0eaaa3e17d6c55",
+   "linked_artifact_host": "mirrors.aliyun.com",
+   "filename": "numpy-2.2.4-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+   "artifact_url_cachekey_matches": true,
+   "href_type": "relative"
+  }
+ ],
+ "nvidia-cublas-cu11": [
+  {
+   "index_key": "0715ebcecb74ff2ea3d1f5c63b4dddaa43f070b133c5434ecab2c1ae",
+   "index_origin": "mirrors.aliyun.com",
+   "index_document_sha256": "76c335ab6f8be002b4affb7e355dd5650b8627066d51c7c277282140718182c5",
+   "linked_artifact_host": "mirrors.aliyun.com",
+   "filename": "nvidia_cublas_cu11-11.11.3.6-py3-none-manylinux2014_x86_64.whl",
+   "artifact_url_cachekey_matches": true,
+   "href_type": "relative"
+  }
+ ],
+ "nvidia-cuda-cupti-cu11": [
+  {
+   "index_key": "d5e75fbf0aa2d820267ca872e208e2b277f9b55a63c94e116f9dcd35",
+   "index_origin": "mirrors.aliyun.com",
+   "index_document_sha256": "c65f75a2eccbc9ccc38388ffa22067f96da72489534ad90a8ee6656f7a3924ea",
+   "linked_artifact_host": "mirrors.aliyun.com",
+   "filename": "nvidia_cuda_cupti_cu11-11.8.87-py3-none-manylinux2014_x86_64.whl",
+   "artifact_url_cachekey_matches": true,
+   "href_type": "relative"
+  }
+ ],
+ "nvidia-cuda-nvrtc-cu11": [
+  {
+   "index_key": "8efb50e5fcf0c9de68bb4bece3afb8968df051d8a9e8fe459c84d3b3",
+   "index_origin": "mirrors.aliyun.com",
+   "index_document_sha256": "795f4f2af37c4ff0082dcc9606c36aabbd56bc9818e012a4fb221bf74b49857e",
+   "linked_artifact_host": "mirrors.aliyun.com",
+   "filename": "nvidia_cuda_nvrtc_cu11-11.8.89-py3-none-manylinux2014_x86_64.whl",
+   "artifact_url_cachekey_matches": true,
+   "href_type": "relative"
+  }
+ ],
+ "nvidia-cuda-runtime-cu11": [
+  {
+   "index_key": "0fe5e652278f30be58a3dc6461b63d0b7eb13088f241aaf9462001b8",
+   "index_origin": "mirrors.aliyun.com",
+   "index_document_sha256": "32fe25f88d04014b27b5fac96bea46d56b24f594a5b12e3f48b3051b02c78797",
+   "linked_artifact_host": "mirrors.aliyun.com",
+   "filename": "nvidia_cuda_runtime_cu11-11.8.89-py3-none-manylinux2014_x86_64.whl",
+   "artifact_url_cachekey_matches": true,
+   "href_type": "relative"
+  }
+ ],
+ "nvidia-cudnn-cu11": [
+  {
+   "index_key": "8a014187ec5e0eb3af755fdb962888c43d55f36181d9b2b94367be66",
+   "index_origin": "mirrors.aliyun.com",
+   "index_document_sha256": "5f0296761214c11f31db640d305d69eecc87f28f42c9d2ecf431371e6c8af179",
+   "linked_artifact_host": "mirrors.aliyun.com",
+   "filename": "nvidia_cudnn_cu11-8.7.0.84-py3-none-manylinux1_x86_64.whl",
+   "artifact_url_cachekey_matches": true,
+   "href_type": "relative"
+  }
+ ],
+ "nvidia-cufft-cu11": [
+  {
+   "index_key": "02108f3fe398c9de0d121af7dea14580cf2fb31f60bc0f0ea7f4beef",
+   "index_origin": "mirrors.aliyun.com",
+   "index_document_sha256": "4ee3ff4d56347258847af57a81059ea2d113b6e9afbfed72bc9245fb25600dc3",
+   "linked_artifact_host": "mirrors.aliyun.com",
+   "filename": "nvidia_cufft_cu11-10.9.0.58-py3-none-manylinux2014_x86_64.whl",
+   "artifact_url_cachekey_matches": true,
+   "href_type": "relative"
+  }
+ ],
+ "nvidia-curand-cu11": [
+  {
+   "index_key": "661bf0370fef781a8f12afd661c0073c43afa58d334d0c2501d1852e",
+   "index_origin": "mirrors.aliyun.com",
+   "index_document_sha256": "48d39e5c02b97f4f5287a867d83067ae407d01dc0da55a54ad9c9ab26ef9aa97",
+   "linked_artifact_host": "mirrors.aliyun.com",
+   "filename": "nvidia_curand_cu11-10.3.0.86-py3-none-manylinux2014_x86_64.whl",
+   "artifact_url_cachekey_matches": true,
+   "href_type": "relative"
+  }
+ ],
+ "nvidia-cusolver-cu11": [
+  {
+   "index_key": "a3bd998de5965e7d4c98fd85b32d640c3fc9d5e74982bae78dbbdc0c",
+   "index_origin": "mirrors.aliyun.com",
+   "index_document_sha256": "7cacc9b023ff43bb14acb80daa0e5ebc4109b17ac0d0d1f4e5259ca539c74932",
+   "linked_artifact_host": "mirrors.aliyun.com",
+   "filename": "nvidia_cusolver_cu11-11.4.1.48-py3-none-manylinux2014_x86_64.whl",
+   "artifact_url_cachekey_matches": true,
+   "href_type": "relative"
+  }
+ ],
+ "nvidia-cusparse-cu11": [
+  {
+   "index_key": "64af85894436144b763c2392013ece1146f6b936a4ff13ce09e80b39",
+   "index_origin": "mirrors.aliyun.com",
+   "index_document_sha256": "e07a367caf38afb2d05a42d70c82974ccaa871e0b044675e7f02bcacaefd097a",
+   "linked_artifact_host": "mirrors.aliyun.com",
+   "filename": "nvidia_cusparse_cu11-11.7.5.86-py3-none-manylinux2014_x86_64.whl",
+   "artifact_url_cachekey_matches": true,
+   "href_type": "relative"
+  }
+ ],
+ "nvidia-nccl-cu11": [
+  {
+   "index_key": "2cca59d73ad68cec976e2317f5ab615d083915b1b9207b79afda7ed3",
+   "index_origin": "mirrors.aliyun.com",
+   "index_document_sha256": "8474109f0e15415efd1c0e6fe9ff75a7ed41e22b9a9cc9b8be763a0b5c952c31",
+   "linked_artifact_host": "mirrors.aliyun.com",
+   "filename": "nvidia_nccl_cu11-2.20.5-py3-none-manylinux2014_x86_64.whl",
+   "artifact_url_cachekey_matches": true,
+   "href_type": "relative"
+  }
+ ],
+ "nvidia-nvtx-cu11": [
+  {
+   "index_key": "2c3edc4c4b0572277cf547d6dc748984e7b6b9f4cab799f261a579d8",
+   "index_origin": "mirrors.aliyun.com",
+   "index_document_sha256": "2836c09ccf3dddc835f60c2a722572f195e91e2f7d2a7ab0d0ea4d9d562de250",
+   "linked_artifact_host": "mirrors.aliyun.com",
+   "filename": "nvidia_nvtx_cu11-11.8.86-py3-none-manylinux2014_x86_64.whl",
+   "artifact_url_cachekey_matches": true,
+   "href_type": "relative"
+  }
+ ],
+ "packaging": [
+  {
+   "index_key": "13415fad6d94fd9ab943273620655a0aaf0c52ebdba7c495cae43bc5",
+   "index_origin": "mirrors.aliyun.com",
+   "index_document_sha256": "c1b5a634e5e779c67d4381e1442acab500fd5d5638917244ca30bec143faafec",
+   "linked_artifact_host": "mirrors.aliyun.com",
+   "filename": "packaging-24.2-py3-none-any.whl",
+   "artifact_url_cachekey_matches": true,
+   "href_type": "relative"
+  },
+  {
+   "index_key": "44e5b11a6caa92636d8ccfe658d420ba4ed8f67f7f4e835b214255aa",
+   "index_origin": "pypi.org",
+   "index_document_sha256": "2669250025b2b2b09ae5c3577e2d5cb80447fc4a5d2142f4352ae1b179f674a3",
+   "linked_artifact_host": "files.pythonhosted.org",
+   "filename": "packaging-24.2-py3-none-any.whl",
+   "artifact_url_cachekey_matches": false,
+   "href_type": "absolute"
+  },
+  {
+   "index_key": "13415fad6d94fd9ab943273620655a0aaf0c52ebdba7c495cae43bc5",
+   "index_origin": "mirrors.aliyun.com",
+   "index_document_sha256": "a06e83d947104587bba9592093d4f193c8031118e0f4e5ee720d7b4a391c9155",
+   "linked_artifact_host": "mirrors.aliyun.com",
+   "filename": "packaging-24.2-py3-none-any.whl",
+   "artifact_url_cachekey_matches": true,
+   "href_type": "relative"
+  }
+ ],
+ "pip": [
+  {
+   "index_key": "a19537d3cf37c122db841d6fe4cd322bc10d1a558bb00d146b85cb9a",
+   "index_origin": "pypi.org",
+   "index_document_sha256": "791c3d01165f7a7858d5ba10a433abd21d50ed8397f96ea9e485cb94dfbdceae",
+   "linked_artifact_host": "files.pythonhosted.org",
+   "filename": "pip-25.0.1-py3-none-any.whl",
+   "artifact_url_cachekey_matches": false,
+   "href_type": "absolute"
+  },
+  {
+   "index_key": "b8ebaeff414c7a11c96b482cc639318e7245014e88a4b377b14aaf9a",
+   "index_origin": "mirrors.aliyun.com",
+   "index_document_sha256": "16e2b2eea1907139fa58db7c2b86a4bbed43196b156da6b2c43cd24f297d3289",
+   "linked_artifact_host": "mirrors.aliyun.com",
+   "filename": "pip-25.0.1-py3-none-any.whl",
+   "artifact_url_cachekey_matches": true,
+   "href_type": "relative"
+  },
+  {
+   "index_key": "b8ebaeff414c7a11c96b482cc639318e7245014e88a4b377b14aaf9a",
+   "index_origin": "mirrors.aliyun.com",
+   "index_document_sha256": "c9dd1f83af1e4bb73ff6aca22c243eaf3e6623f19ce3cf5d388531d3be05d667",
+   "linked_artifact_host": "mirrors.aliyun.com",
+   "filename": "pip-25.0.1-py3-none-any.whl",
+   "artifact_url_cachekey_matches": true,
+   "href_type": "relative"
+  }
+ ],
+ "pyyaml": [
+  {
+   "index_key": "786fb419fc983849a315138f04345a9f09603bd7a3438a3309ee1b24",
+   "index_origin": "mirrors.aliyun.com",
+   "index_document_sha256": "a6f908ee5aed469b0ee1963c6c292ed9b274a71a2b8a01a03c0b5427d05cf3cc",
+   "linked_artifact_host": "mirrors.aliyun.com",
+   "filename": "PyYAML-6.0.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+   "artifact_url_cachekey_matches": true,
+   "href_type": "relative"
+  },
+  {
+   "index_key": "b862637a242a4033f1ba3be874e038f3a95ab29277da4c878f7c162d",
+   "index_origin": "pypi.org",
+   "index_document_sha256": "7f10670c864a08ae7ffc5f911d85af1c515f6db7d14d74d4429a9a5396b4835b",
+   "linked_artifact_host": "files.pythonhosted.org",
+   "filename": "PyYAML-6.0.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+   "artifact_url_cachekey_matches": false,
+   "href_type": "absolute"
+  },
+  {
+   "index_key": "786fb419fc983849a315138f04345a9f09603bd7a3438a3309ee1b24",
+   "index_origin": "mirrors.aliyun.com",
+   "index_document_sha256": "c2327c3ce48cf5f2848e9f13fad689271a577e81369ab19378aacd43f03e9d5b",
+   "linked_artifact_host": "mirrors.aliyun.com",
+   "filename": "PyYAML-6.0.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+   "artifact_url_cachekey_matches": true,
+   "href_type": "relative"
+  }
+ ],
+ "regex": [
+  {
+   "index_key": "a1ad192d2b234fda134524b239064bb9ae8760c95ee335b01c6054a2",
+   "index_origin": "mirrors.aliyun.com",
+   "index_document_sha256": "75f6d7b0d09030488fbbd25ca577de8e6eb17cb9c68f3e56a52de81b2630753b",
+   "linked_artifact_host": "mirrors.aliyun.com",
+   "filename": "regex-2024.11.6-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+   "artifact_url_cachekey_matches": true,
+   "href_type": "relative"
+  },
+  {
+   "index_key": "813cc7096c25ba43edba14a4ab40832db33af638c43e975795995aec",
+   "index_origin": "pypi.org",
+   "index_document_sha256": "7f8e402b0e70d13f0ed361007ce23e376f8934b31387b3e9b78cdc332378d9d2",
+   "linked_artifact_host": "files.pythonhosted.org",
+   "filename": "regex-2024.11.6-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+   "artifact_url_cachekey_matches": false,
+   "href_type": "absolute"
+  }
+ ],
+ "requests": [
+  {
+   "index_key": "3d82481f96e2f4afd12281d80ae53b4fd5a6bd0b7f1b04cb0dc52f82",
+   "index_origin": "mirrors.aliyun.com",
+   "index_document_sha256": "9c5c1aa5f6ca4d473df6562fee1687cd6904ffa6b78c48e0130ee1a9f6c25d63",
+   "linked_artifact_host": "mirrors.aliyun.com",
+   "filename": "requests-2.32.3-py3-none-any.whl",
+   "artifact_url_cachekey_matches": false,
+   "href_type": "relative"
+  },
+  {
+   "index_key": "eac61126daf80149d2a016f12a54eab5e3b5c1dbc77410ff1a97edc4",
+   "index_origin": "pypi.org",
+   "index_document_sha256": "10134c88be5b9cf099b4b23c758c26a85f47097243c082f126019f1b3dbbf654",
+   "linked_artifact_host": "files.pythonhosted.org",
+   "filename": "requests-2.32.3-py3-none-any.whl",
+   "artifact_url_cachekey_matches": true,
+   "href_type": "absolute"
+  },
+  {
+   "index_key": "3d82481f96e2f4afd12281d80ae53b4fd5a6bd0b7f1b04cb0dc52f82",
+   "index_origin": "mirrors.aliyun.com",
+   "index_document_sha256": "7cc7957e092a133be0255e275bf310ea337b4cd82d3727e82c3b1a08218a98d8",
+   "linked_artifact_host": "mirrors.aliyun.com",
+   "filename": "requests-2.32.3-py3-none-any.whl",
+   "artifact_url_cachekey_matches": false,
+   "href_type": "relative"
+  }
+ ],
+ "safetensors": [
+  {
+   "index_key": "d329d269473dcb26bc2fcf82e354619e8463ba8855d5a3b77637c124",
+   "index_origin": "pypi.org",
+   "index_document_sha256": "76543e20dfaddb0d1b7180298a64af0b8d4c77ccf941c051e077544293b40139",
+   "linked_artifact_host": "files.pythonhosted.org",
+   "filename": "safetensors-0.5.3-cp38-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+   "artifact_url_cachekey_matches": false,
+   "href_type": "absolute"
+  },
+  {
+   "index_key": "a2b843664208d9f941e240bde51e8f521da7777400ad4d7466736c75",
+   "index_origin": "mirrors.aliyun.com",
+   "index_document_sha256": "4412a477f239ca16e28994f1fa021fcd7e2da3612dfa6a108d9a068a30099f06",
+   "linked_artifact_host": "mirrors.aliyun.com",
+   "filename": "safetensors-0.5.3-cp38-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+   "artifact_url_cachekey_matches": true,
+   "href_type": "relative"
+  },
+  {
+   "index_key": "a2b843664208d9f941e240bde51e8f521da7777400ad4d7466736c75",
+   "index_origin": "mirrors.aliyun.com",
+   "index_document_sha256": "4495169ba91baf47d708eb262247e026ad6877ecb53b1b8652d0539db511d024",
+   "linked_artifact_host": "mirrors.aliyun.com",
+   "filename": "safetensors-0.5.3-cp38-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+   "artifact_url_cachekey_matches": true,
+   "href_type": "relative"
+  }
+ ],
+ "sympy": [
+  {
+   "index_key": "c38222aedc7b3d72d8185f21f3bd87d2ddf2c2d6f6e2b2f43ab73c22",
+   "index_origin": "mirrors.aliyun.com",
+   "index_document_sha256": "7d2e59b3818ed0ee6ec25f3ef5469ea57e8f97a707bd57577eb31f749e651ea8",
+   "linked_artifact_host": "mirrors.aliyun.com",
+   "filename": "sympy-1.13.3-py3-none-any.whl",
+   "artifact_url_cachekey_matches": true,
+   "href_type": "relative"
+  },
+  {
+   "index_key": "f21f442d06ae72e19190f1c6b617a093f7a8e01d4efd337676f98871",
+   "index_origin": "pypi.org",
+   "index_document_sha256": "92a3d710ab8f9f2c561b2225a3036352af0f2aedb372443a4476a5dae8cdda4e",
+   "linked_artifact_host": "files.pythonhosted.org",
+   "filename": "sympy-1.13.3-py3-none-any.whl",
+   "artifact_url_cachekey_matches": false,
+   "href_type": "absolute"
+  }
+ ],
+ "tokenizers": [
+  {
+   "index_key": "6c631445538b59a733c9e4e3b9feabc91dda0831eea664d589f476a0",
+   "index_origin": "pypi.org",
+   "index_document_sha256": "3f8bb88fcb352abff2a32113c74974099f6a27a0014cdf220b7af5d84efd96fc",
+   "linked_artifact_host": "files.pythonhosted.org",
+   "filename": "tokenizers-0.19.1-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+   "artifact_url_cachekey_matches": false,
+   "href_type": "absolute"
+  },
+  {
+   "index_key": "faa78f71286c8e6cf790b874c79bb4e9ffa840ebb0d750e2bbf7b06a",
+   "index_origin": "mirrors.aliyun.com",
+   "index_document_sha256": "9b75011985c98dd7a31380cd3a234b885313760098c2f0fd97641c081b4d942e",
+   "linked_artifact_host": "mirrors.aliyun.com",
+   "filename": "tokenizers-0.19.1-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+   "artifact_url_cachekey_matches": true,
+   "href_type": "relative"
+  }
+ ],
+ "tqdm": [
+  {
+   "index_key": "c6b5e73ec98d5954a9369c5dd6a31cc39995176ebf99fa0627ff5c20",
+   "index_origin": "mirrors.aliyun.com",
+   "index_document_sha256": "7e519ba388816353907a718f72af0b98fec50aa6e27326bfd1137ab4b0c42c85",
+   "linked_artifact_host": "mirrors.aliyun.com",
+   "filename": "tqdm-4.67.1-py3-none-any.whl",
+   "artifact_url_cachekey_matches": false,
+   "href_type": "relative"
+  },
+  {
+   "index_key": "3860e4de9ae53c79d2fd61419e9049df314ccc8b640782c02c6e2e2d",
+   "index_origin": "pypi.org",
+   "index_document_sha256": "733b038742a14bfd220c8bafbfee8a025dcf7b9eccf47da77f874a703ce24a11",
+   "linked_artifact_host": "files.pythonhosted.org",
+   "filename": "tqdm-4.67.1-py3-none-any.whl",
+   "artifact_url_cachekey_matches": true,
+   "href_type": "absolute"
+  },
+  {
+   "index_key": "c6b5e73ec98d5954a9369c5dd6a31cc39995176ebf99fa0627ff5c20",
+   "index_origin": "mirrors.aliyun.com",
+   "index_document_sha256": "55d85f04ad9bcae7271b0a3d158988e992f59fd5d807284493b061e16a6c29ee",
+   "linked_artifact_host": "mirrors.aliyun.com",
+   "filename": "tqdm-4.67.1-py3-none-any.whl",
+   "artifact_url_cachekey_matches": false,
+   "href_type": "relative"
+  }
+ ],
+ "transformers": [
+  {
+   "index_key": "c96b65f264e03b8d8e59e8a51b8e4f0a247993569e647dc2cdf50583",
+   "index_origin": "pypi.org",
+   "index_document_sha256": "e336e2e2b392da6067d8337d4d3d4d5065a5cec9ea755e8122f567624f6db4cb",
+   "linked_artifact_host": "files.pythonhosted.org",
+   "filename": "transformers-4.43.3-py3-none-any.whl",
+   "artifact_url_cachekey_matches": false,
+   "href_type": "absolute"
+  },
+  {
+   "index_key": "bebb0ae155ba1a6dfdc90caccbd9a8fcd12b831c093ba6733fdea846",
+   "index_origin": "mirrors.aliyun.com",
+   "index_document_sha256": "ce27d5b4cc372b96d0f885a411e037aa26d8397a5c93e834428c4eda7fde2ed1",
+   "linked_artifact_host": "mirrors.aliyun.com",
+   "filename": "transformers-4.43.3-py3-none-any.whl",
+   "artifact_url_cachekey_matches": true,
+   "href_type": "relative"
+  }
+ ],
+ "typing-extensions": [
+  {
+   "index_key": "c1181c4364a537ee610a270b7c19a9fb4ed13a2dbfe189ad0e1fc8ef",
+   "index_origin": "mirrors.aliyun.com",
+   "index_document_sha256": "edcf9e87b870ac5541ac38295daac42e159b98385b3c974546c572ad9774e632",
+   "linked_artifact_host": "mirrors.aliyun.com",
+   "filename": "typing_extensions-4.12.2-py3-none-any.whl",
+   "artifact_url_cachekey_matches": false,
+   "href_type": "relative"
+  },
+  {
+   "index_key": "e207426cbcf220918fdf354826064190a066f96cd6ad8830f1f11fdc",
+   "index_origin": "pypi.org",
+   "index_document_sha256": "256ad708c8c27a7f248420f60bc2e47bf3c3f96a8081e06c4498bec606e1485b",
+   "linked_artifact_host": "files.pythonhosted.org",
+   "filename": "typing_extensions-4.12.2-py3-none-any.whl",
+   "artifact_url_cachekey_matches": false,
+   "href_type": "absolute"
+  },
+  {
+   "index_key": "c1181c4364a537ee610a270b7c19a9fb4ed13a2dbfe189ad0e1fc8ef",
+   "index_origin": "mirrors.aliyun.com",
+   "index_document_sha256": "6fd60e0459bfff36c39b52f938dffdbcb6aed27de7d4cec4f359543581dd2283",
+   "linked_artifact_host": "mirrors.aliyun.com",
+   "filename": "typing_extensions-4.12.2-py3-none-any.whl",
+   "artifact_url_cachekey_matches": false,
+   "href_type": "relative"
+  }
+ ],
+ "urllib3": [
+  {
+   "index_key": "d1d1a8eebba953d06ffcb3db86f6d0be7760e917f3dcdeade4b75423",
+   "index_origin": "mirrors.aliyun.com",
+   "index_document_sha256": "c4d5ab51d7e70040e3c7b60702bdd160e09c0365e2c6f0b9be671131f14ce958",
+   "linked_artifact_host": "mirrors.aliyun.com",
+   "filename": "urllib3-2.3.0-py3-none-any.whl",
+   "artifact_url_cachekey_matches": true,
+   "href_type": "relative"
+  },
+  {
+   "index_key": "8d0e104919449355aedb55b5b546bb9fd53f0e1a8ca1b082109464e9",
+   "index_origin": "pypi.org",
+   "index_document_sha256": "7e72c7b3c9211c01b31b2fc6c8d2e46cf4b015969e4b11ddf5a0f9dd71609874",
+   "linked_artifact_host": "files.pythonhosted.org",
+   "filename": "urllib3-2.3.0-py3-none-any.whl",
+   "artifact_url_cachekey_matches": false,
+   "href_type": "absolute"
+  },
+  {
+   "index_key": "d1d1a8eebba953d06ffcb3db86f6d0be7760e917f3dcdeade4b75423",
+   "index_origin": "mirrors.aliyun.com",
+   "index_document_sha256": "8ba2691a650f58ddeb21a5adc6369ab26b21e399773717d127390d07597adb69",
+   "linked_artifact_host": "mirrors.aliyun.com",
+   "filename": "urllib3-2.3.0-py3-none-any.whl",
+   "artifact_url_cachekey_matches": true,
+   "href_type": "relative"
+  }
+ ],
+ "setuptools": [
+  {
+   "index_key": "b9024a85d213e9599a2e4db694652ac8d0ef70f23e9daf4a8f83f559",
+   "index_origin": "mirrors.aliyun.com",
+   "index_document_sha256": "30fb9b2500de489cc86e7992fb8d168263fc21b33e59b246076733bd24e8f617",
+   "linked_artifact_host": "mirrors.aliyun.com",
+   "filename": "setuptools-75.8.2-py3-none-any.whl",
+   "artifact_url_cachekey_matches": true,
+   "href_type": "relative"
+  },
+  {
+   "index_key": "b9024a85d213e9599a2e4db694652ac8d0ef70f23e9daf4a8f83f559",
+   "index_origin": "mirrors.aliyun.com",
+   "index_document_sha256": "f0de95670c8302dd1a3767029d126fc1ea1bd4625013316726e7e7656a45de0d",
+   "linked_artifact_host": "mirrors.aliyun.com",
+   "filename": "setuptools-75.8.2-py3-none-any.whl",
+   "artifact_url_cachekey_matches": true,
+   "href_type": "relative"
+  },
+  {
+   "index_key": "0418c83b80f7f7bfaec2738bfbbee53d2c1562196c0781702f6eddc8",
+   "index_origin": "pypi.org",
+   "index_document_sha256": "a9622e4ec729bbe265645a9adad4fc9748c655261854076807fea5a96bd67191",
+   "linked_artifact_host": "files.pythonhosted.org",
+   "filename": "setuptools-75.8.2-py3-none-any.whl",
+   "artifact_url_cachekey_matches": false,
+   "href_type": "absolute"
+  }
+ ]
+}
