@@ -1,0 +1,104 @@
+{
+ "Fpre": 15668576256,
+ "Fpost": 15663472640,
+ "physicalDelta": 5103616,
+ "artifact_kept_allocated": 5103616,
+ "D": 23068672,
+ "I": 37089280,
+ "R": 6289575936,
+ "O": 268435456,
+ "X": 1706954752,
+ "T": 839655424,
+ "H": 5368709120,
+ "Q": 2147483648,
+ "rows": [
+  {
+   "stage": "post_acquisition_current_free",
+   "incremental_after_download": 0,
+   "incremental_vs_pre_acq_ledger": 5103616,
+   "stage_free": 15663472640,
+   "stage_free_GiB": 14.587745666503906,
+   "required_floor": 5368709120,
+   "margin": 10294763520,
+   "additional_capacity": 0,
+   "additional_capacity_GiB": 0
+  },
+  {
+   "stage": "persistent_payload_no_overhead",
+   "incremental_after_download": 6349733888,
+   "incremental_vs_pre_acq_ledger": 6354837504,
+   "stage_free": 9313738752,
+   "stage_free_GiB": 8.674095153808594,
+   "required_floor": 5368709120,
+   "margin": 3945029632,
+   "additional_capacity": 0,
+   "additional_capacity_GiB": 0
+  },
+  {
+   "stage": "postinstall_persistent_with_O",
+   "incremental_after_download": 6618169344,
+   "incremental_vs_pre_acq_ledger": 6623272960,
+   "stage_free": 9045303296,
+   "stage_free_GiB": 8.424095153808594,
+   "required_floor": 5368709120,
+   "margin": 3676594176,
+   "additional_capacity": 0,
+   "additional_capacity_GiB": 0
+  },
+  {
+   "stage": "install_peak_serial",
+   "incremental_after_download": 9164779520,
+   "incremental_vs_pre_acq_ledger": 9169883136,
+   "stage_free": 6498693120,
+   "stage_free_GiB": 6.052379608154297,
+   "required_floor": 5368709120,
+   "margin": 1129984000,
+   "additional_capacity": 0,
+   "additional_capacity_GiB": 0
+  },
+  {
+   "stage": "install_peak_with_parity_reserve",
+   "incremental_after_download": 9164779520,
+   "incremental_vs_pre_acq_ledger": 9169883136,
+   "stage_free": 6498693120,
+   "stage_free_GiB": 6.052379608154297,
+   "required_floor": 7516192768,
+   "margin": -1017499648,
+   "additional_capacity": 1017499648,
+   "additional_capacity_GiB": 0.9476203918457031
+  },
+  {
+   "stage": "future_parity_if_temps_verified_gone",
+   "incremental_after_download": 8765652992,
+   "incremental_vs_pre_acq_ledger": 8770756608,
+   "stage_free": 6897819648,
+   "stage_free_GiB": 6.424095153808594,
+   "required_floor": 5368709120,
+   "margin": 1529110528,
+   "additional_capacity": 0,
+   "additional_capacity_GiB": 0
+  },
+  {
+   "stage": "future_parity_conservative_temps_coexist",
+   "incremental_after_download": 11312263168,
+   "incremental_vs_pre_acq_ledger": 11317366784,
+   "stage_free": 4351209472,
+   "stage_free_GiB": 4.052379608154297,
+   "required_floor": 5368709120,
+   "margin": -1017499648,
+   "additional_capacity": 1017499648,
+   "additional_capacity_GiB": 0.9476203918457031
+  },
+  {
+   "stage": "A_fixed_historical_contrast",
+   "incremental_after_download": 12771146938,
+   "incremental_vs_pre_acq_ledger": 12776250554,
+   "stage_free": 2892325702,
+   "stage_free_GiB": 2.6936882194131613,
+   "required_floor": 7516192768,
+   "margin": -4623867066,
+   "additional_capacity": 4623867066,
+   "additional_capacity_GiB": 4.306311780586839
+  }
+ ]
+}

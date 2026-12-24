@@ -1,0 +1,253 @@
+{
+ "preflight": {
+  "utc": "2026-12-24T03:06:34.386832+00:00",
+  "head": [
+   {
+    "name": "libpython3.10-dev",
+    "host": "mirrors.aliyun.com",
+    "ip": "175.12.1.57",
+    "physical_source_verified": true,
+    "tls": "TLSv1.3",
+    "status": 200,
+    "content_length": [
+     "4766074"
+    ],
+    "match": true
+   },
+   {
+    "name": "libexpat1-dev",
+    "host": "mirrors.aliyun.com",
+    "ip": "175.12.1.57",
+    "physical_source_verified": true,
+    "tls": "TLSv1.3",
+    "status": 200,
+    "content_length": [
+     "157264"
+    ],
+    "match": true
+   },
+   {
+    "name": "zlib1g-dev",
+    "host": "mirrors.aliyun.com",
+    "ip": "175.12.1.57",
+    "physical_source_verified": true,
+    "tls": "TLSv1.3",
+    "status": 200,
+    "content_length": [
+     "164060"
+    ],
+    "match": true
+   }
+  ],
+  "body_received": 0,
+  "iface": 4
+ },
+ "get": {
+  "receipts": [
+   {
+    "name": "libpython3.10-dev",
+    "version": "3.10.12-1~22.04.19",
+    "bytes_expected": 4766074,
+    "sha_expected": "c8a6adf63a1089cd29f206f7c083367a78c1a6cacb18eb87d057a3d210061aa5",
+    "filename": "libpython3.10-dev_3.10.12-1~22.04.19_amd64.deb",
+    "url": "https://mirrors.aliyun.com/ubuntu/pool/main/p/python3.10/libpython3.10-dev_3.10.12-1~22.04.19_amd64.deb",
+    "transport": "direct WLAN/IP_UNICAST_IF 4",
+    "utc_start": "2026-12-24T03:07:44.303810+00:00",
+    "cumulative_before": 0,
+    "http_status": 206,
+    "tls": "TLSv1.3",
+    "content_length": [
+     "4766074"
+    ],
+    "content_range": [
+     "bytes 0-4766073/4766074"
+    ],
+    "sha256": "c8a6adf63a1089cd29f206f7c083367a78c1a6cacb18eb87d057a3d210061aa5",
+    "file_size": 4766074,
+    "status": "COMPLETE",
+    "bytes_received": 4766074,
+    "cumulative_after": 4766074,
+    "remaining": 1525382,
+    "utc_end": "2026-12-24T03:08:08.160641+00:00"
+   },
+   {
+    "name": "libexpat1-dev",
+    "version": "2.4.7-1ubuntu0.13",
+    "bytes_expected": 157264,
+    "sha_expected": "723ef6c4314fa1f2623ed09549319d16325b4be60c8fd5dbca10f4bd29ebb7b9",
+    "filename": "libexpat1-dev_2.4.7-1ubuntu0.13_amd64.deb",
+    "url": "https://mirrors.aliyun.com/ubuntu/pool/main/e/expat/libexpat1-dev_2.4.7-1ubuntu0.13_amd64.deb",
+    "transport": "direct WLAN/IP_UNICAST_IF 4",
+    "utc_start": "2026-12-24T03:08:08.166004+00:00",
+    "cumulative_before": 4766074,
+    "http_status": 206,
+    "tls": "TLSv1.3",
+    "content_length": [
+     "157264"
+    ],
+    "content_range": [
+     "bytes 0-157263/157264"
+    ],
+    "sha256": "723ef6c4314fa1f2623ed09549319d16325b4be60c8fd5dbca10f4bd29ebb7b9",
+    "file_size": 157264,
+    "status": "COMPLETE",
+    "bytes_received": 157264,
+    "cumulative_after": 4923338,
+    "remaining": 1368118,
+    "utc_end": "2026-12-24T03:08:08.713010+00:00"
+   },
+   {
+    "name": "zlib1g-dev",
+    "version": "1:1.2.11.dfsg-2ubuntu9.2",
+    "bytes_expected": 164060,
+    "sha_expected": "679f94589586a433c31fa9f705a6fd2e3bfa2407542ba06227ce14f821647764",
+    "filename": "zlib1g-dev_1.2.11.dfsg-2ubuntu9.2_amd64.deb",
+    "url": "https://mirrors.aliyun.com/ubuntu/pool/main/z/zlib/zlib1g-dev_1.2.11.dfsg-2ubuntu9.2_amd64.deb",
+    "transport": "direct WLAN/IP_UNICAST_IF 4",
+    "utc_start": "2026-12-24T03:08:08.719025+00:00",
+    "cumulative_before": 4923338,
+    "http_status": 206,
+    "tls": "TLSv1.3",
+    "content_length": [
+     "164060"
+    ],
+    "content_range": [
+     "bytes 0-164059/164060"
+    ],
+    "sha256": "679f94589586a433c31fa9f705a6fd2e3bfa2407542ba06227ce14f821647764",
+    "file_size": 164060,
+    "status": "COMPLETE",
+    "bytes_received": 164060,
+    "cumulative_after": 5087398,
+    "remaining": 1204058,
+    "utc_end": "2026-12-24T03:08:09.239646+00:00"
+   }
+  ],
+  "total": 5087398,
+  "cap": 6291456,
+  "remaining": 1204058,
+  "retries": 0
+ },
+ "persistent_ledger": [
+  {
+   "event": "guard",
+   "cap_bytes": 6291456,
+   "utc": "2026-12-24T03:07:44.298294+00:00",
+   "expected": 5087398,
+   "authorization": "sdr-mamba#28",
+   "host": "mirrors.aliyun.com",
+   "if_index": 4,
+   "method": "direct_https_single_request_no_retry"
+  },
+  {
+   "event": "request_start",
+   "name": "libpython3.10-dev",
+   "utc": "2026-12-24T03:07:44.309810+00:00",
+   "remaining": 6291456,
+   "exact_expected": 4766074
+  },
+  {
+   "event": "package",
+   "name": "libpython3.10-dev",
+   "version": "3.10.12-1~22.04.19",
+   "bytes_expected": 4766074,
+   "sha_expected": "c8a6adf63a1089cd29f206f7c083367a78c1a6cacb18eb87d057a3d210061aa5",
+   "filename": "libpython3.10-dev_3.10.12-1~22.04.19_amd64.deb",
+   "url": "https://mirrors.aliyun.com/ubuntu/pool/main/p/python3.10/libpython3.10-dev_3.10.12-1~22.04.19_amd64.deb",
+   "transport": "direct WLAN/IP_UNICAST_IF 4",
+   "utc_start": "2026-12-24T03:07:44.303810+00:00",
+   "cumulative_before": 0,
+   "http_status": 206,
+   "tls": "TLSv1.3",
+   "content_length": [
+    "4766074"
+   ],
+   "content_range": [
+    "bytes 0-4766073/4766074"
+   ],
+   "sha256": "c8a6adf63a1089cd29f206f7c083367a78c1a6cacb18eb87d057a3d210061aa5",
+   "file_size": 4766074,
+   "status": "COMPLETE",
+   "bytes_received": 4766074,
+   "cumulative_after": 4766074,
+   "remaining": 1525382,
+   "utc_end": "2026-12-24T03:08:08.160641+00:00"
+  },
+  {
+   "event": "request_start",
+   "name": "libexpat1-dev",
+   "utc": "2026-12-24T03:08:08.172072+00:00",
+   "remaining": 1525382,
+   "exact_expected": 157264
+  },
+  {
+   "event": "package",
+   "name": "libexpat1-dev",
+   "version": "2.4.7-1ubuntu0.13",
+   "bytes_expected": 157264,
+   "sha_expected": "723ef6c4314fa1f2623ed09549319d16325b4be60c8fd5dbca10f4bd29ebb7b9",
+   "filename": "libexpat1-dev_2.4.7-1ubuntu0.13_amd64.deb",
+   "url": "https://mirrors.aliyun.com/ubuntu/pool/main/e/expat/libexpat1-dev_2.4.7-1ubuntu0.13_amd64.deb",
+   "transport": "direct WLAN/IP_UNICAST_IF 4",
+   "utc_start": "2026-12-24T03:08:08.166004+00:00",
+   "cumulative_before": 4766074,
+   "http_status": 206,
+   "tls": "TLSv1.3",
+   "content_length": [
+    "157264"
+   ],
+   "content_range": [
+    "bytes 0-157263/157264"
+   ],
+   "sha256": "723ef6c4314fa1f2623ed09549319d16325b4be60c8fd5dbca10f4bd29ebb7b9",
+   "file_size": 157264,
+   "status": "COMPLETE",
+   "bytes_received": 157264,
+   "cumulative_after": 4923338,
+   "remaining": 1368118,
+   "utc_end": "2026-12-24T03:08:08.713010+00:00"
+  },
+  {
+   "event": "request_start",
+   "name": "zlib1g-dev",
+   "utc": "2026-12-24T03:08:08.726623+00:00",
+   "remaining": 1368118,
+   "exact_expected": 164060
+  },
+  {
+   "event": "package",
+   "name": "zlib1g-dev",
+   "version": "1:1.2.11.dfsg-2ubuntu9.2",
+   "bytes_expected": 164060,
+   "sha_expected": "679f94589586a433c31fa9f705a6fd2e3bfa2407542ba06227ce14f821647764",
+   "filename": "zlib1g-dev_1.2.11.dfsg-2ubuntu9.2_amd64.deb",
+   "url": "https://mirrors.aliyun.com/ubuntu/pool/main/z/zlib/zlib1g-dev_1.2.11.dfsg-2ubuntu9.2_amd64.deb",
+   "transport": "direct WLAN/IP_UNICAST_IF 4",
+   "utc_start": "2026-12-24T03:08:08.719025+00:00",
+   "cumulative_before": 4923338,
+   "http_status": 206,
+   "tls": "TLSv1.3",
+   "content_length": [
+    "164060"
+   ],
+   "content_range": [
+    "bytes 0-164059/164060"
+   ],
+   "sha256": "679f94589586a433c31fa9f705a6fd2e3bfa2407542ba06227ce14f821647764",
+   "file_size": 164060,
+   "status": "COMPLETE",
+   "bytes_received": 164060,
+   "cumulative_after": 5087398,
+   "remaining": 1204058,
+   "utc_end": "2026-12-24T03:08:09.239646+00:00"
+  },
+  {
+   "event": "finished",
+   "received": 5087398,
+   "remaining": 1204058,
+   "complete": 3,
+   "utc": "2026-12-24T03:08:09.244646+00:00",
+   "retries": 0
+  }
+ ]
+}

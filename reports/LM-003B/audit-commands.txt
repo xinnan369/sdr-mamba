@@ -1,0 +1,310 @@
+LM-003B static audit command transcript (no environment, target execution, compiler, or GPU).
+Windows host direct transfer: PowerShell literal ASCII stdin to Windows Python 3.12.7 -I -B -S; WSL evidence: wsl.exe -d Ubuntu-22.04 --exec /usr/bin/python3 -I -B -S -. Private host account/source WLAN address and UNC path redacted. Original stdin digests are recorded; redacted text is not identical bytes. Commands are recorded evidence, not authorization to repeat downloads. The destination is exclusive and never re-used.
+Physical WLAN adapter Intel(R) Wi-Fi 6 AX101, Up, interface index 4. Get-NetAdapter -Physical; Get-NetIPConfiguration; Get-NetRoute -DestinationPrefix 0.0.0.0/0; Windows direct socket IP_UNICAST_IF 4 plus bound physical source address; TLS hostname verified. No proxy changes. HEAD then single range GET per named asset; no retries. Actual GET receipt in network-receipts.json.
+
+==== preflight; original stdin SHA-256 49988d80dcbbbba993f7dc87eb7d5df7383cbc7389ce1e76f9cb7d1d3e47c4d4 ====
+import os,hashlib,pathlib as P,json,email.parser,subprocess,datetime,sysconfig,socket
+pinned={"libpython3.10-dev":["3.10.12-1~22.04.19",4766074,"c8a6adf63a1089cd29f206f7c083367a78c1a6cacb18eb87d057a3d210061aa5"],"libexpat1-dev":["2.4.7-1ubuntu0.13",157264,"723ef6c4314fa1f2623ed09549319d16325b4be60c8fd5dbca10f4bd29ebb7b9"],"zlib1g-dev":["1:1.2.11.dfsg-2ubuntu9.2",164060,"679f94589586a433c31fa9f705a6fd2e3bfa2407542ba06227ce14f821647764"]}
+h=P.Path.home()
+def cmd(v):return subprocess.run(v,env={'PATH':'/usr/bin:/bin','LC_ALL':'C'},stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True).stdout.strip()
+def sha(p):
+ k=hashlib.sha256()
+ with p.open('rb') as f:
+  for b in iter(lambda:f.read(1048576),b''):k.update(b)
+ return k.hexdigest()
+def rid(p):
+ t=str(p)
+ for d,x in [(h,'$HOME'),(P.Path('/mnt/d/download'),'$DOWNLOAD_D')]:
+  if p.is_relative_to(d):return x+'/'+str(p.relative_to(d))
+ return t.replace(str(h),'$HOME')
+roots=[P.Path('/var/cache/apt/archives'),h/'lm003-wheelhouse',h/'Downloads',h/'lm003b-artifacts',P.Path('/mnt/d/download'),P.Path('/mnt/c/Users')/h.name/'Downloads']
+scan={};idx={};pre={};fs=os.statvfs('/')
+for pkg,(v,size,sh) in pinned.items():
+ got=[]
+ for root in roots:
+  if not root.is_dir():continue
+  for path in root.glob(pkg+'_*.deb'):
+   if not path.is_file():continue
+   d=cmd(['dpkg-deb','-f',str(path),'Package','Version','Architecture']);got.append(dict(locator=rid(path),fields=d,size=path.stat().st_size,sha=sha(path),match=path.stat().st_size==size and sha(path)==sh and 'Version: '+v in d and 'Architecture: amd64' in d))
+ scan[pkg]=got
+ x=cmd(['apt-cache','-o','Dir::Cache::pkgcache=','-o','Dir::Cache::srcpkgcache=','show',pkg+'='+v]);m=email.parser.Parser().parsestr(x.split('\n\n')[0] if x else '')
+ idx[pkg]={n:m.get(n) for n in ['Package','Version','Architecture','Filename','Size','SHA256','Installed-Size','Depends']}
+ pre[pkg]=cmd(['dpkg-query','-W','-f=\u0024{db:Status-Status};\u0024{Version}',pkg])
+print('R1JSON:'+json.dumps({'utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'local':scan,'index':idx,'installed':pre,'fs':fs.f_bavail*fs.f_frsize,'destination_exists':(h/'lm003b-artifacts').exists(),'ubuntu':os.environ.get('WSL_DISTRO_NAME'),'sys_include':sysconfig.get_paths()['include']},separators=(',',':')))
+
+==== metadata-only HEAD; original stdin SHA-256 fa45ead62266f096a047f0b3450c4ed9f6ff1a4081d9913b5ff31549660cc698 ====
+import socket,ssl,ipaddress,struct,json,datetime
+entries={"libpython3.10-dev":[4766074,"pool/main/p/python3.10/libpython3.10-dev_3.10.12-1~22.04.19_amd64.deb"],"libexpat1-dev":[157264,"pool/main/e/expat/libexpat1-dev_2.4.7-1ubuntu0.13_amd64.deb"],"zlib1g-dev":[164060,"pool/main/z/zlib/zlib1g-dev_1.2.11.dfsg-2ubuntu9.2_amd64.deb"]}
+hosts=['mirrors.aliyun.com','mirrors.tuna.tsinghua.edu.cn','security.ubuntu.com','archive.ubuntu.com']
+# Bind a concrete physical Wi-Fi source, require IPv4 and IP_UNICAST_IF. No proxy, redirects or environment configuration.
+IP="<PHYSICAL_WLAN_IPV4>"; IFACE=4
+ctx=ssl.create_default_context()
+def readhdr(s):
+ h=bytearray()
+ while len(h)<32768:
+  b=s.recv(1)
+  if not b:raise EOFError('before complete headers')
+  h+=b
+  if h.endswith(b'\r\n\r\n'):break
+ else:raise ValueError('header limit')
+ p=h.decode('iso8859-1').split('\r\n');q=p[0].split(' ',2)
+ if len(q)<2 or not q[0].startswith('HTTP/1.'):raise ValueError('response protocol')
+ d={}
+ for l in p[1:]:
+  if not l:continue
+  k,v=l.split(':',1);d.setdefault(k.strip().lower(),[]).append(v.strip())
+ return int(q[1]),d
+def dial(host):
+ cand=socket.getaddrinfo(host,443,socket.AF_INET,socket.SOCK_STREAM)
+ ip=next((x[4][0] for x in cand if ipaddress.ip_address(x[4][0]).is_global),None)
+ if not ip:raise ValueError('non-global DNS answers; stop')
+ sock=socket.socket(socket.AF_INET,socket.SOCK_STREAM);sock.settimeout(9)
+ try:
+  sock.setsockopt(socket.IPPROTO_IP,31,struct.pack('!I',IFACE))
+  sock.bind((IP,0));sock.connect((ip,443))
+  if sock.getsockname()[0]!=IP:raise RuntimeError('source mismatch')
+  return ctx.wrap_socket(sock,server_hostname=host),ip
+ except BaseException:
+  sock.close();raise
+out=[]
+# Metadata-only, at most one HEAD per host/package. No GET.
+for host in hosts:
+ got=[]
+ for name,(size,path) in entries.items():
+  try:
+   s,ip=dial(host)
+   with s:
+    s.sendall(('HEAD /ubuntu/'+path+' HTTP/1.1\r\nHost: '+host+'\r\nAccept-Encoding: identity\r\nConnection: close\r\nUser-Agent: LocalArtifactAudit/1.0\r\n\r\n').encode('ascii'))
+    status,hd=readhdr(s);lens=hd.get('content-length',[]);valid=status==200 and lens==[str(size)] and 'transfer-encoding' not in hd and hd.get('content-encoding',['identity'])==['identity']
+    got.append(dict(name=name,host=host,ip=ip,physical_source_verified=True,tls=s.version(),status=status,content_length=lens,match=valid))
+  except Exception as e:got.append(dict(name=name,host=host,error=type(e).__name__,detail=str(e)[:140]))
+  if not got[-1].get('match'):break
+ out.extend(got)
+ if len(got)==len(entries) and all(x.get('match') for x in got):break
+print('R1JSON:'+json.dumps({'utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'head':out,'body_received':0,'iface':IFACE},separators=(',',':')))
+
+==== three-body direct acquisition; original stdin SHA-256 719ba6e2d405aa7f9f5768b7882925931ac2d1490603f65f06cad6a091915b2d ====
+import socket,ssl,ipaddress,struct,json,datetime
+entries={"libpython3.10-dev":["3.10.12-1~22.04.19",4766074,"c8a6adf63a1089cd29f206f7c083367a78c1a6cacb18eb87d057a3d210061aa5","pool/main/p/python3.10/libpython3.10-dev_3.10.12-1~22.04.19_amd64.deb"],"libexpat1-dev":["2.4.7-1ubuntu0.13",157264,"723ef6c4314fa1f2623ed09549319d16325b4be60c8fd5dbca10f4bd29ebb7b9","pool/main/e/expat/libexpat1-dev_2.4.7-1ubuntu0.13_amd64.deb"],"zlib1g-dev":["1:1.2.11.dfsg-2ubuntu9.2",164060,"679f94589586a433c31fa9f705a6fd2e3bfa2407542ba06227ce14f821647764","pool/main/z/zlib/zlib1g-dev_1.2.11.dfsg-2ubuntu9.2_amd64.deb"]}
+HOST='mirrors.aliyun.com'
+REMOTE='175.12.1.57'
+# Bind a concrete physical Wi-Fi source, require IPv4 and IP_UNICAST_IF. No proxy, redirects or environment configuration.
+IP="<PHYSICAL_WLAN_IPV4>"; IFACE=4
+ctx=ssl.create_default_context()
+def readhdr(s):
+ h=bytearray()
+ while len(h)<32768:
+  b=s.recv(1)
+  if not b:raise EOFError('before complete headers')
+  h+=b
+  if h.endswith(b'\r\n\r\n'):break
+ else:raise ValueError('header limit')
+ p=h.decode('iso8859-1').split('\r\n');q=p[0].split(' ',2)
+ if len(q)<2 or not q[0].startswith('HTTP/1.'):raise ValueError('response protocol')
+ d={}
+ for l in p[1:]:
+  if not l:continue
+  k,v=l.split(':',1);d.setdefault(k.strip().lower(),[]).append(v.strip())
+ return int(q[1]),d
+def dial(host):
+ ip=REMOTE if ipaddress.ip_address(REMOTE).is_global else None
+ if not ip:raise ValueError('non-global DNS answers; stop')
+ sock=socket.socket(socket.AF_INET,socket.SOCK_STREAM);sock.settimeout(9)
+ try:
+  sock.setsockopt(socket.IPPROTO_IP,31,struct.pack('!I',IFACE))
+  sock.bind((IP,0));sock.connect((ip,443))
+  if sock.getsockname()[0]!=IP:raise RuntimeError('source mismatch')
+  return ctx.wrap_socket(sock,server_hostname=host),ip
+ except BaseException:
+  sock.close();raise
+import os,hashlib,pathlib
+dest=pathlib.Path("\\\\wsl.localhost\\Ubuntu-22.04\\home\\<WSL_USER>\\lm003b-artifacts")
+CAP=6291456
+if sum(x[1] for x in entries.values())>CAP:raise RuntimeError('cap')
+if dest.exists():raise RuntimeError('destination exists: refuse restart/retry')
+if not dest.parent.is_dir():raise RuntimeError('destination parent unavailable')
+dest.mkdir()
+ledger=dest/'transfer_receipts.jsonl'
+total=0;allrows=[]
+def emit(f,r):
+ f.write(json.dumps(r,separators=(',',':'))+'\n');f.flush();os.fsync(f.fileno())
+def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
+with ledger.open('x',encoding='ascii',newline='\n') as log:
+ emit(log,dict(event='guard',cap_bytes=CAP,utc=now(),expected=sum(x[1] for x in entries.values()),authorization='sdr-mamba#28',host=HOST,if_index=IFACE,method='direct_https_single_request_no_retry'))
+ for k,(ver,size,expected,path) in entries.items():
+  received=0;partial=None;name=path.rsplit('/',1)[1]
+  row=dict(name=k,version=ver,bytes_expected=size,sha_expected=expected,filename=name,url='https://'+HOST+'/ubuntu/'+path,transport='direct WLAN/IP_UNICAST_IF 4',utc_start=now(),cumulative_before=total)
+  try:
+   if size>CAP-total:raise RuntimeError('cap remaining before GET')
+   if (dest/name).exists() or (dest/(name+'.partial')).exists():raise RuntimeError('existing artifact')
+   emit(log,dict(event='request_start',name=k,utc=now(),remaining=CAP-total,exact_expected=size))
+   with dial(HOST)[0] as s:
+    req=('GET /ubuntu/'+path+' HTTP/1.1\r\nHost: '+HOST+'\r\nRange: bytes=0-'+str(size-1)+'\r\nAccept-Encoding: identity\r\nConnection: close\r\nUser-Agent: LocalArtifactAudit/1.0\r\n\r\n').encode('ascii')
+    s.sendall(req);code,headers=readhdr(s);row['http_status']=code;row['tls']=s.version();row['content_length']=headers.get('content-length',[]);row['content_range']=headers.get('content-range',[])
+    if code not in (200,206) or row['content_length']!=[str(size)] or 'transfer-encoding' in headers or headers.get('content-encoding',['identity'])!=['identity']:raise RuntimeError('response size/status/encoding not verified')
+    if code==206 and row['content_range']!=['bytes 0-'+str(size-1)+'/'+str(size)]:raise RuntimeError('range mismatch')
+    if code==200 and row['content_range']:raise RuntimeError('unexpected partial response')
+    partial=dest/(name+'.partial');dig=hashlib.sha256()
+    with partial.open('xb') as f:
+     while received<size:
+      limit=min(65536,size-received,CAP-total)
+      if limit<=0:raise RuntimeError('cap reached')
+      b=s.recv(limit)
+      if not b:raise EOFError('truncated response')
+      received+=len(b);total+=len(b)
+      if received>size or total>CAP:raise AssertionError('bounded read violated')
+      f.write(b);dig.update(b)
+     f.flush();os.fsync(f.fileno())
+    row['sha256']=dig.hexdigest();row['file_size']=partial.stat().st_size
+    if row['sha256']!=expected or row['file_size']!=size:raise RuntimeError('size or pinned SHA mismatch')
+   os.rename(partial,dest/name);row['status']='COMPLETE'
+  except BaseException as e:
+   row['status']='STOP';row['error']=type(e).__name__+': '+str(e)[:160]
+  row['bytes_received']=received;row['cumulative_after']=total;row['remaining']=CAP-total;row['utc_end']=now()
+  allrows.append(row);emit(log,dict(event='package',**row))
+  if row['status']!='COMPLETE':break
+ emit(log,dict(event='finished',received=total,remaining=CAP-total,complete=sum(x['status']=='COMPLETE' for x in allrows),utc=now(),retries=0))
+print('R1JSON:'+json.dumps(dict(receipts=allrows,total=total,cap=CAP,remaining=CAP-total,retries=0),separators=(',',':')))
+
+==== dpkg readback + archive headers; original stdin SHA-256 8b80e651c007b19ce9897fdb7092608e79bd2e4afe207d64c1b47eabee1ee42d ====
+from pathlib import Path as P
+import os,sys,sysconfig,json,hashlib,tarfile,subprocess,datetime,zipfile,re,stat,posixpath,collections
+pinned={"libpython3.10-dev":["3.10.12-1~22.04.19",4766074,"c8a6adf63a1089cd29f206f7c083367a78c1a6cacb18eb87d057a3d210061aa5"],"libexpat1-dev":["2.4.7-1ubuntu0.13",157264,"723ef6c4314fa1f2623ed09549319d16325b4be60c8fd5dbca10f4bd29ebb7b9"],"zlib1g-dev":["1:1.2.11.dfsg-2ubuntu9.2",164060,"679f94589586a433c31fa9f705a6fd2e3bfa2407542ba06227ce14f821647764"]};h=P.home();dest=h/'lm003b-artifacts'
+def utc():return datetime.datetime.now(datetime.timezone.utc).isoformat()
+def hashf(p):
+ d=hashlib.sha256()
+ with p.open('rb') as f:
+  for b in iter(lambda:f.read(1048576),b''):d.update(b)
+ return d.hexdigest()
+def cmd(v):return subprocess.run(v,env={'PATH':'/usr/bin:/bin','LC_ALL':'C'},stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True).stdout.strip()
+def round4(n):return ((n+4095)//4096)*4096
+receipts=[];headers={};unsafe=[];syms=[];allmembers={};fs=os.statvfs('/')
+for n,(v,sz,sh) in pinned.items():
+ candidates=list(dest.glob(n+'_*.deb'));partial=list(dest.glob(n+'_*.partial'))
+ if len(candidates)!=1:receipts.append(dict(pkg=n,status='STOP',matches=len(candidates),partial_count=len(partial)));continue
+ p=candidates[0];hd=hashf(p)
+ f=cmd(['dpkg-deb','-f',str(p),'Package','Version','Architecture','Depends','Installed-Size'])
+ # check independent reads before parsing any payload.
+ if hd!=sh or p.stat().st_size!=sz or 'Package: '+n not in f or 'Version: '+v not in f or 'Architecture: amd64' not in f:receipts.append(dict(pkg=n,status='MISMATCH',sha=hd,bytes=p.stat().st_size,fields=f));continue
+ # dpkg-deb decompresses tar into stdout; no payload files are created, no package scripts run.
+ pr=subprocess.Popen(['dpkg-deb','--fsys-tarfile',str(p)],stdout=subprocess.PIPE,stderr=subprocess.PIPE,env={'PATH':'/usr/bin:/bin','LC_ALL':'C'})
+ members=[];kinds=collections.Counter();alloc=0;apparent=0
+ with tarfile.open(fileobj=pr.stdout,mode='r|*') as tf:
+  for t in tf:
+   name=t.name.lstrip('./').rstrip('/');k='dir' if t.isdir() else 'file' if t.isfile() else 'symlink' if t.issym() else 'hardlink' if t.islnk() else 'other';kinds[k]+=1
+   if t.name.startswith('/') or '..' in t.name.split('/') or k=='other':unsafe.append([n,t.name,k])
+   if k=='file':alloc+=round4(t.size);apparent+=t.size
+   elif k=='dir':alloc+=4096
+   else:
+    if k=='symlink':syms.append([n,name,t.linkname,posixpath.normpath(posixpath.join(posixpath.dirname('/'+name),t.linkname))])
+    alloc+=4096 # conservative even when link inode stores inline
+   members.append([name,k,t.size,t.linkname if k in ('symlink','hardlink') else None])
+   if k=='file' and (name.endswith(('/Python.h','/pyconfig.h','/expat.h','/expat_external.h','/zlib.h','/zconf.h')) or name.endswith('/python3.10-config')):
+    fobj=tf.extractfile(t);b=fobj.read() # in memory only
+    txt=b.decode('utf8','replace')
+    inc=[[i,line.strip()] for i,line in enumerate(txt.splitlines(),1) if re.match(r'\s*#\s*include',line)]
+    select=txt[:9000] if name.endswith(('/Python.h','/pyconfig.h')) and not '/x86_64-linux-gnu/' in name else None
+    headers[name]={'pkg':n,'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest(),'include_directives':inc,'excerpt':select}
+ pr.stdout.close();err=pr.stderr.read();rc=pr.wait()
+ if rc!=0:raise RuntimeError('archive read failure')
+ st=p.stat();receipts.append({'pkg':n,'status':'VERIFIED','name':p.name,'fields':f,'size':st.st_size,'allocated':st.st_blocks*512,'sha256':hd,'member_count':len(members),'kinds':dict(kinds),'payload_regular_apparent':apparent,'upper_budget_4KiB_per_dir_file_link':alloc,'decompress_return':rc})
+ allmembers[n]=members
+source={};tw=next((h/'lm003-wheelhouse').glob('triton-2.3.1-*.whl'))
+with zipfile.ZipFile(tw) as z:
+ for f in ('triton/common/build.py','triton/compiler/make_launcher.py','triton/runtime/backends/cuda.c'):
+  b=z.read(f);lines=b.decode().splitlines()
+  keep=[(i,x) for i,x in enumerate(lines,1) if (f.endswith('build.py') and 65<=i<=113) or ('include <Python.h>' in x) or ('_build(' in x) or ('get_paths(' in x)]
+  source[f]={'sha256':hashlib.sha256(b).hexdigest(),'lines':keep}
+# For local trace only, script reads known ledger (our own previous command).
+with (dest/'transfer_receipts.jsonl').open() as f:l=[json.loads(x) for x in f]
+p0=dest.stat();fpost=os.statvfs('/')
+print('R1JSON:'+json.dumps({'utc':utc(),'receipts':receipts,'entry_paths':allmembers,'header_evidence':headers,'symlinks':syms,'unsafe_archive_members':unsafe,'triton_readback':source,'download_ledger':l,'ext4_end_available':fpost.f_bavail*fpost.f_frsize,'ext4_block':fpost.f_frsize,'artifact_dir_alloc':p0.st_blocks*512,'ledger_alloc':(dest/'transfer_receipts.jsonl').stat().st_blocks*512,'sysconfig_paths':sysconfig.get_paths(),'parent_same_device_as_root':dest.stat().st_dev==P('/').stat().st_dev},separators=(',',':')))
+
+==== header macros and sysconfig; original stdin SHA-256 5d0848e6728d8d1d9bc6ea4ab36cba2664f79d1f102c35a42b9001970a36ec8f ====
+from pathlib import Path as P
+import sysconfig,sys,tarfile,subprocess,hashlib,os,json,re,datetime,collections
+h=P.home()
+def hsum(b):return hashlib.sha256(b).hexdigest()
+def cmd(v):return subprocess.run(v,env={'PATH':'/usr/bin:/bin','LC_ALL':'C'},stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True).stdout.strip()
+def iterfiles(archive):
+ q=subprocess.Popen(['dpkg-deb','--fsys-tarfile',str(archive)],stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+ files={}
+ with tarfile.open(fileobj=q.stdout,mode='r|*') as t:
+  for f in t:
+   n=f.name.removeprefix('./')
+   if f.isfile() and n.startswith('usr/include/'):
+    d=t.extractfile(f).read();files[n]=d
+ q.stdout.close();q.stderr.read()
+ if q.wait():raise RuntimeError('decompress failed')
+ return files
+fs={}
+for p in (h/'lm003b-artifacts').glob('*.deb'):fs.update(iterfiles(p))
+m=fs['usr/include/python3.10/patchlevel.h']
+c=fs['usr/include/x86_64-linux-gnu/python3.10/pyconfig.h']
+simple=[]
+for n,v in fs.items():
+ lines=v.decode(errors='replace').splitlines()
+ for i,line in enumerate(lines,1):
+  ma=re.match(r'^\s*#\s*include\s*"([^"]+)"',line)
+  if not ma:continue
+  token=ma[1];target=str(P(n).parent/token)
+  poss=[x for x in (target,'usr/include/python3.10/'+token,'usr/include/'+token) if x in fs]
+  if not poss:simple.append([n,i,token])
+roots=('/usr/lib/wsl/lib/libcuda.so','/usr/lib/wsl/lib/libcuda.so.1','/usr/bin/x86_64-linux-gnu-gcc-11','/usr/bin/ld','/lib/x86_64-linux-gnu/libexpat.so.1.8.7','/lib/x86_64-linux-gnu/libz.so.1.2.11','/usr/lib/x86_64-linux-gnu/libpython3.10.so.1')
+anch=[]
+for x in roots:
+ p=P(x)
+ anch.append(dict(path=x,present=p.exists(),real=str(p.resolve()),sha256=hsum(p.read_bytes()) if p.is_file() else None))
+vers={}
+for n in ['libpython3.10','libpython3.10-stdlib','libexpat1','zlib1g','libc6-dev','libpython3.10-dev','libexpat1-dev','zlib1g-dev']:
+ vers[n]=cmd(['dpkg-query','-W','-f=\u0024{db:Status-Status};\u0024{Version}',n])
+print('R1JSON:'+json.dumps({'utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'archive_header_count':len(fs),'patchlevel_sha256':hsum(m),'patchlevel_macros':[[i,l] for i,l in enumerate(m.decode().splitlines(),1) if re.match(r'\s*#define\s+PY_(MAJOR_VERSION|MINOR_VERSION|MICRO_VERSION|VERSION\s|RELEASE_LEVEL\s)',l)],'multiarch_selected_macros':[[i,l] for i,l in enumerate(c.decode().splitlines(),1) if re.match(r'\s*#\s*define\s+(SIZEOF_VOID_P|SIZEOF_LONG|WITH_PYMALLOC|HAVE_GCC_ASM_FOR_X64|HAVE_PTHREAD_H|MULTIARCH)\b',l)],'quoted_include_unresolved_text_only':simple,'installed':vers,'anchors':anch,'system_sysconfig':{'scheme':sysconfig.get_default_scheme(),'triton_normalized_scheme':'posix_prefix' if sysconfig.get_default_scheme()=='posix_local' else sysconfig.get_default_scheme(),'include':sysconfig.get_paths(scheme='posix_prefix' if sysconfig.get_default_scheme()=='posix_local' else sysconfig.get_default_scheme())['include'],'EXT_SUFFIX':sysconfig.get_config_var('EXT_SUFFIX'),'SOABI':sysconfig.get_config_var('SOABI')},'ext4_available':os.statvfs('/').f_bavail*os.statvfs('/').f_frsize},separators=(',',':')))
+
+==== DTrace guard; original stdin SHA-256 555bcf7a38ffb2e31a57d471f604230a74bacdbb0b363fb5259d4dd5c72cacdc ====
+from pathlib import Path as P
+import tarfile,subprocess,zipfile,json,datetime,os
+h=P.home()
+p=next((h/'lm003b-artifacts').glob('libpython3.10-dev_*.deb'));q=subprocess.Popen(['dpkg-deb','--fsys-tarfile',str(p)],stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+r={}
+with tarfile.open(fileobj=q.stdout,mode='r|*') as t:
+ for f in t:
+  if f.isfile() and (f.name.endswith('/pydtrace.h') or f.name.endswith('x86_64-linux-gnu/python3.10/pyconfig.h')):
+   x=t.extractfile(f).read().decode(errors='replace').splitlines();r[f.name]=[[i,l] for i,l in enumerate(x,1) if 'DTRACE' in l or 'dtrace_probes.h' in l or (f.name.endswith('/pydtrace.h') and i<17)]
+q.stdout.close();q.stderr.read();assert q.wait()==0
+z=next((h/'lm003-wheelhouse').glob('triton-2.3.1-*.whl'))
+with zipfile.ZipFile(z) as t:
+ lines=t.read('triton/common/build.py').decode().splitlines();r['libcuda_dirs_source']=[[i,l] for i,l in enumerate(lines,1) if 15<=i<=45]
+s=subprocess.run(['/sbin/ldconfig','-p'],stdout=subprocess.PIPE,text=True).stdout;r['libcuda_cache_entries']=[x.strip() for x in s.splitlines() if 'libcuda.so' in x];r['utc']=datetime.datetime.now(datetime.timezone.utc).isoformat()
+print('R1JSON:'+json.dumps(r,separators=(',',':')))
+
+==== conservative include reachability; original stdin SHA-256 8fec44197bf8fc13febb71691e83ab47aef1062824f7b554b2b1d42820ba199e ====
+from pathlib import Path as P
+import tarfile,subprocess,re,json,zipfile,collections
+h=P.home();a=next((h/'lm003b-artifacts').glob('libpython3.10-dev_*.deb'))
+q=subprocess.Popen(['dpkg-deb','--fsys-tarfile',str(a)],stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+all={}
+with tarfile.open(fileobj=q.stdout,mode='r|*') as t:
+ for f in t:
+  if f.isfile() and f.name.removeprefix('./').startswith('usr/include/'):
+   n=f.name.removeprefix('./');all[n]=t.extractfile(f).read().decode(errors='replace')
+q.stdout.close();q.stderr.read();assert q.wait()==0
+g=collections.defaultdict(list);links=[]
+for n,s in all.items():
+ for i,x in enumerate(s.splitlines(),1):
+  ma=re.match(r'^\s*#\s*include\s*[<"]([^">]+)[">]',x)
+  if not ma:continue
+  token=ma[1];poss=[p for p in [str(P(n).parent/token),'usr/include/python3.10/'+token,'usr/include/'+token] if p in all]
+  if 'pydtrace' in token:links.append([n,i,token])
+  if poss:g[n].append(poss[0])
+seen=set();todo=['usr/include/python3.10/Python.h']
+while todo:
+ n=todo.pop()
+ if n in seen:continue
+ seen.add(n);todo+=g[n]
+t0=next((h/'lm003-wheelhouse').glob('triton-2.3.1-*.whl'));refs=[]
+with zipfile.ZipFile(t0) as z:
+ for x in z.infolist():
+  if x.filename.endswith(('.c','.py','.h','.cpp')) and x.file_size<=10000000:
+   s=z.read(x)
+   if b'pydtrace.h' in s or b'pydtrace_probes.h' in s:refs.append(x.filename)
+print('R1JSON:'+json.dumps({'python_h_conservative_include_reachability':len(seen),'pydtrace_header_reachable_from_Python_h':'usr/include/python3.10/pydtrace.h' in seen,'python_header_links_to_pydtrace':links,'target_triton_c_py_h_cpp_references':refs,'pydtrace_probes_archive_member':any(n.endswith('/pydtrace_probes.h') for n in all)},separators=(',',':')))
