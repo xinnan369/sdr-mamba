@@ -1,0 +1,671 @@
+LM-003A-R1 | sanitized read-only command transcript | no commands were installed in a checkout
+
+The runner on the authorized Windows host fed each ASCII stdin program to:
+  wsl.exe -d Ubuntu-22.04 --exec /usr/bin/python3 -I -B -S -
+PowerShell stdin was passed literally; all programs read cache, file metadata or library bytes only.
+/B/... is a hypothetical private prefix, never created. ELF resolution is static; ldconfig only with -p.
+No pip/conda install, target import, compiler run, dlopen, GPU query or model entrypoint was executed.
+This file is evidence as text, not an instruction to run the commands in this review.
+
+COMMON (copy above the indicated body, concatenating the text with the separator as documented below):
+from pathlib import Path as P
+import sys,os,re,stat,json,io,struct,hashlib,zipfile,base64,gzip,datetime,collections,urllib.parse,html.parser,email.parser,csv,itertools
+h=P.home(); c=h/'.cache/pip'
+def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
+def canon(n):return re.sub(r'[-_.]+','-',n.lower())
+def hs(b):return hashlib.sha256(b).hexdigest()
+def getmeta(b):return email.parser.BytesParser().parsebytes(b)
+def sd(d):return hashlib.sha256(d).hexdigest()
+class Window:
+ def __init__(self,f,off,n): self.f=f;self.off=off;self.n=n;self.t=0; self.seek(0)
+ def tell(self):return self.t
+ def seekable(self):return True
+ def seek(self,x,w=0):
+  z=x if w==0 else self.t+x if w==1 else self.n+x
+  if z<0:raise OSError('negative seek')
+  self.t=z;self.f.seek(self.off+z);return z
+ def read(self,n=-1):
+  k=max(0,self.n-self.t);r=self.f.read(k if n<0 else min(n,k));self.t+=len(r);return r
+def mp(f):
+ def n(k):return int.from_bytes(f.read(k),'big')
+ def get(b):
+  if b<128:return b
+  if 128<=b<144:return {item():item() for _ in range(b-128)}
+  if 144<=b<160:return [item() for _ in range(b-144)]
+  if 160<=b<192:return f.read(b-160).decode('utf8','replace')
+  if b==192:return None
+  if b in (194,195):return b==195
+  if b in (196,197,198):
+   k=n({196:1,197:2,198:4}[b]);v=(f.tell(),k);f.seek(k,1);return v
+  if 204<=b<=207:return n(2**(b-204))
+  if 208<=b<=211:return int.from_bytes(f.read(2**(b-208)),'big',signed=True)
+  if 217<=b<=219:return f.read(n(2**(b-217))).decode('utf8','replace')
+  if b in (220,221):return [item() for _ in range(n(2 if b==220 else 4))]
+  if b in (222,223):return {item():item() for _ in range(n(2 if b==222 else 4))}
+  if 224<=b:return b-256
+  raise ValueError('unsupported msgpack '+str(b))
+ def item():
+  b=f.read(1)
+  if len(b)!=1:raise EOFError()
+  return get(b[0])
+ if f.read(5)!=b'cc=4,':raise ValueError('not cc=4')
+ return item()
+def allowedtag(tag):
+ # CPython 3.10, Linux x86_64, glibc 2.35; no musl, no debug ABI.
+ try: py,abi,plat=tag.split('-')
+ except ValueError:return []
+ def linux(t):
+  if t in ('linux_x86_64','manylinux1_x86_64','manylinux2010_x86_64','manylinux2014_x86_64'):return True
+  g=re.fullmatch(r'manylinux_(\d+)_(\d+)_x86_64',t)
+  return bool(g and (2,5)<=tuple(map(int,g.groups()))<=(2,35))
+ res=[]
+ for a,b,d in itertools.product(py.split('.'),abi.split('.'),plat.split('.')):
+  if not(d=='any' or linux(d)):continue
+  g=re.fullmatch('cp3([0-9]+)',a)
+  # Interpreter-specific abi3 is only valid for CPython 3.2+; arch-independent none tags follow PEP 425.
+  yes=(g and ((a=='cp310' and b=='cp310' and d!='any') or (b=='abi3' and 2<=int(g.group(1))<=10 and d!='any') or (a=='cp310' and b=='none'))) or (a in ['py3']+['py3'+str(x) for x in range(11)] and b=='none')
+  if yes:res.append('-'.join([a,b,d]))
+ return sorted(set(res))
+prior={"causal-conv1d":"1.4.0","certifi":"2025.1.31","charset-normalizer":"3.4.1","einops":"0.8.1","filelock":"3.18.0","fsspec":"2025.3.0","huggingface-hub":"0.29.3","idna":"3.10","jinja2":"3.1.6","mamba-ssm":"2.2.4","markupsafe":"3.0.2","mpmath":"1.3.0","networkx":"3.4.2","ninja":"1.11.1.3","numpy":"2.2.4","nvidia-cublas-cu11":"11.11.3.6","nvidia-cuda-cupti-cu11":"11.8.87","nvidia-cuda-nvrtc-cu11":"11.8.89","nvidia-cuda-runtime-cu11":"11.8.89","nvidia-cudnn-cu11":"8.7.0.84","nvidia-cufft-cu11":"10.9.0.58","nvidia-curand-cu11":"10.3.0.86","nvidia-cusolver-cu11":"11.4.1.48","nvidia-cusparse-cu11":"11.7.5.86","nvidia-nccl-cu11":"2.20.5","nvidia-nvtx-cu11":"11.8.86","packaging":"24.2","pip":"25.0.1","pyyaml":"6.0.2","regex":"2024.11.6","requests":"2.32.3","safetensors":"0.5.3","setuptools":"75.8.2","sympy":"1.13.3","tokenizers":"0.19.1","torch":"2.3.1+cu118","tqdm":"4.67.1","transformers":"4.43.3","triton":"2.3.1","typing-extensions":"4.12.2","urllib3":"2.3.0"}
+def cpath(p):
+ if p.parent==h:return 'HOMEWHEEL:'+p.name
+ if p.parent==h/'lm003-wheelhouse':return 'PROJECT:'+p.name
+ if 'http-v2' in p.parts:return 'HTTP2:'+p.stem
+ if 'http' in p.parts:return 'HTTP1:'+p.name
+ if 'ensurepip' in p.parts:return 'BUNDLED:'+p.name
+ return 'WHEELCACHE:'+p.name
+def locfile(loc):
+ typ,x=loc.split(':',1)
+ if typ in ('HTTP2','HTTP1'):
+  y=c/('http-v2' if typ=='HTTP2' else 'http')
+  for t in x[:5]:y=y/t
+  return y/(x+('.body' if typ=='HTTP2' else ''))
+ if typ=='HOMEWHEEL':return h/x
+ if typ=='PROJECT':return h/'lm003-wheelhouse'/x
+ if typ=='WHEELCACHE':return next((c/'wheels').rglob(x))
+ raise KeyError(loc)
+def srcinfo(p):
+ if 'http' in p.parts:
+  with p.open('rb') as f:m=mp(f)
+  off,size=m['response']['body'];return off,size,m['response'].get('headers',{})
+ if p.suffix=='.body':
+  with p.with_suffix('').open('rb') as f:m=mp(f)
+  return 0,p.stat().st_size,m['response'].get('headers',{})
+ return 0,p.stat().st_size,{}
+def info(p):
+ off,n,headers=srcinfo(p)
+ return off,n,{k.lower():str(v) for k,v in headers.items() if k.lower() in ('content-type','content-length','content-encoding','x-pypi-file-project','x-pypi-file-version','x-pypi-file-python-version','x-checksum-sha256','x-linked-etag') and not isinstance(v,tuple)}
+def wfile(w):return [x for x in w.namelist() if re.fullmatch(r'[^/]+\.dist-info/METADATA',x)]
+
+===== inventory | COMMON + remainder | stdin_sha256=d32141220f8a5b15accc5af1bf9c90bbfb5c38a2dfd088dc44c0e3e307489d78 =====
+
+zNames=["charset-normalizer","markupsafe","ninja","numpy","nvidia-cublas-cu11","nvidia-cuda-cupti-cu11","nvidia-cuda-nvrtc-cu11","nvidia-cuda-runtime-cu11","nvidia-cudnn-cu11","nvidia-cufft-cu11","nvidia-curand-cu11","nvidia-cusolver-cu11","nvidia-cusparse-cu11","nvidia-nccl-cu11","nvidia-nvtx-cu11","pyyaml","regex"]
+start=now();counts=collections.Counter();seen={};cand=collections.defaultdict(list);rust=[];indices=collections.defaultdict(list);errors=[];other=[];sources=[(c/'http-v2','*.body'),(c/'http','*'),(c/'wheels','*.whl'),(h,'*.whl'),(h/'lm003-wheelhouse','*.whl'),(h/'anaconda3/envs/mamba-ssm/lib/python3.10/ensurepip/_bundled','*.whl')]
+def link(rec,loc):
+ fn=urllib.parse.unquote(rec.get('filename',''));u=rec.get('url','');tu=urllib.parse.urlsplit(u);d=rec.get('hashes',{}).get('sha256')
+ if not fn:fn=urllib.parse.unquote(tu.path.rsplit('/',1)[-1])
+ if not d:d=urllib.parse.parse_qs(tu.fragment).get('sha256',[''])[0]
+ if not d or len(d)!=64 or not fn.endswith('.whl'):return
+ f=fn[:-4].split('-')
+ if len(f)<5:return
+ n=canon(f[0]);v=f[1]
+ if n not in prior or v!=prior[n]:return
+ url=urllib.parse.urlunsplit((tu.scheme,tu.netloc,tu.path,tu.query,''))
+ host=tu.hostname or 'relative'
+ if not re.fullmatch(r'([a-z0-9-]+\.)*(pypi\.org|pythonhosted\.org|tsinghua\.edu\.cn|aliyun\.com|pytorch\.org|doubanio\.com|bfsu\.edu\.cn)',host):host='relative-or-other'
+ indices[d].append((fn,host,loc,hashlib.sha224(url.encode()).hexdigest()))
+class Anchors(html.parser.HTMLParser):
+ def handle_starttag(self,t,a):
+  if t=='a':
+   u=dict(a).get('href','');link({'url':u},self.loc)
+for cr,pat in sources:
+ paths=cr.glob(pat) if cr in (h,h/'lm003-wheelhouse') else cr.rglob(pat)
+ for p in paths:
+  if not p.is_file():continue
+  loc=cpath(p);kind=loc.split(':')[0];counts[kind]+=1
+  try:
+   off,n,hd=info(p)
+   with p.open('rb') as f:
+    v=Window(f,off,n);head=v.read(16);v.seek(0)
+    if head.startswith(b'PK\x03\x04'):
+     with zipfile.ZipFile(v) as w:
+      mfiles=wfile(w)
+      if len(mfiles)!=1:continue
+      meta=getmeta(w.read(mfiles[0]));name=canon(meta.get('Name',''));ver=meta.get('Version','')
+      if name not in prior:continue
+      whe=mfiles[0].rsplit('/',1)[0]+'/WHEEL'
+      if whe not in w.namelist():continue
+      tags=getmeta(w.read(whe)).get_all('Tag',[]);ok=sorted(set(sum([allowedtag(t) for t in tags],[])))
+      if name in ('safetensors','tokenizers'):rust.append({'n':name,'v':ver,'src':loc,'tags':tags,'accepted_target_version_and_tag':ver==prior[name] and bool(ok),'compatible_expanded':ok,'reason':'version' if ver!=prior[name] else 'tag' if not ok else 'compatible'})
+      if ver==prior[name] and ok:
+       cand[name].append([loc,tags,ok]);seen[loc]=(p,off,n,hd)
+    else:
+     v0=gzip.GzipFile(fileobj=v) if head.startswith(b'\x1f\x8b') else v
+     try:z=v0.read(512)
+     except (OSError,EOFError):continue
+     if not z.lstrip().startswith((b'{',b'<')):continue
+     dat=z+v0.read(32*1024*1024)
+     if len(dat)>32*1024*1024:counts['index_over_limit']+=1;continue
+     if dat.lstrip().startswith(b'{'):
+      try:j=json.loads(dat)
+      except (ValueError,UnicodeError):continue
+      for rec in j.get('files',[]):link(rec,loc)
+     else:
+      t=Anchors();t.loc=loc;t.feed(dat.decode('utf-8','replace'))
+  except Exception as ex:errors.append([loc,type(ex).__name__,str(ex)[:64]])
+hist={"certifi":"cc16826ce8bf6947","charset-normalizer":"eab778509f538bf9","einops":"9d86ed28bad4a747","filelock":"c7f91b5d9d1a8f0e","fsspec":"2f138a33bb52afe3","huggingface-hub":"28f234a64350516f","idna":"da4cccbaf0f0ed43","jinja2":"067de891d4624fc0","markupsafe":"8aac60661b0b7151","mpmath":"13b875c64f5b03fc","networkx":"55e10c1c399411d7","ninja":"4a66d354b083147b","numpy":"8461c11508d33aa6","nvidia-cublas-cu11":"9c31c3b291eb9b6a","nvidia-cuda-cupti-cu11":"be7563e3ce8ccbc7","nvidia-cuda-nvrtc-cu11":"cdf40987edfc858b","nvidia-cuda-runtime-cu11":"60ec851dcb01f263","nvidia-cudnn-cu11":"8ba0140eb6a17eee","nvidia-cufft-cu11":"8a16bb4602152940","nvidia-curand-cu11":"363b09b55bbb2bcc","nvidia-cusolver-cu11":"4007aaf7c55043c7","nvidia-cusparse-cu11":"2a244a86219b6887","nvidia-nccl-cu11":"36c279f69e7afdc9","nvidia-nvtx-cu11":"16fe519f746973de","packaging":"0dd417afabe65439","pip":"ec8ed0790f1bc7a7","pyyaml":"2777c38a2e7f59fd","regex":"0bd65fa85fa47979","requests":"0589682f53f4c502","sympy":"551cf3839707593a","tqdm":"08d0feb0a1c34d97","transformers":"132fcec5bc77f2e0","typing-extensions":"9ceeebf7311daa11","urllib3":"479ff870c07fb2b9"}
+fs=('mamba-ssm','causal-conv1d','torch','triton')
+records={}
+for name in sorted(prior):
+ if name=='setuptools' or name not in cand:continue
+ options=sorted(cand[name],key=lambda q:(0 if hist.get(name,'@') and q[0].startswith('HTTP2:'+hist.get(name,'@')) else 1,0 if q[0].startswith('PROJECT:') or q[0].startswith('HOMEWHEEL:') and name in fs else 1,q[0]))
+ loc,tags,ok=options[0];p,off,n,hd=seen[loc]
+ with p.open('rb') as f:
+  v=Window(f,off,n)
+  shp=None
+  if name not in fs:
+   k=hashlib.sha256()
+   for piece in iter(lambda:v.read(4*1024*1024),b''):k.update(piece)
+   shp=k.hexdigest()
+  v.seek(0);z=zipfile.ZipFile(v);zi=z.infolist();e=zipfile._EndRecData(v)
+  start0=min(x.header_offset for x in zi);end=e[9]+22+len(e[8]);cd=z.start_dir
+  md=wfile(z)[0];mdraw=z.read(md);m=getmeta(mdraw);tagraw=z.read(md.rsplit('/',1)[0]+'/WHEEL')
+  bodyhdr=hd.get('content-length')
+  # RECORD: ensure every non-directory payload has signed size/hash except RECORD itself / detached signatures.
+  validate=name in zNames or name in ('safetensors','tokenizers')
+  rr=[];bad=[];checked=0
+  if validate:
+   recname=md.rsplit('/',1)[0]+'/RECORD';rl=z.read(recname).decode('utf-8');rr=list(csv.reader(io.StringIO(rl)));rd={row[0]:row[1:] for row in rr}
+   files=[q.filename for q in zi if not q.is_dir()]
+   if len(rd)!=len(rr) or len(set(files))!=len(files):bad.append('duplicate path')
+   for fi in zi:
+    if fi.is_dir():continue
+    nm=fi.filename
+    if nm in (recname,recname+'.jws',recname+'.p7s'):continue
+    entry=rd.get(nm)
+    if not entry or len(entry)<2 or not entry[0].startswith('sha256=') or entry[1]!=str(fi.file_size):bad.append('record row')
+    else:
+     sh=hashlib.sha256()
+     with z.open(fi) as vfi:
+      for piece in iter(lambda:vfi.read(2*1024*1024),b''):sh.update(piece)
+     if base64.urlsafe_b64encode(sh.digest()).decode().rstrip('=')!=entry[0][7:]:bad.append('record digest')
+     else:checked+=1
+   if set(rd)-set(files):bad.append('extra RECORD rows')
+  links=sorted(set(indices.get(shp,[])))
+  sources=[[fn,ho,lc[:22],lh==(p.stem if p.suffix=='.body' else p.name)] for fn,ho,lc,lh in links]
+  # The actual HTTP wire wrapper is never hashed as a wheel. Relative cache IDs below are recoverable file keys.
+  records[name]={'v':m['Version'],'src':loc,'off':off,'end':off+n,'n':n,'sha':shp,'min_header':start0,'cd':cd,'eocd':e[9],'end_incl_comment':end,'entries':len(zi),'cd_reported':e[6],'cd_end':cd+e[5],'crc_record_verified':checked if validate else None,'record_errors':bad,'alloc':sum(((q.file_size+4095)//4096)*4096 for q in zi if not q.is_dir()),'outer_metadata_sha':hs(mdraw),'wheel_metadata_sha':hs(tagraw),'tags':tags,'expanded_compatible':ok,'requires_python':m.get('Requires-Python'),'req':m.get_all('Requires-Dist',[]),'headers':hd,'links':sources,'duplicate_candidates':len(options),'pth':[q.filename for q in zi if q.filename.endswith('.pth') and '/' not in q.filename[:q.filename.rfind('.pth')]],'symlink_paths':[q.filename for q in zi if stat.S_ISLNK(q.external_attr>>16)]}
+  z.close()
+print('R1JSON:'+json.dumps({'start':start,'end':now(),'counts':dict(counts),'missing':sorted(set(prior)-set(records)-{'setuptools'}),'rust':rust,'candidate_errors':errors,'local_index_hashes':len(indices),'records':records},separators=(',',':')))
+
+===== ubuntu-and-conda | standalone STDIN | stdin_sha256=ded78ae169481b0a19ca8445a2d395fe903ef54c2bb4a0242aae526a3df9af87 =====
+from pathlib import Path as P
+import os,sys,hashlib,re,json,subprocess,datetime,collections,stat,email.parser
+h=P.home();base=h/'anaconda3';mom=base/'envs/mamba-ssm';stdlib=P('/usr/lib/python3.10');debs=P('/var/cache/apt/archives')
+def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
+def dig(p,alg='sha256'):
+ with p.open('rb') as f:
+  o=hashlib.new(alg)
+  for b in iter(lambda:f.read(1024*1024),b''):o.update(b)
+ return o.hexdigest()
+def cmd(argv):return subprocess.run(argv,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,check=False,env=dict(PATH='/usr/bin:/bin',LC_ALL='C')).stdout.strip()
+def redact(x):return str(x).replace(str(mom),'$MOTHER').replace(str(base),'$CONDA').replace(str(h),'$HOME')
+def pkgver(n):return cmd(['dpkg-query','-W','-f=\u0024{Package}\t\u0024{Version}\t\u0024{Architecture}\t\u0024{db:Status-Status}',n]).split('\t')
+def pathsnap():
+ s=os.statvfs('/');return dict(bytes=s.f_bavail*s.f_frsize,block=s.f_frsize,total=s.f_blocks*s.f_frsize,fs=cmd(['findmnt','-n','-o','FSTYPE','-T','/']),tmp_same_dev=os.stat('/tmp').st_dev==os.stat('/').st_dev)
+def units(path):return sum(x.stat().st_blocks*512 for x in path.rglob('*') if x.is_file() and not x.is_symlink())
+sysout={'start':now(),'fs_start':pathsnap()}; dp=[]
+for n in ['python3.10','python3.10-minimal','libpython3.10','libpython3.10-minimal','libpython3.10-stdlib']:
+ v=pkgver(n);ap=[]
+ for p in sorted(debs.glob(n+'_*.deb')):
+  fields=cmd(['dpkg-deb','-f',str(p),'Package','Version','Architecture']).splitlines(); ap.append([p.name,fields,p.stat().st_size,dig(p)])
+ md=next(iter(sorted(P('/var/lib/dpkg/info').glob(n+'.md5sums'))+sorted(P('/var/lib/dpkg/info').glob(n+':*.md5sums'))),None);mdok=0;skips=[];manifest=hashlib.sha256()
+ if md:
+  for line in sorted(md.read_text().splitlines()):
+   md5,path=line.split(None,1);p=P('/')/path.strip()
+   if not p.is_file():skips.append([str(p),'missing']);continue
+   # dpkg-provided hashes authenticate installed bytes only to its own local DB.
+   hx=dig(p,'md5');sd=dig(p);manifest.update((str(p)+'\0'+sd+'\n').encode())
+   if hx==md5:mdok+=1
+   else:skips.append([str(p),'modified'])
+ q=cmd(['apt-cache','-o','Dir::Cache::pkgcache=','-o','Dir::Cache::srcpkgcache=','show',n+'='+v[1]])
+ meta=email.parser.Parser().parsestr(q.split('\n\n')[0] if q else '')
+ dp.append(dict(pkg=n,installed=v,archive=ap,installed_files_checked=mdok,md5_manifest_sha256=dig(md) if md else None,installed_sha256_tree=manifest.hexdigest(),exceptions=skips,apt_index_installed={'bytes':meta.get('Size'),'sha256':meta.get('SHA256'),'file':meta.get('Filename')}))
+sysout['dpkg']=dp; sysout['ensurepip']={str(p):p.exists() for p in [stdlib/'venv',stdlib/'ensurepip',P('/usr/share/python-wheels'),P('/usr/bin/pip3')]};sysout['venv_package']=pkgver('python3.10-venv')
+py=P('/usr/bin/python3.10');lp=P('/usr/lib/x86_64-linux-gnu/libpython3.10.so.1.0')
+def sy(p):return [str(p),os.readlink(p),str(p.resolve()),p.exists()]
+sysout['stdlib_links']=[sy(p) for p in sorted(stdlib.rglob('*')) if p.is_symlink()];sysout['sys_anchors']=[[str(p),p.stat().st_size,p.stat().st_blocks*512,dig(p)] for p in [py,stdlib/'os.py',lp]]
+ss=sorted(stdlib.rglob('*')); hh=hashlib.sha256(); reg=0;dirs=0;blocks=0
+for p in ss:
+ if p.is_symlink():x='link:'+os.readlink(p)
+ elif p.is_file():x=dig(p);reg+=1;blocks+=p.stat().st_blocks*512
+ elif p.is_dir():x='dir';dirs+=1;blocks+=p.stat().st_blocks*512
+ else:x='OTHER'
+ hh.update((str(p.relative_to(stdlib))+'\0'+x+'\n').encode())
+sysout['stdlib_tree']={'regular':reg,'directories':dirs,'links':len(sysout['stdlib_links']),'sha256':hh.hexdigest(),'allocated_including_dirs':blocks+stdlib.stat().st_blocks*512}
+custom=P('/etc/python3.10/sitecustomize.py');sysout['sitecustomize']={'path':str(custom),'sha':dig(custom),'bytes':custom.stat().st_size,'owner':cmd(['dpkg-query','-S',str(custom)]),'source':custom.read_text()[:1200]}
+sysout['pth_inventory']={}
+for key,v in {'MOTHER':mom/'lib/python3.10/site-packages','SYSTEM':P('/usr/lib/python3/dist-packages'),'LOCAL_SYSTEM':P('/usr/local/lib/python3.10/dist-packages'),'USER':h/'.local/lib/python3.10/site-packages'}.items():
+ xs=[]
+ for p in sorted(v.glob('*.pth')):
+  l=[x.strip() for x in p.read_text(errors='replace').splitlines() if x.strip() and not x.startswith('#')]
+  xs.append([p.name,dig(p),sum(x.startswith(('import ','import\t')) for x in l),sum(not x.startswith(('import ','import\t')) for x in l)])
+ sysout['pth_inventory'][key]=xs
+sp=base/'pkgs/setuptools-75.8.2-pyhff2d567_0'; ps=list(sp.glob('site-packages/setuptools-75.8.2*.egg-info/PKG-INFO'))+list(sp.glob('site-packages/setuptools-75.8.2.dist-info/METADATA'))
+outer=[p for p in ps if (p.relative_to(sp).parts.count('_vendor')==0 and '/_vendor/' not in str(p))];sel=outer[0];m=email.parser.BytesParser().parsebytes(sel.read_bytes());info=sp/'info';paths=json.loads((info/'paths.json').read_text())['paths'];bad=[];oks=0
+for a in paths:
+ p=sp/a['_path']
+ if not p.is_file() or (a.get('sha256') and a['sha256']!=dig(p)):bad.append(a['_path'])
+ else:oks+=1
+idx=json.loads((info/'index.json').read_text());link=info/'link.json';record=info/'repodata_record.json';recordj=json.loads(record.read_text()) if record.exists() else {}
+sysout['setuptools']={'outer':str(sel.relative_to(sp)),'sha':dig(sel),'metadata_matches':len(outer),'name':m['Name'],'version':m['Version'],'requires_python':m.get('Requires-Python'),'req':m.get_all('Requires-Dist',[]),'legacy_requirements':(sel.parent/'requires.txt').read_text() if (sel.parent/'requires.txt').exists() else None,'requires_txt_sha':dig(sel.parent/'requires.txt') if (sel.parent/'requires.txt').exists() else None,'nested_metadata':sorted(str(p.relative_to(sp)) for p in sp.rglob('packaging-*.dist-info/METADATA')),'index_sha':dig(info/'index.json'),'paths_sha':dig(info/'paths.json'),'payload_ok':oks,'payload_bad':bad,'depends_conda':idx.get('depends'),'noarch':idx.get('noarch'),'link':json.loads(link.read_text()) if link.exists() else None,'archives':[[p.name,p.stat().st_size,dig(p)] for p in sp.parent.glob(sp.name+'.*') if p.is_file()],'repodata':{k:recordj.get(k) for k in ('fn','sha256','size','subdir','channel')},'pth':[[str(p.relative_to(sp)),dig(p),p.read_text()[:250]] for p in sp.glob('*/distutils-precedence.pth')],'alloc':units(sp)}
+sysout['additional_candidates']={}
+for k,p in {'conda_packages':base/'pkgs','win_download':P('/mnt/d/download'),'wingeneric':P('/mnt/c/Users')/h.name/'Downloads','wheelhouse':h/'lm003-wheelhouse'}.items():
+ sysout['additional_candidates'][k]=sorted(q.name for prefix in ('safetensors','tokenizers','setuptools-75.8.2') for q in p.glob(prefix+'*') if q.is_dir() or q.name.endswith(('.whl','.conda','.tar.bz2','.tar.gz')))
+sysout['end']=now();sysout['fs_end']=pathsnap();print('R1JSON:'+json.dumps(sysout,separators=(',',':')))
+
+===== native | COMMON + remainder | stdin_sha256=c88b4649528b1117be9b6a6fd40f548da46a887a89ab67aa9aa9ffb6766e668a =====
+
+import posixpath,subprocess
+PREF='/B/lib/python3.10/site-packages';native={};errors=[];skipped=collections.Counter();ts=now()
+def elf(f,size):
+ f.seek(0);prefix=f.read(min(size,65536))
+ if prefix[:4]!=b'\x7fELF':return None
+ if prefix[4:6]!=b'\x02\x01' or struct.unpack_from('<H',prefix,18)[0]!=62:return 'other_arch'
+ def read(a,n):
+  if a+n<=len(prefix):return prefix[a:a+n]
+  f.seek(a);return f.read(n)
+ eh=struct.unpack_from('<HHIQQQIHHHHHH',prefix,16);ph=[struct.unpack('<IIQQQQQQ',read(eh[4]+i*eh[8],56)) for i in range(eh[9])]
+ def mapva(v):
+  for t,fl,o,a,pa,fs,ms,align in ph:
+   if t==1 and a<=v<a+fs:return o+v-a
+  raise ValueError('vaddr not file-backed')
+ dyn=next((p for p in ph if p[0]==2),None)
+ if not dyn:return {'need':[],'so':'','rp':[],'run':[],'version':{},'provides':[],'static':True}
+ d=collections.defaultdict(list)
+ for typ,v in struct.iter_unpack('<qQ',read(dyn[2],dyn[5]//16*16)):
+  if typ==0:break
+  d[typ].append(v)
+ strings=read(mapva(d[5][0]),d[10][0])
+ def gs(i):return strings[i:strings.find(b'\0',i)].decode('ascii','replace')
+ def dirs(t):return gs(d[t][0]).split(':') if d[t] else []
+ versions={};provided=[]
+ if d[0x6ffffffe] and d[0x6fffffff]:
+  ba=mapva(d[0x6ffffffe][0]);buf=read(ba,min(131072,size-ba));o=0
+  for _ in range(d[0x6fffffff][0]):
+   ver,cnt,fi,aux,nxt=struct.unpack_from('<HHIII',buf,o);ids=[];i=o+aux
+   for j in range(cnt):
+    vhash,fl,idx,na,ne=struct.unpack_from('<IHHII',buf,i);ids.append(gs(na));i+=ne
+   versions[gs(fi)]=ids
+   if not nxt:break
+   o+=nxt
+ if d[0x6ffffffc] and d[0x6ffffffd]:
+  ba=mapva(d[0x6ffffffc][0]);buf=read(ba,min(1048576,size-ba));o=0
+  for _ in range(d[0x6ffffffd][0]):
+   ver,fl,idx,cnt,hh,aux,nxt=struct.unpack_from('<HHHHIII',buf,o);na,ne=struct.unpack_from('<II',buf,o+aux);provided.append(gs(na))
+   if not nxt:break
+   o+=nxt
+ return {'need':[gs(x) for x in d[1]],'so':gs(d[14][0]) if d[14] else '','rp':dirs(15),'run':dirs(29),'version':versions,'provides':provided,'static':False}
+def safe(x):return x if x.startswith(('$ORIGIN',chr(36)+'{ORIGIN}','/B/','/lib/','/lib64/','/usr/lib/','/usr/bin/')) or not x else '$BUILD_OR_OTHER#'+hs(x.encode())[:12]
+def before():return os.statvfs('/').f_bavail*os.statvfs('/').f_frsize
+f0=before();pkgfiles={"causal-conv1d":"HOMEWHEEL:causal_conv1d-1.4.0+cu118torch2.3cxx11abiFALSE-cp310-cp310-linux_x86_64.whl","certifi":"HTTP2:cc16826ce8bf6947c7150c9203fa3b2207844603fcdb81ce4309e103","charset-normalizer":"HTTP2:eab778509f538bf964ba3a35725492ecc7f904a019117f4a63d22cb0","einops":"HTTP2:9d86ed28bad4a7476ca458da518c4618091127a9734d4a2ccf06f056","filelock":"HTTP2:c7f91b5d9d1a8f0e50a4b7f2c079b2d2e03a0e43bf83ed3875aa1878","fsspec":"HTTP2:2f138a33bb52afe3a408fee2603362f1a291f33d00102d372b647823","huggingface-hub":"HTTP2:28f234a64350516f66f30eaedf5f2712c58dac22d5c33a4c87b8fd3d","idna":"HTTP2:da4cccbaf0f0ed4333af9896d59f53b02f672b5b31fb1865d0e3df74","jinja2":"HTTP2:067de891d4624fc09de1c690b01d8bf477f69f0ce81f8101b21b3549","mamba-ssm":"PROJECT:mamba_ssm-2.2.4+cu11torch2.3cxx11abiFALSE-cp310-cp310-linux_x86_64.whl","markupsafe":"HTTP2:8aac60661b0b7151d37622724440971e1dc767fd2f9ab007f9043a99","mpmath":"HTTP2:13b875c64f5b03fc64a851a6f06de79ba3601560827724fa44099816","networkx":"HTTP2:55e10c1c399411d7e8d1134a06bfe44b2ace49344118e4691a725745","ninja":"HTTP2:4a66d354b083147bf671ee20f19c09307785c7415a85b52ba96687b2","numpy":"HTTP2:8461c11508d33aa673e0abc08d8c9c4a1a80eba3d70cda593ac743a1","nvidia-cublas-cu11":"HTTP2:9c31c3b291eb9b6a82d182e86efe851a8ea17f9ce58850eff6954cd1","nvidia-cuda-cupti-cu11":"HTTP2:be7563e3ce8ccbc754d10bdcf3899dfde928ca5f5dbbbe088d43a669","nvidia-cuda-nvrtc-cu11":"HTTP2:cdf40987edfc858bcdb739259fd1d43291b4d043ca39188f98cbefee","nvidia-cuda-runtime-cu11":"HTTP2:60ec851dcb01f263177b6c5c2fe251a2ae9b72877e378b9edef368f5","nvidia-cudnn-cu11":"HTTP2:8ba0140eb6a17eee98eccbf854bfae6d73ae89da108d1400cf91cabc","nvidia-cufft-cu11":"HTTP2:8a16bb46021529402da43c9874cf863b2dc98365a37cefeb9a88fe2a","nvidia-curand-cu11":"HTTP2:363b09b55bbb2bccba375331d48d5f04e74733835dd183185dabfbba","nvidia-cusolver-cu11":"HTTP2:4007aaf7c55043c7a5bfd5381e9c560046eb609ded49a4481ef6ba62","nvidia-cusparse-cu11":"HTTP2:2a244a86219b68870ca01bf0e73c76cad13329fdd0b532d8d932a528","nvidia-nccl-cu11":"HTTP2:36c279f69e7afdc9adea02b7dbb0b8b45f42f287432d959cc6fad884","nvidia-nvtx-cu11":"HTTP2:16fe519f746973de7958198fff105707fa5a6e2e973acbe0efcdae66","packaging":"HTTP2:0dd417afabe65439e9f5216c50fea1e0b704fd723c27b0c9229d2bd1","pip":"HTTP2:ec8ed0790f1bc7a7c629a62761e1555afe000e72528f4da1ecfd2a17","pyyaml":"HTTP2:2777c38a2e7f59fd213c4b6cd02aa007842acdeb3f820249d3824a2d","regex":"HTTP2:0bd65fa85fa479790a200848557a262799ae135edbeb448388781c5d","requests":"HTTP2:0589682f53f4c502330bc0fa01138806ce0467c549c2af469b6afb31","safetensors":"HTTP1:ed16797021c157af539a681bb13ee856a939baae59a2da1a21e25385","sympy":"HTTP2:551cf3839707593aeb964957a58d6f01701aab058ba88f5179f7a00a","tokenizers":"HTTP2:070ee07135b7eceae4ca5e6c7eac780cd5d9074c21eaad3c5cc6e842","torch":"HOMEWHEEL:torch-2.3.1+cu118-cp310-cp310-linux_x86_64.whl","tqdm":"HTTP2:08d0feb0a1c34d9758fddaebe2e05756117faa3534945921423995e2","transformers":"HTTP2:132fcec5bc77f2e0e850ea419dc84d75c86234879e962537439781fe","triton":"PROJECT:triton-2.3.1-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl","typing-extensions":"HTTP2:9ceeebf7311daa119afbd83f177336908954c36718ab8c2f9c59acca","urllib3":"HTTP2:479ff870c07fb2b91bd83c6817cad437128f18e888ce046fe86284d8"}
+for n,l in pkgfiles.items():
+ try:
+  p=locfile(l);off,size,_=srcinfo(p)
+  with p.open('rb') as f:
+   z=zipfile.ZipFile(Window(f,off,size))
+   for q in z.infolist():
+    m=q.filename
+    if q.is_dir() or not (re.search(r'\.so(?:\.|$)',m) or ((q.external_attr>>16)&0o111 and not re.search(r'\.(py|pyi|sh|txt|h|hpp|cu|cpp|c|html|json|md|yaml|yml|dat|debug)$',m))):continue
+    if q.file_size<64:continue
+    try:
+     with z.open(q) as g:r=elf(g,q.file_size)
+     if not r:continue
+     if isinstance(r,str):skipped[r]+=1;continue
+     a=re.match(r'[^/]+\.data/(purelib|platlib|scripts|data|headers)/(.*)',m)
+     path=(PREF+'/'+a[2] if a[1] in ('purelib','platlib') else '/B/'+('bin/' if a[1]=='scripts' else '')+a[2]) if a else PREF+'/'+m
+     native[path]=(n,r)
+    except Exception as ex:errors.append([n,m,type(ex).__name__,str(ex)[:60]])
+ except Exception as ex:errors.append([n,'archive',type(ex).__name__,str(ex)[:60]])
+ld=subprocess.run(['/sbin/ldconfig','-p'],stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True).stdout
+cache=collections.defaultdict(list)
+for line in ld.splitlines():
+ ma=re.match(r'\s*(\S+) \(([^)]+)\) => (.+)$',line)
+ if ma and 'x86-64' in ma[2]:
+  p=P(ma[3]);q=p.resolve()
+  if p.exists() and (str(q).startswith('/usr/lib/x86_64-linux-gnu/') or str(q).startswith('/usr/lib/wsl/lib/')):cache[ma[1]].append(str(q))
+for p in [P('/usr/bin/python3.10')]+sorted(P('/usr/lib/python3.10/lib-dynload').glob('*.so')):
+ try:
+  with p.open('rb') as f:r=elf(f,p.stat().st_size)
+  if isinstance(r,dict):native[str(p)]=('system-python',r)
+ except Exception as ex:errors.append(['system',p.name,type(ex).__name__])
+pref_dirs=[PREF+'/torch/lib']+[PREF+'/nvidia/'+k+'/lib' for k in ('cublas','cuda_cupti','cuda_nvrtc','cuda_runtime','cudnn','cufft','curand','cusolver','cusparse','nccl','nvtx')];pref_dirs=[x for x in pref_dirs if any(s.startswith(x+'/') for s in native)]
+def expand(u,p):return posixpath.normpath(u.replace(chr(36)+'{ORIGIN}',posixpath.dirname(p)).replace('$ORIGIN',posixpath.dirname(p)))
+defs=collections.defaultdict(list)
+for p,_ in native.items():defs[posixpath.basename(p)].append(p)
+def lookup(p,x,n,allow):
+ dirs=(x['rp'] if not x['run'] else [])+(pref_dirs if allow else [])+x['run']
+ for d1 in dirs:
+  t=expand(d1,p)
+  if not t.startswith('/B/'):continue
+  nd=posixpath.normpath(t+'/'+n)
+  if nd in native:return nd
+ if cache.get(n):return cache[n][0]
+ return None
+def sysp(path):
+ if path not in native:
+  p=P(path)
+  try:
+   with p.open('rb') as f:r=elf(f,p.stat().st_size)
+   if isinstance(r,dict):native[path]=('syslib',r)
+  except Exception as ex:errors.append(['system',p.name,type(ex).__name__])
+todo=list(native);visited=set();res=[];unred=[];natural=[];badvers=[];unsafe=[];ndc=0;counts=collections.Counter()
+while todo:
+ p=todo.pop()
+ if p in visited:continue
+ visited.add(p);pkg,x=native[p]
+ for t in x['rp']+x['run']:
+  if t.startswith('/') and not t.startswith('/B/'):unsafe.append([p,safe(t)])
+ targets=[]
+ for n in x['need']:
+  ndc+=1;np=lookup(p,x,n,False);plan=lookup(p,x,n,True)
+  if not np:natural.append([p,n])
+  if not plan:unred.append([p,n,defs.get(n,[])]);targets.append('!'+n);continue
+  if not plan.startswith('/B/'):sysp(plan)
+  targets.append(plan)
+  if plan in native:
+   todo.append(plan);provided=set(native[plan][1]['provides'])
+   for sym in x['version'].get(n,[]):
+    if sym not in provided:badvers.append([p,n,sym,plan])
+  else:errors.append([p,n,'provider-unreadable'])
+ counts[pkg]+=1;res.append([p,pkg,x['need'],targets,[safe(v) for v in x['rp']],[safe(v) for v in x['run']]])
+r=sorted(res)
+print('R1JSON:'+json.dumps({'start':ts,'end':now(),'fs_start':f0,'fs_end':before(),'objects':r,'objects_count':dict(counts),'needed_edges':ndc,'no_search_env_missing':natural,'model_missing':unred,'unprovided_version_nodes':badvers,'foreign_rpaths':unsafe,'errors':errors,'other_arch_ignored':dict(skipped),'explicit_private_library_dirs':pref_dirs,'ldcache_sha256':hs(ld.encode())},separators=(',',':')))
+
+===== closure | COMMON + remainder | stdin_sha256=afe4aae5d6ad0283e0b0311252d5194f0e4ee37069a66bfb6e6c78d3c025bd76 =====
+
+import ast,operator,platform,math
+ts=now();locs={"causal-conv1d":"HOMEWHEEL:causal_conv1d-1.4.0+cu118torch2.3cxx11abiFALSE-cp310-cp310-linux_x86_64.whl","certifi":"HTTP2:cc16826ce8bf6947c7150c9203fa3b2207844603fcdb81ce4309e103","charset-normalizer":"HTTP2:eab778509f538bf964ba3a35725492ecc7f904a019117f4a63d22cb0","einops":"HTTP2:9d86ed28bad4a7476ca458da518c4618091127a9734d4a2ccf06f056","filelock":"HTTP2:c7f91b5d9d1a8f0e50a4b7f2c079b2d2e03a0e43bf83ed3875aa1878","fsspec":"HTTP2:2f138a33bb52afe3a408fee2603362f1a291f33d00102d372b647823","huggingface-hub":"HTTP2:28f234a64350516f66f30eaedf5f2712c58dac22d5c33a4c87b8fd3d","idna":"HTTP2:da4cccbaf0f0ed4333af9896d59f53b02f672b5b31fb1865d0e3df74","jinja2":"HTTP2:067de891d4624fc09de1c690b01d8bf477f69f0ce81f8101b21b3549","mamba-ssm":"PROJECT:mamba_ssm-2.2.4+cu11torch2.3cxx11abiFALSE-cp310-cp310-linux_x86_64.whl","markupsafe":"HTTP2:8aac60661b0b7151d37622724440971e1dc767fd2f9ab007f9043a99","mpmath":"HTTP2:13b875c64f5b03fc64a851a6f06de79ba3601560827724fa44099816","networkx":"HTTP2:55e10c1c399411d7e8d1134a06bfe44b2ace49344118e4691a725745","ninja":"HTTP2:4a66d354b083147bf671ee20f19c09307785c7415a85b52ba96687b2","numpy":"HTTP2:8461c11508d33aa673e0abc08d8c9c4a1a80eba3d70cda593ac743a1","nvidia-cublas-cu11":"HTTP2:9c31c3b291eb9b6a82d182e86efe851a8ea17f9ce58850eff6954cd1","nvidia-cuda-cupti-cu11":"HTTP2:be7563e3ce8ccbc754d10bdcf3899dfde928ca5f5dbbbe088d43a669","nvidia-cuda-nvrtc-cu11":"HTTP2:cdf40987edfc858bcdb739259fd1d43291b4d043ca39188f98cbefee","nvidia-cuda-runtime-cu11":"HTTP2:60ec851dcb01f263177b6c5c2fe251a2ae9b72877e378b9edef368f5","nvidia-cudnn-cu11":"HTTP2:8ba0140eb6a17eee98eccbf854bfae6d73ae89da108d1400cf91cabc","nvidia-cufft-cu11":"HTTP2:8a16bb46021529402da43c9874cf863b2dc98365a37cefeb9a88fe2a","nvidia-curand-cu11":"HTTP2:363b09b55bbb2bccba375331d48d5f04e74733835dd183185dabfbba","nvidia-cusolver-cu11":"HTTP2:4007aaf7c55043c7a5bfd5381e9c560046eb609ded49a4481ef6ba62","nvidia-cusparse-cu11":"HTTP2:2a244a86219b68870ca01bf0e73c76cad13329fdd0b532d8d932a528","nvidia-nccl-cu11":"HTTP2:36c279f69e7afdc9adea02b7dbb0b8b45f42f287432d959cc6fad884","nvidia-nvtx-cu11":"HTTP2:16fe519f746973de7958198fff105707fa5a6e2e973acbe0efcdae66","packaging":"HTTP2:0dd417afabe65439e9f5216c50fea1e0b704fd723c27b0c9229d2bd1","pip":"HTTP2:ec8ed0790f1bc7a7c629a62761e1555afe000e72528f4da1ecfd2a17","pyyaml":"HTTP2:2777c38a2e7f59fd213c4b6cd02aa007842acdeb3f820249d3824a2d","regex":"HTTP2:0bd65fa85fa479790a200848557a262799ae135edbeb448388781c5d","requests":"HTTP2:0589682f53f4c502330bc0fa01138806ce0467c549c2af469b6afb31","safetensors":"HTTP1:ed16797021c157af539a681bb13ee856a939baae59a2da1a21e25385","sympy":"HTTP2:551cf3839707593aeb964957a58d6f01701aab058ba88f5179f7a00a","tokenizers":"HTTP2:070ee07135b7eceae4ca5e6c7eac780cd5d9074c21eaad3c5cc6e842","torch":"HOMEWHEEL:torch-2.3.1+cu118-cp310-cp310-linux_x86_64.whl","tqdm":"HTTP2:08d0feb0a1c34d9758fddaebe2e05756117faa3534945921423995e2","transformers":"HTTP2:132fcec5bc77f2e0e850ea419dc84d75c86234879e962537439781fe","triton":"PROJECT:triton-2.3.1-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl","typing-extensions":"HTTP2:9ceeebf7311daa119afbd83f177336908954c36718ab8c2f9c59acca","urllib3":"HTTP2:479ff870c07fb2b91bd83c6817cad437128f18e888ce046fe86284d8"};se= h/'anaconda3/pkgs/setuptools-75.8.2-pyhff2d567_0/site-packages/setuptools-75.8.2-py3.9.egg-info/PKG-INFO';mds={};bootstrap={};evidence={}
+for nm,loc in locs.items():
+ p=locfile(loc);off,size,hd=info(p)
+ with p.open('rb') as f:
+  with zipfile.ZipFile(Window(f,off,size)) as z:
+   n=wfile(z)[0];v=z.read(n);mds[nm]=getmeta(v);evidence[nm]=hs(v)
+   if nm=='pip':
+    for q in ('pip/__main__.py','pip/__pip-runner__.py','pip/_internal/cli/main.py',n.rsplit('/',1)[0]+'/entry_points.txt'):
+     if q in z.namelist():bootstrap[q]=[len(z.read(q)),hs(z.read(q))]
+mds['setuptools']=getmeta(se.read_bytes());evidence['setuptools']=hs(se.read_bytes())
+env={'extra':'','python_version':'3.10','python_full_version':platform.python_version(),'platform_system':platform.system(),'platform_machine':platform.machine(),'sys_platform':sys.platform,'os_name':os.name,'implementation_name':'cpython','platform_python_implementation':'CPython','platform_release':platform.release(),'platform_version':platform.version(),'implementation_version':platform.python_version()}
+def vers(x):return tuple((list(map(int,x.split('+')[0].strip().split('.')))+[0]*8)[:8])
+ops={ast.Eq:operator.eq,ast.NotEq:operator.ne,ast.Gt:operator.gt,ast.GtE:operator.ge,ast.Lt:operator.lt,ast.LtE:operator.le}
+def marker(s):
+ def val(x):
+  if isinstance(x,ast.Name):return env[x.id]
+  if isinstance(x,ast.Constant) and isinstance(x.value,str):return x.value
+  if isinstance(x,ast.BoolOp):vs=[val(i) for i in x.values];return all(vs) if isinstance(x.op,ast.And) else any(vs)
+  if isinstance(x,ast.Compare) and len(x.ops)==1:
+   a=val(x.left);b=val(x.comparators[0]);o=x.ops[0]
+   if isinstance(o,ast.In):return a in b
+   if isinstance(o,ast.NotIn):return a not in b
+   if re.fullmatch(r'\d+(\.\d+)*',a) and re.fullmatch(r'\d+(\.\d+)*',b):a,b=vers(a),vers(b)
+   return ops[type(o)](a,b)
+  raise ValueError('unsupported marker syntax')
+ return val(ast.parse(s,mode='eval').body)
+def match(v,ss):
+ for term in ss.strip().strip('()').split(','):
+  term=term.strip()
+  if not term:continue
+  m=re.fullmatch(r'(==|!=|<=|>=|<|>|~=)\s*(\d+(?:\.\d+)*(?:\.\*)?(?:\+[a-z0-9.]+)?)',term,re.I)
+  if not m:raise ValueError('unsupported version clause: '+term)
+  op,t=m.groups()
+  if t.endswith('.*'):
+   if op not in ('==','!='):raise ValueError('wildcard')
+   ok=(v==t[:-2] or v.startswith(t[:-1]));ok=ok if op=='==' else not ok
+  elif op=='~=':ok=vers(v)>=vers(t) and vers(v)[:max(1,len(t.split('.'))-1)]==vers(t)[:max(1,len(t.split('.'))-1)]
+  else:
+   a,b=vers(v),vers(t);ok={'==':operator.eq,'!=':operator.ne,'<':operator.lt,'<=':operator.le,'>':operator.gt,'>=':operator.ge}[op](a,b)
+   if '+' in t and op in ('==','!='):ok=(v==t) if op=='==' else (v!=t)
+  if not ok:return False
+ return True
+roots=['torch','mamba-ssm','causal-conv1d','triton','setuptools'];todo=roots+['pip'];visited=set();edges=[];inact=collections.Counter();problems=[];subs={};selfcheck=[]
+for t,expected in [('cp38-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64',True),('cp311-abi3-manylinux2014_x86_64',False),('cp310-cp310-win_amd64',False),('cp310-cp310-manylinux_2_36_x86_64',False),('py2.py3-none-any',True),('cp310-cp310-manylinux_2_17_aarch64',False),('cp39-cp39-linux_x86_64',False)]:selfcheck.append([t,bool(allowedtag(t)),expected])
+while todo:
+ name=todo.pop()
+ if name in visited:continue
+ visited.add(name);m=mds[name];v=m['Version'];rp=m.get('Requires-Python')
+ if rp and not match(env['python_full_version'],rp):problems.append([name,'requires-python',rp])
+ for r in m.get_all('Requires-Dist',[]):
+  x,_,mar=r.partition(';');mar=mar.strip()
+  try:
+   if mar and not marker(mar):inact[name]+=1;continue
+   ma=re.fullmatch(r'\s*([a-z0-9_.-]+)(\[[^\]]+\])?\s*(.*)',x,re.I);target=canon(ma[1]);spec=ma[3].strip()
+   if ma[2]:problems.append([name,'active-extra',ma[2]])
+   if target not in mds:problems.append([name,'uncovered',target]);continue
+   yes=match(mds[target]['Version'],spec);edges.append([name,target,spec,mar,mds[target]['Version'],yes])
+   if not yes:problems.append([name,target,spec])
+   todo.append(target)
+  except Exception as ex:problems.append([name,r,str(ex)])
+subs['safetensors']=prior['safetensors'];subs['tokenizers']=prior['tokenizers']
+print('R1JSON:'+json.dumps({'start':ts,'end':now(),'roots':roots,'deployment_root':'pip','visited':sorted(visited),'unreached':sorted(set(mds)-visited),'edges':sorted(edges),'inactive_marker_counts':dict(inact),'unresolved_or_conflicts':problems,'evidence_sha256':evidence,'bootstrap_static_entries':bootstrap,'tag_fixture':selfcheck,'stdlib_target':{k:env[k] for k in ('python_full_version','platform_system','platform_machine','sys_platform','extra')}},separators=(',',':')))
+
+===== indexes | COMMON + remainder | stdin_sha256=6f8645346672f775532140c0d0bb0f6b1be5b7fe6234cf356ae36cf902d7d646 =====
+
+import html
+data={"certifi":["ca78db4565a652026a4db2bcdf68f2fb589ea80d0be70e03929ed730746b84fe","HTTP2:cc16826ce8bf6947c7150c9203fa3b2207844603fcdb81ce4309e103",["HTTP2:4be07d3ac353e38d","HTTP1:316324f9b514b4b6","HTTP2:316324f9b514b4b6"]],"charset-normalizer":["b010a7a4fd316c3c484d482922d13044979e78d1861f0e0650423144c616a46a","HTTP2:eab778509f538bf964ba3a35725492ecc7f904a019117f4a63d22cb0",["HTTP2:5bd894eeb3dfe1c8","HTTP1:de0c2b2d916a20e4","HTTP2:de0c2b2d916a20e4"]],"einops":["919387eb55330f5757c6bea9165c5ff5cfe63a642682ea788a6d472576d81737","HTTP2:9d86ed28bad4a7476ca458da518c4618091127a9734d4a2ccf06f056",["HTTP2:7ccb994e5cb08d1a","HTTP1:3c4adf0a1afcbe38","HTTP2:3c4adf0a1afcbe38"]],"filelock":["c401f4f8377c4464e6db25fff06205fd89bdd83b65eb0488ed1b160f780e21de","HTTP2:c7f91b5d9d1a8f0e50a4b7f2c079b2d2e03a0e43bf83ed3875aa1878",["HTTP2:c0e854830132b446","HTTP1:b368cdec930188ce","HTTP2:b368cdec930188ce"]],"fsspec":["efb87af3efa9103f94ca91a7f8cb7a4df91af9f74fc106c9c7ea0efd7277c1b3","HTTP2:2f138a33bb52afe3a408fee2603362f1a291f33d00102d372b647823",["HTTP2:f52efb990e0b7b34","HTTP1:e50a013a2c37fbb9","HTTP2:e50a013a2c37fbb9"]],"huggingface-hub":["0b25710932ac649c08cdbefa6c6ccb8e88eef82927cacdb048efb726429453aa","HTTP2:28f234a64350516f66f30eaedf5f2712c58dac22d5c33a4c87b8fd3d",["HTTP2:906797ab7b3f56fd","HTTP1:f9d064aa66e14f1b","HTTP2:f9d064aa66e14f1b"]],"idna":["946d195a0d259cbba61165e88e65941f16e9b36ea6ddb97f00452bae8b1287d3","HTTP2:da4cccbaf0f0ed4333af9896d59f53b02f672b5b31fb1865d0e3df74",["HTTP2:8b24226e2da88df4","HTTP1:956c22315df4e834","HTTP2:956c22315df4e834"]],"jinja2":["85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67","HTTP2:067de891d4624fc09de1c690b01d8bf477f69f0ce81f8101b21b3549",["HTTP2:45976c194ebb9180","HTTP1:9ec32e9b9e9eef5a","HTTP2:9ec32e9b9e9eef5a"]],"markupsafe":["bbcb445fa71794da8f178f0f6d66789a28d7319071af7a496d4d507ed566270d","HTTP2:8aac60661b0b7151d37622724440971e1dc767fd2f9ab007f9043a99",["HTTP2:9452417670b2e755","HTTP2:f3f34269d36f0eb3"]],"mpmath":["a0b2b9fe80bbcd81a6647ff13108738cfb482d481d826cc0e02f5b35e5c88d2c","HTTP2:13b875c64f5b03fc64a851a6f06de79ba3601560827724fa44099816",["HTTP2:44a08affceccf45c","HTTP2:d8cebb27aa20de60"]],"networkx":["df5d4365b724cf81b8c6a7312509d0c22386097011ad1abe274afd5e9d3bbc5f","HTTP2:55e10c1c399411d7e8d1134a06bfe44b2ace49344118e4691a725745",["HTTP2:e0276893d7489dad","HTTP1:6d4d760282beba37","HTTP2:6d4d760282beba37"]],"ninja":["a27e78ca71316c8654965ee94b286a98c83877bfebe2607db96897bbfe458af0","HTTP2:4a66d354b083147bf671ee20f19c09307785c7415a85b52ba96687b2",["HTTP2:02f8e820ca823152","HTTP1:a3830c7679bd4484","HTTP2:a3830c7679bd4484"]],"numpy":["adf8c1d66f432ce577d0197dceaac2ac00c0759f573f28516246351c58a85020","HTTP2:8461c11508d33aa673e0abc08d8c9c4a1a80eba3d70cda593ac743a1",["HTTP2:cc133da5701a066b","HTTP1:1677ce80feaf2728","HTTP2:1677ce80feaf2728"]],"nvidia-cublas-cu11":["60252822adea5d0b10cd990a7dc7bedf7435f30ae40083c7a624a85a43225abc","HTTP2:9c31c3b291eb9b6a82d182e86efe851a8ea17f9ce58850eff6954cd1",["HTTP2:0715ebcecb74ff2e"]],"nvidia-cuda-cupti-cu11":["4191a17913a706b5098681280cd089cd7d8d3df209a6f5cb79384974a96d24f2","HTTP2:be7563e3ce8ccbc754d10bdcf3899dfde928ca5f5dbbbe088d43a669",["HTTP2:d5e75fbf0aa2d820"]],"nvidia-cuda-nvrtc-cu11":["a8d02f3cba345be56b1ffc3e74d8f61f02bb758dd31b0f20e12277a5a244f756","HTTP2:cdf40987edfc858bcdb739259fd1d43291b4d043ca39188f98cbefee",["HTTP2:8efb50e5fcf0c9de"]],"nvidia-cuda-runtime-cu11":["92d04069a987e1fbc9213f8376d265df0f7bb42617d44f5eda1f496acea7f2d1","HTTP2:60ec851dcb01f263177b6c5c2fe251a2ae9b72877e378b9edef368f5",["HTTP2:0fe5e652278f30be"]],"nvidia-cudnn-cu11":["b3e062498fbbb1c1930435a6a454c1b41c903e1e65b7063bd2b4021e8285408e","HTTP2:8ba0140eb6a17eee98eccbf854bfae6d73ae89da108d1400cf91cabc",["HTTP2:8a014187ec5e0eb3"]],"nvidia-cufft-cu11":["e21037259995243cc370dd63c430d77ae9280bedb68d5b5a18226bfc92e5d748","HTTP2:8a16bb46021529402da43c9874cf863b2dc98365a37cefeb9a88fe2a",["HTTP2:02108f3fe398c9de"]],"nvidia-curand-cu11":["cd4cffbf78bb06580206b4814d5dc696d1161c902aae37b2bba00056832379e6","HTTP2:363b09b55bbb2bccba375331d48d5f04e74733835dd183185dabfbba",["HTTP2:661bf0370fef781a"]],"nvidia-cusolver-cu11":["ea9fb1ad8c644ca9ed55af13cc39af3b7ba4c3eb5aef18471fe1fe77d94383cb","HTTP2:4007aaf7c55043c7a5bfd5381e9c560046eb609ded49a4481ef6ba62",["HTTP2:a3bd998de5965e7d"]],"nvidia-cusparse-cu11":["8d7cf1628fd8d462b5d2ba6678fae34733a48ecb80495b9c68672ec6a6dde5ef","HTTP2:2a244a86219b68870ca01bf0e73c76cad13329fdd0b532d8d932a528",["HTTP2:64af85894436144b"]],"nvidia-nccl-cu11":["3619e25dfb0c8f4c554561c3459ee7dfe1250eed05e9aa4d147a75c45cc6ae0d","HTTP2:36c279f69e7afdc9adea02b7dbb0b8b45f42f287432d959cc6fad884",["HTTP2:2cca59d73ad68cec"]],"nvidia-nvtx-cu11":["979f5b2aef5da164c5c53c64c85c3dfa61b8b4704f4f963bb568bf98fa8472e8","HTTP2:16fe519f746973de7958198fff105707fa5a6e2e973acbe0efcdae66",["HTTP2:2c3edc4c4b057227"]],"packaging":["09abb1bccd265c01f4a3aa3f7a7db064b36514d2cba19a2f694fe6150451a759","HTTP2:0dd417afabe65439e9f5216c50fea1e0b704fd723c27b0c9229d2bd1",["HTTP2:44e5b11a6caa9263","HTTP1:13415fad6d94fd9a","HTTP2:13415fad6d94fd9a"]],"pip":["c46efd13b6aa8279f33f2864459c8ce587ea6a1a59ee20de055868d8f7688f7f","HTTP2:ec8ed0790f1bc7a7c629a62761e1555afe000e72528f4da1ecfd2a17",["HTTP2:a19537d3cf37c122","HTTP1:b8ebaeff414c7a11","HTTP2:b8ebaeff414c7a11"]],"pyyaml":["ec031d5d2feb36d1d1a24380e4db6d43695f3748343d99434e6f5f9156aaa2ed","HTTP2:2777c38a2e7f59fd213c4b6cd02aa007842acdeb3f820249d3824a2d",["HTTP2:b862637a242a4033","HTTP1:786fb419fc983849","HTTP2:786fb419fc983849"]],"regex":["997d6a487ff00807ba810e0f8332c18b4eb8d29463cfb7c820dc4b6e7562d0cf","HTTP2:0bd65fa85fa479790a200848557a262799ae135edbeb448388781c5d",["HTTP2:813cc7096c25ba43","HTTP2:a1ad192d2b234fda"]],"requests":["70761cfe03c773ceb22aa2f671b4757976145175cdfca038c02654d061d6dcc6","HTTP2:0589682f53f4c502330bc0fa01138806ce0467c549c2af469b6afb31",["HTTP2:eac61126daf80149","HTTP1:3d82481f96e2f4af","HTTP2:3d82481f96e2f4af"]],"safetensors":["cead1fa41fc54b1e61089fa57452e8834f798cb1dc7a09ba3524f1eb08e0317a","HTTP1:ed16797021c157af539a681bb13ee856a939baae59a2da1a21e25385",["HTTP2:d329d269473dcb26","HTTP1:a2b843664208d9f9","HTTP2:a2b843664208d9f9"]],"sympy":["54612cf55a62755ee71824ce692986f23c88ffa77207b30c1368eda4a7060f73","HTTP2:551cf3839707593aeb964957a58d6f01701aab058ba88f5179f7a00a",["HTTP2:f21f442d06ae72e1","HTTP2:c38222aedc7b3d72"]],"tokenizers":["8b01afb7193d47439f091cd8f070a1ced347ad0f9144952a30a41836902fe09e","HTTP2:070ee07135b7eceae4ca5e6c7eac780cd5d9074c21eaad3c5cc6e842",["HTTP2:6c631445538b59a7","HTTP2:faa78f71286c8e6c"]],"tqdm":["26445eca388f82e72884e0d580d5464cd801a3ea01e63e5601bdff9ba6a48de2","HTTP2:08d0feb0a1c34d9758fddaebe2e05756117faa3534945921423995e2",["HTTP2:3860e4de9ae53c79","HTTP1:c6b5e73ec98d5954","HTTP2:c6b5e73ec98d5954"]],"transformers":["6552beada5d826c25ff9b79139d237ab9050c6ea96b73d7fd2f8a8ba23ee76a4","HTTP2:132fcec5bc77f2e0e850ea419dc84d75c86234879e962537439781fe",["HTTP2:c96b65f264e03b8d","HTTP2:bebb0ae155ba1a6d"]],"typing-extensions":["04e5ca0351e0f3f85c6853954072df659d0d13fac324d0072316b67d7794700d","HTTP2:9ceeebf7311daa119afbd83f177336908954c36718ab8c2f9c59acca",["HTTP2:e207426cbcf22091","HTTP1:c1181c4364a537ee","HTTP2:c1181c4364a537ee"]],"urllib3":["1cee9ad369867bfdbbb48b7dd50374c0967a0bb7710050facf0dd6911440e3df","HTTP2:479ff870c07fb2b91bd83c6817cad437128f18e888ce046fe86284d8",["HTTP2:8d0e104919449355","HTTP1:d1d1a8eebba953d0","HTTP2:d1d1a8eebba953d0"]]};start=now();result={};urls=('https://pypi.org/simple/','https://pypi.tuna.tsinghua.edu.cn/simple/','https://mirrors.tuna.tsinghua.edu.cn/pypi/web/simple/','https://mirrors.tuna.tsinghua.edu.cn/pypi/web/simple/','https://mirrors.aliyun.com/pypi/simple/','http://mirrors.aliyun.com/pypi/simple/','https://pypi.mirrors.ustc.edu.cn/simple/','https://mirrors.cloud.tencent.com/pypi/simple/','https://mirrors.huaweicloud.com/repository/pypi/simple/','https://pypi.org.cn/simple/','https://download.pytorch.org/whl/cu118/','https://pypi.nvidia.com/','https://pypi.ngc.nvidia.com/','http://pypi.tuna.tsinghua.edu.cn/simple/','https://mirrors.bfsu.edu.cn/pypi/web/simple/','https://mirrors.sustech.edu.cn/pypi/web/simple/','https://pypi.python.org/simple/','https://pypi.doubanio.com/simple/','https://pypi.hustunique.com/simple/','https://mirror.sjtu.edu.cn/pypi/web/simple/','https://mirrors.sjtug.sjtu.edu.cn/pypi/web/simple/')
+class Links(html.parser.HTMLParser):
+ def handle_starttag(self,t,a):
+  if t=='a' and 'href' in dict(a):self.h.append(dict(a)['href'])
+def key(v):return hashlib.sha224(v.encode()).hexdigest()
+def hostname(v):
+ h0=urllib.parse.urlsplit(v).hostname
+ if not h0:return 'relative'
+ if re.fullmatch(r'[a-zA-Z0-9.-]+',h0) and any(h0==i or h0.endswith('.'+i) for i in ('pythonhosted.org','pypi.org','tsinghua.edu.cn','aliyun.com','ustc.edu.cn','pytorch.org','nvidia.com','huaweicloud.com','cloud.tencent.com','sjtu.edu.cn','bfsu.edu.cn','sustech.edu.cn')):return h0
+ return 'other-unverified'
+for name,(sh,body,fix) in data.items():
+ infos=[]
+ for k in set(fix):
+  kind,pre=k.split(':');base=c/('http-v2' if kind=='HTTP2' else 'http');d=base
+  for t in pre[:5]:d=d/t
+  matches=[p for p in d.glob(pre+'*'+('.body' if kind=='HTTP2' else '')) if p.is_file()]
+  if not matches:continue
+  p=matches[0];bid=p.stem if kind=='HTTP2' else p.name
+  options=[b+x+y for b in urls for x in {name,name.replace('-','_')} for y in ('/','')]
+  src=next((u for u in options if key(u)==bid),None);off,n,_=srcinfo(p)
+  with p.open('rb') as f:
+   v=Window(f,off,n);m=v.read(3);v.seek(0);dat=(gzip.GzipFile(fileobj=v).read(32*1024*1024) if m.startswith(b'\x1f\x8b') else v.read(32*1024*1024))
+  link=None
+  if dat.lstrip().startswith(b'{'):
+   try:r=json.loads(dat)
+   except ValueError:continue
+   link=next((r0['url'] for r0 in r.get('files',[]) if r0.get('hashes',{}).get('sha256')==sh),None)
+  else:
+   a=Links();a.h=[];a.feed(dat.decode('utf8','replace'));link=next((u for u in a.h if sh in urllib.parse.urlsplit(u).fragment),None)
+  if not link:continue
+  resolved=urllib.parse.urljoin(src,link) if src else link;net=urllib.parse.urlsplit(resolved);canonlink=urllib.parse.urlunsplit((net.scheme,net.netloc,net.path,net.query,''));actualkey=key(canonlink)
+  infos.append(dict(index_key=bid,index_origin=hostname(src) if src else 'not-identified',index_document_sha256=hs(dat),linked_artifact_host=hostname(resolved),filename=urllib.parse.unquote(net.path.rsplit('/',1)[-1]),artifact_url_cachekey_matches=(actualkey==body.split(':')[1]) if net.netloc else None,href_type='relative' if not urllib.parse.urlsplit(link).netloc else 'absolute'))
+ result[name]=infos
+print('R1JSON:'+json.dumps({'start':start,'end':now(),'sources':result},separators=(',',':')))
+
+===== triton-and-candidates | COMMON + remainder | stdin_sha256=4a697b86b61f3727ad480f89046117cfd4e274f044ba2b84dc98f8a31a5e60db =====
+
+import subprocess,sysconfig,shutil,platform
+def sq(argv):return subprocess.run(argv,env={'PATH':'/usr/bin:/bin','LC_ALL':'C'},stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True).stdout.strip()
+def filehash(p):
+ a=hashlib.sha256()
+ with p.open('rb') as b:
+  for z in iter(lambda:b.read(2*1024*1024),b''):a.update(z)
+ return a.hexdigest()
+def filedata(p):
+ p=P(p)
+ if not p.is_file():return {'exists':False}
+ r=p.resolve();own=sq(['dpkg-query','-S',str(p)]).splitlines()[:1] or sq(['dpkg-query','-S',str(r)]).splitlines()[:1] or sq(['dpkg-query','-S',str(r).replace('/usr/lib/','/lib/')]).splitlines()[:1];return {'exists':True,'real':str(r),'bytes':r.stat().st_size,'sha':filehash(r),'owner':own}
+zsrc=next((h/'lm003-wheelhouse').glob('triton-2.3.1-*.whl'));receipts={};include_paths=set();scriptrefs={}
+with zipfile.ZipFile(zsrc) as z:
+ for fi in z.infolist():
+  x=fi.filename
+  if x.endswith('.py') and x.startswith('triton/') and any(k in x for k in ('build.py','driver.py','compiler.py')):
+   dat=z.read(x);ls=[]
+   for i,t in enumerate(dat.decode(errors='replace').splitlines(),1):
+    if any(q in t for q in ['Python.h','sysconfig.','gcc','libcuda.so','ldconfig','get_python_inc',' -shared','libdevice','ptxas','cc_cmd']):ls.append([i,t.strip()[:240]])
+   if ls:scriptrefs[x]=[hs(dat),ls]
+ for name in z.namelist():
+  if re.search(r'/(ptxas|libdevice\.10\.bc|cuda\.h|Python\.h)$',name):include_paths.add(name)
+opts=[P(s) for s in ('/usr/include/python3.10/Python.h','/usr/include/python3.10/pyconfig.h','/usr/include/x86_64-linux-gnu/python3.10/pyconfig.h','/usr/bin/gcc','/usr/bin/cc','/usr/bin/ld','/usr/include/stdio.h','/usr/lib/wsl/lib/libcuda.so','/usr/lib/wsl/lib/libcuda.so.1')]
+receipts['jit_prereqs']={str(x):filedata(x) for x in opts}
+source_archives={}
+for p in (h/'anaconda3/pkgs').glob('python-3.10*'):
+ if p.is_dir():
+  h0=p/'include/python3.10/Python.h';v=p/'info/index.json'
+  if h0.exists() and v.exists():source_archives[p.name]=[h0.stat().st_size,filehash(h0),json.loads(v.read_text()).get('version')]
+receipts['setuptools_wheel_candidates']=[]; regex=re.compile(r'(?:setuptools[-_.])',re.I)
+for root in [(c/'http-v2','*.body'),(c/'http','*'),(c/'wheels','*.whl'),(h/'anaconda3/envs/mamba-ssm/lib/python3.10/ensurepip/_bundled','*.whl')]:
+ for p in root[0].rglob(root[1]):
+  if not p.is_file():continue
+  try:
+   off,nb,hd=info(p)
+   with p.open('rb') as f:
+    vv=Window(f,off,nb)
+    if vv.read(4)!=b'PK\x03\x04':continue
+    vv.seek(0)
+    with zipfile.ZipFile(vv) as z:
+     m=wfile(z)
+     if len(m)!=1 or not regex.match(m[0]):continue
+     ma=getmeta(z.read(m[0]));version=ma['Version']
+     if version in ('65.5.0','75.8.2'):
+      vv.seek(0);sh=hashlib.sha256()
+      for b in iter(lambda:vv.read(1048576),b''):sh.update(b)
+      receipts['setuptools_wheel_candidates'].append([version,cpath(p),off,nb,sh.hexdigest(),getmeta(z.read(m[0].rsplit('/',1)[0]+'/WHEEL')).get_all('Tag',[])])
+  except (EOFError,ValueError,zipfile.BadZipFile,OSError):pass
+receipts['alternative_conda_headers']=source_archives;receipts['triton_source']=scriptrefs;receipts['triton_bundled_assets']=sorted(include_paths)
+dev={}
+for n in ('libpython3.10-dev','python3.10-dev','libc6-dev','gcc','binutils'):
+ status=sq(['dpkg-query','-W','-f=\u0024{db:Status-Status};\u0024{Version}',n]);vs=sq(['apt-cache','-o','Dir::Cache::pkgcache=','-o','Dir::Cache::srcpkgcache=','show',n]);rs=[]
+ for para in vs.split('\n\n'):
+  m=getmeta(para.encode())
+  if m.get('Architecture') not in ('amd64','all') or not m.get('SHA256'):continue
+  rs.append([m.get('Version'),m.get('Size'),m.get('SHA256'),m.get('Depends')])
+ dev[n]=[status,[[p.name,p.stat().st_size,filehash(p)] for p in P('/var/cache/apt/archives').glob(n+'_*.deb')],rs[:2]]
+receipts['build_pkg']=dev
+rust_loc=["HTTP2:55682b9487827a7a4db720e58eb5ad473bf7a2ad674fa6761a606eda","HTTP2:ed16797021c157af539a681bb13ee856a939baae59a2da1a21e25385","HTTP2:070ee07135b7eceae4ca5e6c7eac780cd5d9074c21eaad3c5cc6e842","HTTP1:ed16797021c157af539a681bb13ee856a939baae59a2da1a21e25385"]; r=[]
+for loc in rust_loc:
+ p=locfile(loc);off,n,hd=srcinfo(p)
+ with p.open('rb') as f:
+  w=Window(f,off,n);sh=hashlib.sha256()
+  for u in iter(lambda:w.read(1048576),b''):sh.update(u)
+  v=zipfile.ZipFile(w);end=zipfile._EndRecData(w);r.append([loc,off,n,p.stat().st_size,sh.hexdigest(),min(x.header_offset for x in v.infolist()),end[9]+22+len(end[8])==n])
+receipts['rust_exact_copies']=r
+receipts['system_providers']={k:filedata(k) for k in ["/usr/lib/wsl/lib/libcuda.so.1","/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2","/usr/lib/x86_64-linux-gnu/libbz2.so.1.0.4","/usr/lib/x86_64-linux-gnu/libc.so.6","/usr/lib/x86_64-linux-gnu/libcom_err.so.2.1","/usr/lib/x86_64-linux-gnu/libcrypt.so.1.1.0","/usr/lib/x86_64-linux-gnu/libcrypto.so.3","/usr/lib/x86_64-linux-gnu/libdb-5.3.so","/usr/lib/x86_64-linux-gnu/libdl.so.2","/usr/lib/x86_64-linux-gnu/libexpat.so.1.8.7","/usr/lib/x86_64-linux-gnu/libffi.so.8.1.0","/usr/lib/x86_64-linux-gnu/libgcc_s.so.1","/usr/lib/x86_64-linux-gnu/libgdbm.so.6.0.0","/usr/lib/x86_64-linux-gnu/libgssapi_krb5.so.2.2","/usr/lib/x86_64-linux-gnu/libk5crypto.so.3.1","/usr/lib/x86_64-linux-gnu/libkeyutils.so.1.9","/usr/lib/x86_64-linux-gnu/libkrb5.so.3.3","/usr/lib/x86_64-linux-gnu/libkrb5support.so.0.1","/usr/lib/x86_64-linux-gnu/liblzma.so.5.2.5","/usr/lib/x86_64-linux-gnu/libm.so.6","/usr/lib/x86_64-linux-gnu/libmpdec.so.2.5.1","/usr/lib/x86_64-linux-gnu/libncursesw.so.6.3","/usr/lib/x86_64-linux-gnu/libnsl.so.2.0.1","/usr/lib/x86_64-linux-gnu/libpanelw.so.6.3","/usr/lib/x86_64-linux-gnu/libpthread.so.0","/usr/lib/x86_64-linux-gnu/libreadline.so.8.1","/usr/lib/x86_64-linux-gnu/libresolv.so.2","/usr/lib/x86_64-linux-gnu/librt.so.1","/usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6","/usr/lib/x86_64-linux-gnu/libssl.so.3","/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30","/usr/lib/x86_64-linux-gnu/libtinfo.so.6.3","/usr/lib/x86_64-linux-gnu/libtirpc.so.3.0.0","/usr/lib/x86_64-linux-gnu/libutil.so.1","/usr/lib/x86_64-linux-gnu/libuuid.so.1.3.0","/usr/lib/x86_64-linux-gnu/libz.so.1.2.11"]};receipts['timestamp']=now()
+print('R1JSON:'+json.dumps(receipts,separators=(',',':')))
+
+===== headers | standalone STDIN | stdin_sha256=b9c2d0786d08f77e345894288a7953353deb62c50ce76bd3dac188ffc655b293 =====
+from pathlib import Path as P
+import subprocess,sysconfig,hashlib,zipfile,re,json,os,datetime,email.parser
+def cmd(v):return subprocess.run(v,env={'PATH':'/usr/bin:/bin','LC_ALL':'C'},stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True).stdout.strip()
+def hs(b):return hashlib.sha256(b).hexdigest()
+h=P.home();tw=next((h/'lm003-wheelhouse').glob('triton-2.3.1-*.whl'));lines={}
+with zipfile.ZipFile(tw) as z:
+ for fi in z.infolist():
+  n=fi.filename
+  if fi.file_size>1400000 or not n.startswith('triton/') or not n.endswith(('.c','.cc','.cpp','.py')):continue
+  cont=z.read(n)
+  if b'#include <Python.h>' in cont or b'#include "Python.h"' in cont:
+   lines[n]=[hs(cont),[[i,t.strip()[:140]] for i,t in enumerate(cont.decode(errors='replace').splitlines(),1) if '#include <Python.h>' in t or '#include "Python.h"' in t]]
+dev={}
+for name in ['libpython3.10-dev','libexpat1-dev','zlib1g-dev','libexpat1','zlib1g','libc6-dev']:
+ state=cmd(['dpkg-query','-W','-f=\u0024{db:Status-Status};\u0024{Version}',name]);cache=cmd(['apt-cache','-o','Dir::Cache::pkgcache=','-o','Dir::Cache::srcpkgcache=','show',name]);poss=[]
+ for para in cache.split('\n\n'):
+  m=email.parser.Parser().parsestr(para)
+  if m.get('Architecture') in ('amd64','all') and m.get('SHA256'):poss.append([m.get('Version'),int(m.get('Size')),int(m.get('Installed-Size'))*1024,m.get('SHA256'),m.get('Depends')])
+ archives=[[x.name,x.stat().st_size] for x in P('/var/cache/apt/archives').glob(name+'_*.deb')]
+ dev[name]=[state,archives,poss[:1]]
+pp=sysconfig.get_paths()['include'];ap={str(p):p.exists() for p in (P(pp)/'Python.h',P(pp)/'pyconfig.h')}
+for p in [h/'lm003-wheelhouse',P('/mnt/d/download'),P('/var/cache/apt/archives')]:
+ for k in ('libpython3.10-dev','python3.10-dev'):
+  ap[str(p).replace(str(h),'$HOME')+'/'+k+'_*.deb']=[q.name for q in p.glob(k+'_*.deb')]
+print('R1JSON:'+json.dumps({'timestamp':datetime.datetime.now(datetime.timezone.utc).isoformat(),'includes':lines,'target_include':pp,'header_search':ap,'apt_local_index':dev,'fs_available':os.statvfs('/').f_bavail*os.statvfs('/').f_frsize},separators=(',',':')))
+
+===== budget | standalone STDIN | stdin_sha256=abcb0953cfdf241946189b1870374b502e65f66c36af741880ab46ccb534b4b8 =====
+import os,datetime,json,math
+p={"causal-conv1d":[103832060,178860032],"certifi":[166393,335872],"charset-normalizer":[146123,516096],"einops":[64359,290816],"filelock":[16215,77824],"fsspec":[193615,835584],"huggingface-hub":[468997,2187264],"idna":[70442,385024],"jinja2":[134899,565248],"mamba-ssm":[342774562,470216704],"markupsafe":[20866,90112],"mpmath":[536198,2142208],"networkx":[1723263,7655424],"ninja":[422884,1150976],"numpy":[16417040,58744832],"nvidia-cublas-cu11":[417870460,670547968],"nvidia-cuda-cupti-cu11":[13093662,41750528],"nvidia-cuda-nvrtc-cu11":[23173745,62365696],"nvidia-cuda-runtime-cu11":[875592,4767744],"nvidia-cudnn-cu11":[728455279,1189425152],"nvidia-cufft-cu11":[168405419,280920064],"nvidia-curand-cu11":[58124497,103542784],"nvidia-cusolver-cu11":[128246438,491126784],"nvidia-cusparse-cu11":[204126227,280317952],"nvidia-nccl-cu11":[142898041,186142720],"nvidia-nvtx-cu11":[99130,483328],"packaging":[65451,286720],"pip":[1841526,6725632],"pyyaml":[751239,2662400],"regex":[781702,3022848],"requests":[64928,266240],"safetensors":[471642,1196032],"sympy":[6189483,29609984],"tokenizers":[3607049,12083200],"torch":[839653043,1706954752],"tqdm":[78540,331776],"transformers":[9412385,45703168],"triton":[168055249,439156736],"typing-extensions":[37438,163840],"urllib3":[128369,516096],"setuptools":[1229385,5451776]}; s=os.statvfs('/');F=s.f_bavail*s.f_frsize;G=2**30;H=5*G;Q=2*G;O=256*2**20
+I=5943296+25305088+5840896
+R=sum(i[1] for i in p.values());X=max(i[1] for i in p.values());T=max((i[0]+s.f_frsize-1)//s.f_frsize*s.f_frsize for i in p.values());base=I+R;D=22534144;install=base+O+X+T;rows=[]
+def add(name,n,head,extra=0):
+ amt=n+extra;rows.append({'stage':name,'incremental_bytes':amt,'incremental_GiB':round(amt/G,6),'free_after_bytes':F-amt,'required_floor_bytes':head,'margin_vs_floor_bytes':F-amt-head,'modeled_additional_capacity_bytes':max(0,amt+head-F),'extra_host_storage_if_empty_bytes':amt+head})
+add('A_fixed_prior_install_contrast',12771146938,H)
+add('A_fixed_with_parity_reserve_contrast',12771146938,H+Q)
+for name,delta in [('wheel_only',0),('wheel_plus_deb_dev_estimate',D)]:
+ add(name+':persistent_payload',base+delta,H)
+ add(name+':postinstall_budget_with_overhead_assuming_temp_retirement',base+O+delta,H)
+ add(name+':install_peak_serial_staging',install+delta,H)
+ add(name+':install_peak_holding_parity_reserve',install+delta,H+Q)
+ add(name+':future_parity_if_all_install_temps_retired',base+O+delta+Q,H)
+ add(name+':future_parity_if_both_temp_terms_still_present',install+delta+Q,H)
+print('R1JSON:'+json.dumps({'utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'F':F,'G':G,'H':H,'Q':Q,'O':O,'I':I,'R':R,'X':X,'T':T,'base':base,'install':install,'D':D,'wheel_count':len(p),'raw_wheels':sum(v[0] for v in p.values()),'max_raw':max(v[0] for v in p.values()),'rows':rows},separators=(',',':')))
+
+===== pathchecks | COMMON + remainder | stdin_sha256=b2f04092248fad3fd38533c8d5f65fae2d71b9d60c18f7bb914cb6eb6b1b62f4 =====
+
+import posixpath,subprocess
+PREF='/B/lib/python3.10/site-packages';native={};errors=[];skipped=collections.Counter();ts=now()
+def elf(f,size):
+ f.seek(0);prefix=f.read(min(size,65536))
+ if prefix[:4]!=b'\x7fELF':return None
+ if prefix[4:6]!=b'\x02\x01' or struct.unpack_from('<H',prefix,18)[0]!=62:return 'other_arch'
+ def read(a,n):
+  if a+n<=len(prefix):return prefix[a:a+n]
+  f.seek(a);return f.read(n)
+ eh=struct.unpack_from('<HHIQQQIHHHHHH',prefix,16);ph=[struct.unpack('<IIQQQQQQ',read(eh[4]+i*eh[8],56)) for i in range(eh[9])]
+ def mapva(v):
+  for t,fl,o,a,pa,fs,ms,align in ph:
+   if t==1 and a<=v<a+fs:return o+v-a
+  raise ValueError('vaddr not file-backed')
+ dyn=next((p for p in ph if p[0]==2),None)
+ if not dyn:return {'need':[],'so':'','rp':[],'run':[],'version':{},'provides':[],'static':True}
+ d=collections.defaultdict(list)
+ for typ,v in struct.iter_unpack('<qQ',read(dyn[2],dyn[5]//16*16)):
+  if typ==0:break
+  d[typ].append(v)
+ strings=read(mapva(d[5][0]),d[10][0])
+ def gs(i):return strings[i:strings.find(b'\0',i)].decode('ascii','replace')
+ def dirs(t):return gs(d[t][0]).split(':') if d[t] else []
+ versions={};provided=[]
+ if d[0x6ffffffe] and d[0x6fffffff]:
+  ba=mapva(d[0x6ffffffe][0]);buf=read(ba,min(131072,size-ba));o=0
+  for _ in range(d[0x6fffffff][0]):
+   ver,cnt,fi,aux,nxt=struct.unpack_from('<HHIII',buf,o);ids=[];i=o+aux
+   for j in range(cnt):
+    vhash,fl,idx,na,ne=struct.unpack_from('<IHHII',buf,i);ids.append(gs(na));i+=ne
+   versions[gs(fi)]=ids
+   if not nxt:break
+   o+=nxt
+ if d[0x6ffffffc] and d[0x6ffffffd]:
+  ba=mapva(d[0x6ffffffc][0]);buf=read(ba,min(1048576,size-ba));o=0
+  for _ in range(d[0x6ffffffd][0]):
+   ver,fl,idx,cnt,hh,aux,nxt=struct.unpack_from('<HHHHIII',buf,o);na,ne=struct.unpack_from('<II',buf,o+aux);provided.append(gs(na))
+   if not nxt:break
+   o+=nxt
+ return {'need':[gs(x) for x in d[1]],'so':gs(d[14][0]) if d[14] else '','rp':dirs(15),'run':dirs(29),'version':versions,'provides':provided,'static':False}
+import subprocess
+pairs=[["mamba-ssm","PROJECT:mamba_ssm-2.2.4+cu11torch2.3cxx11abiFALSE-cp310-cp310-linux_x86_64.whl","selective_scan_cuda.cpython-310-x86_64-linux-gnu.so"],["causal-conv1d","HOMEWHEEL:causal_conv1d-1.4.0+cu118torch2.3cxx11abiFALSE-cp310-cp310-linux_x86_64.whl","causal_conv1d_cuda.cpython-310-x86_64-linux-gnu.so"],["torch","HOMEWHEEL:torch-2.3.1+cu118-cp310-cp310-linux_x86_64.whl","functorch/_C.cpython-310-x86_64-linux-gnu.so"],["nvidia-cuda-nvrtc-cu11","HTTP2:cdf40987edfc858bcdb739259fd1d43291b4d043ca39188f98cbefee","libnvrtc.so.11.2"],["nvidia-cusolver-cu11","HTTP2:4007aaf7c55043c7a5bfd5381e9c560046eb609ded49a4481ef6ba62","libcusolverMg.so.11"]]
+out=[]
+for n,loc,frag in pairs:
+ p=locfile(loc);o,nn,_=srcinfo(p)
+ with p.open('rb') as f:
+  with zipfile.ZipFile(Window(f,o,nn)) as z:
+   for q in z.infolist():
+    if not q.filename.endswith(frag):continue
+    with z.open(q) as g:d=elf(g,q.file_size)
+    for typ in ('rp','run'):
+     for x in d[typ]:
+      if x.startswith('/'):
+       pp=P(x);out.append([n,frag,typ,'absolute:'+hs(x.encode())[:12],pp.exists(),[k for k in d['need'] if (pp/k).is_file()] if pp.exists() else []])
+      elif not x:out.append([n,frag,typ,'empty-component:CWD',None,[]])
+st=P.home()/'anaconda3/pkgs/setuptools-75.8.2-pyhff2d567_0/site-packages/distutils-precedence.pth';lst=[]
+for n,l in [('setuptools',"HTTP2:3e1af0df3390082749b473cf9a604f46c25f7bbd89d4a8c8b547ebef"),('pip',"HTTP2:ec8ed0790f1bc7a7c629a62761e1555afe000e72528f4da1ecfd2a17")]:
+ p=locfile(l);o,size,_=srcinfo(p)
+ with p.open('rb') as f:
+  with zipfile.ZipFile(Window(f,o,size)) as z:
+   for q in z.namelist():
+    if q.endswith('.pth') and '/' not in q:lst.append([n,q,hs(z.read(q)),z.read(q).decode()[:250]])
+print('R1JSON:'+json.dumps({'foreign_search_elements_on_host':out,'bootstrap_pth':lst,'conda_setuptools_pth_equal':any(x[2]==hs(st.read_bytes()) for x in lst),'utc':now()},separators=(',',':')))
+
+SETUPTOOLS focused re-scan used the inventory stdin with only prior={'setuptools':'75.8.2'}, zNames=['setuptools'] and with the setuptools skip removed. It did not repeat payload checks on the 17 Z rows. Full stdin SHA-256 0375548694f21d8734b5b0d5528ba158a1f6104d25388a699993491af89ea909. Matching index pass repeated the indexes stdin with just this wheel; SHA-256 e9b1d83761174f5bb91702d9c5277594deb93608676ed5594af5d92e5ff97d75. OS command: dpkg-query -W, dpkg-deb -f, apt-cache -o Dir::Cache::pkgcache= -o Dir::Cache::srcpkgcache= show (reads existing lists; no apt update). Some diagnostic stdout is projected or redacted only as specified in REPORT.md.
